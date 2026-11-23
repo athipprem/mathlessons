@@ -1,0 +1,693 @@
+{
+  "student": "Prem",
+  "subject": "Math",
+  "unit": "U078",
+  "type": "lesson",
+  "version": "v1.1",
+  "attempt": 1,
+  "openedAt": "2026-11-20T12:33:37.235Z",
+  "lastSavedAt": "2026-11-21T11:09:45.967Z",
+  "minutesSpent": 13.8,
+  "screensSeen": 6,
+  "finished": true,
+  "itemsSaved": 20,
+  "firstTryRight": 8,
+  "hintsUsed": 8,
+  "flagTotals": {
+    "roundedEarly": 0,
+    "wrongAmount": 0,
+    "noBackCheck": 2,
+    "doItTogether": 1,
+    "reversedView": 0
+  },
+  "viewSwitchUsed": 9,
+  "netFoldTaps": 18,
+  "items": [
+    {
+      "id": "FX5r",
+      "habit": "WANT",
+      "stage": "weDo",
+      "firstTryRight": null,
+      "tries": 4,
+      "wrongAnswers": [
+        {
+          "a": "10",
+          "flag": "wrong",
+          "step": 0
+        },
+        {
+          "a": "8",
+          "flag": "wrong",
+          "step": 2
+        },
+        {
+          "a": "11",
+          "flag": "wrong",
+          "step": 4
+        },
+        {
+          "a": "7",
+          "flag": "wrong",
+          "step": 4
+        }
+      ],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 2,
+      "showMeUsed": 2,
+      "doItTogether": false,
+      "stepTries": [
+        1,
+        null,
+        1,
+        null,
+        2
+      ],
+      "answerGiven": "80",
+      "seconds": 42,
+      "done": true,
+      "slipDone": true
+    },
+    {
+      "id": "FX5t",
+      "habit": "WANT",
+      "stage": "youDo",
+      "firstTryRight": true,
+      "tries": 0,
+      "wrongAnswers": [],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 0,
+      "showMeUsed": 0,
+      "doItTogether": false,
+      "stepTries": [],
+      "answerGiven": "63",
+      "seconds": 18,
+      "done": true
+    },
+    {
+      "id": "FX8r",
+      "habit": "WANT",
+      "stage": "weDo",
+      "firstTryRight": null,
+      "tries": 3,
+      "wrongAnswers": [
+        {
+          "a": "22",
+          "flag": "wrong",
+          "step": 2
+        },
+        {
+          "a": "30 48",
+          "flag": "wrong",
+          "step": 5
+        },
+        {
+          "a": "30 48",
+          "flag": "wrong",
+          "step": 5
+        }
+      ],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 1,
+      "showMeUsed": 1,
+      "doItTogether": false,
+      "stepTries": [
+        null,
+        null,
+        1,
+        null,
+        null,
+        2
+      ],
+      "answerGiven": "5 : 8",
+      "seconds": 56,
+      "done": true,
+      "slipDone": true
+    },
+    {
+      "id": "FX8t",
+      "habit": "WANT",
+      "stage": "youDo",
+      "firstTryRight": false,
+      "tries": 2,
+      "wrongAnswers": [
+        {
+          "a": "back 1",
+          "flag": "noBackCheck"
+        },
+        {
+          "a": "back 1",
+          "flag": "noBackCheck"
+        }
+      ],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 2,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 0,
+      "showMeUsed": 0,
+      "doItTogether": false,
+      "stepTries": [],
+      "answerGiven": "8 : 13",
+      "seconds": 55,
+      "done": true
+    },
+    {
+      "id": "FXT25r",
+      "habit": "1 BOX FIRST",
+      "stage": "weDo",
+      "firstTryRight": null,
+      "tries": 6,
+      "wrongAnswers": [
+        {
+          "a": "3",
+          "flag": "wrong",
+          "step": 0
+        },
+        {
+          "a": "4",
+          "flag": "wrong",
+          "step": 0
+        },
+        {
+          "a": "4",
+          "flag": "wrong",
+          "step": 0
+        },
+        {
+          "a": "3",
+          "flag": "wrong",
+          "step": 0
+        },
+        {
+          "a": "66",
+          "flag": "wrong",
+          "step": 0
+        },
+        {
+          "a": "22",
+          "flag": "wrong",
+          "step": 0
+        }
+      ],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 2,
+      "showMeUsed": 2,
+      "doItTogether": false,
+      "stepTries": [
+        6
+      ],
+      "answerGiven": "440",
+      "seconds": 80716,
+      "done": true,
+      "slipTries": 2,
+      "slipFirstRight": false,
+      "slipDone": true
+    },
+    {
+      "id": "FXT25t",
+      "habit": "1 BOX FIRST",
+      "stage": "youDo",
+      "firstTryRight": true,
+      "tries": 0,
+      "wrongAnswers": [],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 0,
+      "showMeUsed": 0,
+      "doItTogether": false,
+      "stepTries": [],
+      "answerGiven": "32",
+      "seconds": 34,
+      "done": true
+    },
+    {
+      "id": "K2",
+      "habit": "NETS",
+      "stage": "weDo",
+      "firstTryRight": null,
+      "tries": 1,
+      "wrongAnswers": [
+        {
+          "a": "A",
+          "flag": "wrong"
+        }
+      ],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 0,
+      "showMeUsed": 0,
+      "doItTogether": false,
+      "stepTries": [],
+      "answerGiven": "C",
+      "seconds": 6,
+      "done": true
+    },
+    {
+      "id": "K3",
+      "habit": "NETS",
+      "stage": "weDo",
+      "firstTryRight": null,
+      "tries": 0,
+      "wrongAnswers": [],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 1,
+      "showMeUsed": 1,
+      "doItTogether": false,
+      "stepTries": [],
+      "answerGiven": "row 2, column 3",
+      "seconds": 15,
+      "done": true
+    },
+    {
+      "id": "L2",
+      "habit": "FLOOR BY FLOOR",
+      "stage": "weDo",
+      "firstTryRight": null,
+      "tries": 1,
+      "wrongAnswers": [
+        {
+          "a": "6",
+          "flag": "wrong",
+          "step": 3
+        }
+      ],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 0,
+      "showMeUsed": 0,
+      "doItTogether": false,
+      "stepTries": [
+        null,
+        null,
+        null,
+        1
+      ],
+      "answerGiven": "12 cm³",
+      "seconds": 35,
+      "done": true
+    },
+    {
+      "id": "L4",
+      "habit": "VIEWS",
+      "stage": "weDo",
+      "firstTryRight": null,
+      "tries": 2,
+      "wrongAnswers": [
+        {
+          "a": "[[1,0],[1,0],[1,1]]",
+          "flag": "wrong",
+          "step": 1
+        },
+        {
+          "a": "[[1,0],[1,0],[1,0]]",
+          "flag": "wrong",
+          "step": 1
+        }
+      ],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 1,
+      "showMeUsed": 1,
+      "doItTogether": false,
+      "stepTries": [
+        null,
+        2
+      ],
+      "answerGiven": "side 1 , 2 , 3 | top [[1,1],[1,1],[1,0]]",
+      "seconds": 40,
+      "done": true
+    },
+    {
+      "id": "L5",
+      "habit": "FLOOR BY FLOOR",
+      "stage": "weDo",
+      "firstTryRight": null,
+      "tries": 5,
+      "wrongAnswers": [
+        {
+          "a": "1",
+          "flag": "wrong",
+          "step": 0
+        },
+        {
+          "a": "4",
+          "flag": "wrong",
+          "step": 2
+        },
+        {
+          "a": "3",
+          "flag": "wrong",
+          "step": 2
+        },
+        {
+          "a": "1",
+          "flag": "wrong",
+          "step": 2
+        },
+        {
+          "a": "8",
+          "flag": "wrong",
+          "step": 4
+        }
+      ],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 1,
+      "showMeUsed": 1,
+      "doItTogether": false,
+      "stepTries": [
+        1,
+        null,
+        3,
+        null,
+        1
+      ],
+      "answerGiven": "1",
+      "seconds": 48,
+      "done": true
+    },
+    {
+      "id": "L6",
+      "habit": "FLOOR BY FLOOR",
+      "stage": "weDo",
+      "firstTryRight": null,
+      "tries": 0,
+      "wrongAnswers": [],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 0,
+      "showMeUsed": 0,
+      "doItTogether": false,
+      "stepTries": [],
+      "answerGiven": "18 cm³",
+      "seconds": 22,
+      "done": true
+    },
+    {
+      "id": "RC1",
+      "habit": "FLOOR BY FLOOR",
+      "stage": "youDo",
+      "firstTryRight": true,
+      "tries": 0,
+      "wrongAnswers": [],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 0,
+      "showMeUsed": 0,
+      "doItTogether": false,
+      "stepTries": [],
+      "answerGiven": "10 cm³",
+      "seconds": 10,
+      "done": true
+    },
+    {
+      "id": "Y1",
+      "habit": "FLOOR BY FLOOR",
+      "stage": "youDo",
+      "firstTryRight": false,
+      "tries": 3,
+      "wrongAnswers": [
+        {
+          "a": "17",
+          "flag": "wrong"
+        },
+        {
+          "a": "17",
+          "flag": "wrong"
+        },
+        {
+          "a": "6",
+          "flag": "wrong"
+        }
+      ],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 0,
+      "showMeUsed": 0,
+      "doItTogether": false,
+      "stepTries": [],
+      "answerGiven": "7 cm³",
+      "seconds": 21,
+      "done": true
+    },
+    {
+      "id": "Y2",
+      "habit": "FLOOR BY FLOOR",
+      "stage": "youDo",
+      "firstTryRight": true,
+      "tries": 0,
+      "wrongAnswers": [],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 0,
+      "showMeUsed": 0,
+      "doItTogether": false,
+      "stepTries": [],
+      "answerGiven": "27 cm³",
+      "seconds": 16,
+      "done": true
+    },
+    {
+      "id": "Y3",
+      "habit": "VIEWS",
+      "stage": "youDo",
+      "firstTryRight": true,
+      "tries": 0,
+      "wrongAnswers": [],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 0,
+      "showMeUsed": 0,
+      "doItTogether": false,
+      "stepTries": [],
+      "answerGiven": "3 , 2 , 2",
+      "seconds": 17,
+      "done": true
+    },
+    {
+      "id": "Y4",
+      "habit": "VIEWS",
+      "stage": "youDo",
+      "firstTryRight": true,
+      "tries": 0,
+      "wrongAnswers": [],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 0,
+      "showMeUsed": 0,
+      "doItTogether": false,
+      "stepTries": [],
+      "answerGiven": "1 , 2 , 2",
+      "seconds": 11,
+      "done": true
+    },
+    {
+      "id": "Y5",
+      "habit": "FLOOR BY FLOOR",
+      "stage": "youDo",
+      "firstTryRight": true,
+      "tries": 0,
+      "wrongAnswers": [],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 0,
+      "showMeUsed": 0,
+      "doItTogether": false,
+      "stepTries": [],
+      "answerGiven": "3 cubes",
+      "seconds": 4,
+      "done": true
+    },
+    {
+      "id": "Y6",
+      "habit": "NETS",
+      "stage": "youDo",
+      "firstTryRight": true,
+      "tries": 0,
+      "wrongAnswers": [],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 0,
+      "showMeUsed": 0,
+      "doItTogether": false,
+      "stepTries": [],
+      "answerGiven": "A",
+      "seconds": 5,
+      "done": true
+    },
+    {
+      "id": "Y7",
+      "habit": "VIEWS",
+      "stage": "youDo",
+      "firstTryRight": false,
+      "tries": 1,
+      "wrongAnswers": [
+        {
+          "a": "[[1,1,0],[1,1,1]]",
+          "flag": "wrong",
+          "step": 0
+        }
+      ],
+      "flags": {
+        "roundedEarly": 0,
+        "wrongAmount": 0,
+        "noBackCheck": 0,
+        "reversedView": 0
+      },
+      "wantTries": null,
+      "wantFirstRight": null,
+      "hintsUsed": 0,
+      "showMeUsed": 1,
+      "doItTogether": true,
+      "stepTries": [
+        1
+      ],
+      "answerGiven": "[[1,1,1],[1,1,0]]",
+      "seconds": 23,
+      "done": true
+    }
+  ],
+  "iDo": {
+    "FXT25w": {
+      "steps": 13,
+      "done": true
+    },
+    "FX5w": {
+      "steps": 8,
+      "done": true
+    },
+    "FX8w": {
+      "steps": 8,
+      "done": true
+    },
+    "L1": {
+      "steps": 8,
+      "done": true
+    },
+    "L3": {
+      "steps": 5,
+      "done": true
+    },
+    "K1": {
+      "steps": 5,
+      "done": true
+    }
+  }
+}

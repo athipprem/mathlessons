@@ -15,13 +15,26 @@
 var PREM_DATA = {
 
   // ── Meta ─────────────────────────────────────────────────────────
-  updated:        '14 Nov 2026',
+  updated:        '23 Nov 2026',
   coachStartDate: '2026-05-14',
   isaDate:        '2027-02-26',
 
   // ── Current state ────────────────────────────────────────────────
-  currentUnit: { n:78, topic:'Volume, part 1: floor by floor, cm3, front/side/top views, and Kangaroo Corner cube nets (Shaping Maths 5A Chapter 6)', status:'Lesson + Paper Pending', buildNote:'Built 16 Nov 2026 per BUILD_PLAN_MATH_U78_Volume_CubesAndViews.md v1.0. Lesson Volume_Lesson_FloorByFloor.html, 6 screens: Fix-It (three School Test 3 slips redone, then a twin each), Floor by floor (turn the solid, Floor buttons), Views (Look from Front / Right / Top), Kangaroo Corner cube nets (fold on screen), You do x7 mixed, Ready check. I do, We do, You do. The JSON saves the ratio typed, seconds per item, one record per item. Paper Unit_078_Test_Volume_CubesViews.docx: 16 questions, Part 1 Q1-12 pass 10/12, Part 2 Q13-14 Recall + Q15-16 Kangaroo target 3/4, key question Q12. Gate verify_u78_plan.py --html PASS.' },
+  currentUnit: { n:79, topic:'Volume, part 2: length x breadth x height, the cube, how tall (volume / floor), litres and ml (Shaping Maths 5A Chapter 6)', status:'Lesson + Paper Pending', buildNote:'Built 23 Nov 2026 per BUILD_PLAN_MATH_U79_Volume_FloorTimesFloors.md v1.1. Lesson Volume_Lesson_FloorTimesFloors.html: Fix-It (Watch, Together, Twin) on U78 Q12, Q8, Q6 and School Test 4 Q19, then floor x floors, the cube, how tall, litres and ml, Kangaroo Corner number strip, You do, Ready check. FRONT and RIGHT markers on every solid picture. Paper Unit_079_Test_Volume_FloorTimesFloors.docx: 16 questions, 4 question pages plus key. Gate verify_u79_plan.py --html PASS; lesson driven at 390/810/1280, right and wrong paths, 0 errors.' },
   lastUnit: {
+    n:78, outOf:12, score:9, markedScore:10, pct:75, delta:3, prevScore:6, prevOutOf:12, prevLabel:'U77',
+    coached: false, independentResult: null, distanceFromClass: 'Shaping Maths 5A Chapter 6 Volume, the live chapter. Sat alone (header box ticked); lesson JSON shows the whole lesson done, 13.8 active minutes',
+    patternLabel: 'Unit 78 &mdash; Volume 1, scanned 21 Nov 2026 &mdash; Part 1 9/12 verified (marked 10/12) &middot; Part 2 4/4 &middot; sat alone',
+    patternInsight: '<strong>Part 1 9/12 verified (teacher marked 10/12) &middot; Part 2 4/4.</strong> Pass 10/12 not reached on the verified count; Part 2 target 3/4 reached. Misses: Q6 side view (the paper had no FRONT or RIGHT marker), Q8 full box (14, key 7), Q12 second answer (120, key 15). Full record: TEST_RECORD_U78.md. Observation only.',
+    analysisLabel: 'Next: Unit 79 &mdash; Volume 2: floor x floors, the cube, how tall, litres and ml (built 23 Nov 2026, plan v1.1)',
+    analysisInsight: 'U79 is a lesson then a 16-question paper. Chapter 6 Volume, A4 to A6. Every solid picture now carries FRONT and RIGHT markers.',
+    qSummary: '<strong>Part 1 9/12 (marked 10/12) | Part 2 4/4</strong> &mdash; U78',
+    qBreakdown: [
+      { q:'Part 1', topic:'Volume 1: floors, views, nets', lvl:'m', pass:false, note:'9/12 verified, 10/12 marked. Misses Q6, Q8, Q12 second answer.' },
+      { q:'Part 2', topic:'Recall + Kangaroo', lvl:'h', pass:true, note:'4/4.' }
+    ]
+  },
+  _U77archived: {
     n:77, outOf:12, score:6, markedScore:6, pct:50, delta:null, prevScore:39, prevOutOf:50, prevLabel:'U76 (50-mark mock, not comparable)',
     coached: false, independentResult: null, distanceFromClass: 'Shaping Maths 5A Chapter 5 Ratio, the day before the school test (Mon 16 Nov). Papers scanned 15 Nov, 21 and 53 minutes at most after the lesson JSON was saved; header provenance blank',
     patternLabel: 'Unit 77 &mdash; Sunday top-up, pinned paper &mdash; Part 1 6/12, Challenge 2/4 (verified = marked) &middot; provenance not stated',
@@ -989,24 +1002,39 @@ var PREM_DATA = {
     { n:74, score:9, outOf:12, delta:null, color:'linear-gradient(135deg,#3F51B5,#283593)', star:false },
     { n:75, score:9, outOf:12, delta:0, color:'linear-gradient(135deg,#3F51B5,#283593)', star:false, recallScore:3, recallOutOf:4 },
     { n:76, score:39, outOf:50, delta:0, color:'linear-gradient(135deg,#3F51B5,#283593)', star:false },
-    { n:77, score:6, outOf:12, delta:null, color:'linear-gradient(135deg,#3F51B5,#283593)', star:false }
+    { n:77, score:6, outOf:12, delta:null, color:'linear-gradient(135deg,#3F51B5,#283593)', star:false },
+    { n:78, score:9, outOf:12, delta:3, color:'linear-gradient(135deg,#0277BD,#01579B)', star:false }
   ],
 
   // ── Unit log (newest first — renders Dashboard session log) ───────
   unitLog: [
+    {
+      n: 79,
+      badge: 'linear-gradient(135deg,#0277BD,#01579B)',
+      title: 'Unit 79 &mdash; Volume 2: floor x floors &middot; the cube &middot; how tall &middot; litres and ml (Shaping Maths 5A Chapter 6)',
+      tags: [
+        { t:'Built 23 Nov 2026 (plan v1.1)', c:'tblue' },
+        { t:'Not yet done', s:'background:#FFF3E0;color:#F57F17;font-weight:700' },
+        { t:'Lesson: Fix-It Watch / Together / Twin, then I do / We do / You do', c:'tgreen' },
+        { t:'Paper: 16 questions, 4 question pages + key', c:'tgreen' },
+        { t:'Gates: plan gate --html PASS + lesson driven at 3 widths, 0 errors', c:'tgreen' }
+      ],
+      note: 'Built from BUILD_PLAN_MATH_U79_Volume_FloorTimesFloors.md v1.1. Fix-It on U78 Q12, Q8, Q6 and School Test 4 Q19; length x breadth x height, the cube, how tall, litres and ml; Kangaroo Corner number strip. FRONT and RIGHT markers on every solid picture. Next unit waits for the U79 result and TEST_RECORD_U79.md.',
+      status: 'live'
+    },
     {
       n: 78,
       badge: 'linear-gradient(135deg,#3F51B5,#283593)',
       title: 'Unit 78 &mdash; Volume 1: floor by floor &middot; views &middot; Kangaroo: cube nets (Shaping Maths 5A Chapter 6)',
       tags: [
         { t:'Built 16 Nov 2026 (plan v1.0)', c:'tblue' },
-        { t:'Not yet done', s:'background:#FFF3E0;color:#F57F17;font-weight:700' },
+        { t:'Part 1 9/12 verified (marked 10/12) &middot; Part 2 4/4 &middot; sat alone', s:'background:#E8EAF6;color:#283593;font-weight:700' },
         { t:'6 screens: I do / We do / You do', c:'tgreen' },
         { t:'Paper: 16 questions (12 + 2 Recall + 2 Kangaroo), key Q12', c:'tgreen' },
         { t:'Gates: plan gate --html PASS + every screen driven and looked at', c:'tgreen' }
       ],
-      note: 'Built from BUILD_PLAN_MATH_U78_Volume_CubesAndViews.md v1.0. Fix-It on three School Test 3 slips, floor by floor, front/side/top views, Kangaroo Corner cube nets. Part 1 pass 10/12, Part 2 target 3/4, key question Q12. Next unit waits for the U78 result, School Test 4 (Ratio) and the answer on the decimal-ratio review note.',
-      status: 'live'
+      note: 'Built from BUILD_PLAN_MATH_U78_Volume_CubesAndViews.md v1.0. Fix-It on three School Test 3 slips, floor by floor, front/side/top views, Kangaroo Corner cube nets. Part 1 pass 10/12, Part 2 target 3/4, key question Q12. Record: TEST_RECORD_U78.md. Misses Q6 (side view, no FRONT or RIGHT marker on the paper), Q8 (14, key 7), Q12 second answer (120, key 15).',
+      status: 'done'
     },
     {
       n: 77,

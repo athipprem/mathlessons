@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Volume 2: floor × floors, litres, the middle trick</title><style>:root{--nav:#3F51B5;--navd:#283593;--bg:#E8EAF6;--card:#fff;--ink:#212121;--ok:#2E7D32;--okbg:#E8F5E9;--warn:#8D6E00;--warnbg:#FFF8E1;--r0:#3F51B5;--r1:#EF6C00;--gap:#F9A825;--line:#C5CAE9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;font-size:17px}
+.topnav{background:var(--nav);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.tnav-x{color:#fff;text-decoration:none;font-size:20px;line-height:1;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.18)}
+.tnav-title{font-size:15px;font-weight:700;flex:1;min-width:0;text-align:center}
+.tnav-pill{background:rgba(255,255,255,.22);padding:3px 10px;border-radius:12px;font-size:14px}
+.tnav-btns{display:flex;gap:6px}
+.tnav-btns button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff;padding:6px 12px;border-radius:8px;font-size:14px;cursor:pointer}
+.tnav-btns button:disabled{opacity:.4;cursor:not-allowed}
+.screen{display:none;flex:1;padding:14px;max-width:780px;margin:0 auto;width:100%}
+.screen.active{display:block}
+h1{font-size:1.45rem;color:var(--navd);margin:4px 0 6px}
+h2{font-size:1.15rem;color:var(--navd);margin:0 0 8px}
+p{line-height:1.55;margin:6px 0}
+.lead{font-size:1.05rem;color:#37474F}
+.card{background:var(--card);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card.locked{display:none}
+.stage{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--navd);border-radius:20px;padding:2px 12px;margin-bottom:8px;text-transform:uppercase}
+.stage.we{background:#00796B}.stage.you{background:#C62828}
+.hab-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.hab{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 8px;font-size:.88rem}
+.hab.on{border-color:var(--navd);background:#E8EAF6;box-shadow:0 0 0 2px var(--navd) inset}
+.hab summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;text-align:center}
+.hab summary::-webkit-details-marker{display:none}
+.hab svg{width:64px;height:44px}
+.hab .hw{margin-top:6px;font-size:.84rem;line-height:1.4;font-weight:400;text-align:left}
+@media(max-width:560px){.hab-strip{grid-template-columns:1fr}.hab summary{flex-direction:row;justify-content:flex-start;gap:10px}}
+.qbox{background:#FFFDE7;border:2px solid #FBC02D;border-radius:12px;padding:12px 14px;font-size:1.08rem;line-height:1.6;margin:8px 0}
+.qbox .w{cursor:pointer;border-radius:4px;padding:0 1px}
+.qbox .w.hit{background:#FFEB3B;font-weight:800}.qbox .w.miss{background:#FFCDD2}
+.pic{background:#F5F7FF;border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;min-height:60px}
+.brow{margin:6px 0}
+.blab{font-size:.85rem;font-weight:700;color:#455A64;margin-bottom:2px}
+.bxs{display:flex;gap:3px;flex-wrap:nowrap}
+.bx{flex:0 1 34px;min-width:20px;height:30px;border-radius:5px;border:2px solid #90A4AE;background:#fff;color:#fff;font-style:normal;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:all .25s}
+.bx.lit.r0{background:var(--r0);border-color:var(--navd)}
+.bx.lit.r1{background:var(--r1);border-color:#BF360C}
+.bx.gp{background:var(--gap);border-color:#F57F17;color:#3E2723}
+.bx.dim{opacity:.55}
+.pnote{margin-top:6px;font-weight:700;color:var(--navd);min-height:1.3em}
+.rt{border-collapse:collapse;margin:4px auto;text-align:center}
+.rt td{padding:4px 12px;font-weight:800;font-size:1.2rem;border-radius:6px}
+.rt .rl{font-size:.8rem;font-weight:700;color:#607D8B;text-align:right}
+.rt .ar td{font-size:.95rem;color:#C62828;padding:0 12px}
+.rt td.hl{background:#C8E6C9}
+.rt .rc{color:#2E7D32;font-size:.95rem}
+.grp{margin:6px 0;padding:6px 8px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.grp.ok{border-color:#2E7D32;background:var(--okbg)}
+.grp .dots{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+.gset{display:inline-flex;gap:2px;padding:2px 4px;border:2px solid #3F51B5;border-radius:6px}
+.dot{width:10px;height:10px;border-radius:50%;background:#3F51B5;display:inline-block}
+.dot.left{background:#C62828}
+.gset.left{border-color:#C62828}
+.glab{font-weight:700;font-size:.95rem}
+.wls{margin:6px 0}
+.wl{display:none;border-left:5px solid #3F51B5;background:#fff;padding:6px 10px;margin:5px 0;border-radius:0 8px 8px 0}
+.wl.on{display:block}
+.wl .m{display:block;font-size:1.15rem;font-weight:800;font-family:Consolas,'Courier New',monospace;color:#1A237E}
+.wl .why{display:block;font-size:.9rem;color:#455A64}
+.wl[data-card=K]{border-color:#F9A825}.wl[data-card=A3],.wl[data-card^=R]{border-color:#00796B}.wl[data-card=D]{border-color:#C62828}
+.narr{background:#E3F2FD;border-radius:10px;padding:10px 12px;font-size:1.05rem;font-weight:600;color:#0D47A1;margin:8px 0;min-height:3.2em}
+.btn{background:var(--nav);color:#fff;border:0;border-radius:10px;padding:10px 20px;font-size:1rem;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
+.btn.alt{background:#fff;color:var(--navd);border:2px solid var(--navd)}
+.btn:disabled{background:#B0BEC5;cursor:not-allowed}
+.btn.big{padding:12px 28px;font-size:1.08rem}
+.btn.tog{background:#00796B}
+.fb{margin:8px 0;padding:8px 12px;border-radius:10px;font-weight:600;display:none}
+.fb.err{display:block;background:var(--warnbg);border:2px solid #F9A825;color:#5D4037}
+.fb.good{display:block;background:var(--okbg);border:2px solid #66BB6A;color:#1B5E20}
+.fb.info{display:block;background:#E3F2FD;border:2px solid #64B5F6;color:#0D47A1}
+.step{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}
+.step.cur{border-color:var(--navd);box-shadow:0 0 0 2px #C5CAE9}
+.step.done{border-color:#66BB6A;background:#F1F8E9}
+.step.pend{display:none}
+.shw{font-family:Consolas,'Courier New',monospace;font-weight:800;font-size:1.1rem;color:#1A237E}
+.brow2{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0;font-family:Consolas,'Courier New',monospace;font-size:1.15rem;font-weight:800;color:#1A237E}
+input.in{width:84px;font-size:1.15rem;padding:7px 8px;border:2px solid #7986CB;border-radius:8px;font-family:Consolas,'Courier New',monospace;font-weight:700;text-align:center}
+input.in.sm{width:62px}
+input.in:disabled{background:#ECEFF1;border-color:#B0BEC5}
+.sfx{font-weight:700;color:#455A64}
+.slipflag{background:#FFF3E0;border:2px dashed #EF6C00;border-radius:10px;padding:6px 10px;font-weight:700;color:#BF360C;margin:6px 0;font-size:.97rem}
+.hint{background:#FFFDE7;border:2px solid #FBC02D;border-radius:10px;padding:6px 10px;margin:6px 0;font-size:.97rem;display:none}
+.hint.on{display:block}
+.checklist{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.checklist span{background:#ECEFF1;border-radius:20px;padding:3px 12px;font-size:.88rem;font-weight:700;color:#455A64}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+@media(max-width:480px){.pick{grid-template-columns:1fr}}
+.pick button{background:#fff;border:2px solid #7986CB;border-radius:10px;padding:10px;font-size:1rem;font-weight:700;cursor:pointer;color:#1A237E}
+.pick button.right{background:#C8E6C9;border-color:#2E7D32}
+.pick button.wrong{background:#FFE0B2;border-color:#EF6C00}
+.pick button:disabled{cursor:default}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+@media(max-width:480px){.cmp{grid-template-columns:1fr}}
+.cmp .col{border-radius:10px;padding:8px;border:2px solid #66BB6A;background:#F1F8E9}
+.cmp .col.bad{border-color:#EF9A9A;background:#FFEBEE}
+.cmp .ct{font-weight:800;margin-bottom:4px}
+.xl{display:none;border-left:5px solid #C62828;background:#fff;padding:6px 10px;margin:5px 0;border-radius:0 8px 8px 0}
+.xl.on{display:block}
+.xl .m{display:block;font-size:1.15rem;font-weight:800;font-family:Consolas,'Courier New',monospace;color:#B71C1C}
+.xl .why{display:block;font-size:.9rem;color:#455A64}
+.fin{text-align:center;font-size:1.25rem;font-weight:700;line-height:1.7;padding:22px 12px}
+.done-sum{color:#1B5E20;font-weight:700}
+.savezone{max-width:780px;margin:6px auto 16px;padding:12px;text-align:center;width:100%}
+.savezone .sstat{font-size:.92rem;margin-bottom:8px;color:#8D6E00}
+.savezone.saved .sstat{color:#1B5E20}
+#savebtn{background:#2E7D32;color:#fff;border:0;border-radius:12px;padding:14px 40px;font-size:1.1rem;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#savebtn:disabled{background:#B0BEC5;box-shadow:none;cursor:not-allowed}
+.savezone.pulse #savebtn{animation:sv .9s ease 3}
+@keyframes sv{50%{transform:scale(1.08)}}
+#unsavedov{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:18px}
+#unsavedov.on{display:flex}
+#unsavedov .box{background:#fff;border:4px solid #F9A825;border-radius:16px;padding:20px;max-width:420px;text-align:center;color:#3E2723}
+#unsavedov .box p{font-weight:700;margin-bottom:12px}
+#unsavedov button{border:0;border-radius:10px;padding:10px 18px;font-size:1rem;font-weight:700;margin:4px;cursor:pointer}
+#unsavedov .stay{background:#2E7D32;color:#fff}#unsavedov .leave{background:#ECEFF1;color:#37474F}
+.lockmsg{font-size:.9rem;color:#78909C;text-align:center;margin:6px 0}
+.cardbox{background:#FFF8E1;border:2px solid #FFCA28;border-radius:12px;padding:6px 10px;margin:8px 0;font-size:.88rem}
+.cardbox summary{cursor:pointer;font-weight:800;color:#8D6E00}
+.cardbox ul{list-style:none;margin:6px 0 2px}
+.cardbox li{margin:3px 0;line-height:1.4}
+.cardbox li b{color:#BF360C}
+.svgwrap{background:#F5F7FF;border:1px solid var(--line);border-radius:12px;padding:6px;margin:8px 0;text-align:center;touch-action:pan-y;user-select:none}
+.svgwrap svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.ctl button{background:#fff;border:2px solid #7986CB;border-radius:10px;padding:7px 12px;font-size:.95rem;font-weight:700;color:#1A237E;cursor:pointer}
+.ctl button.on{background:#FFE082;border-color:#F57F17}
+.cnt{text-align:center;font-weight:800;color:#BF360C;min-height:1.4em}
+.hintline{text-align:center;font-size:.85rem;color:#607D8B}
+.vpic{display:flex;justify-content:center;margin:6px 0}
+.vcap{text-align:center;font-weight:700;color:var(--navd);margin:4px 0}
+.vcol{display:flex;gap:6px;align-items:flex-end;justify-content:center;margin:6px 0}
+.vcol .c{display:flex;flex-direction:column;align-items:center;gap:3px}
+.vcol .stk{display:flex;flex-direction:column-reverse;gap:1px;min-height:8px}
+.vcol .stk i{display:block;width:26px;height:26px;background:#BBDEFB;border:2px solid #1A237E}
+.vcol button{width:34px;height:30px;border:2px solid #7986CB;background:#fff;border-radius:8px;font-weight:800;font-size:1.05rem;color:#1A237E;cursor:pointer}
+.tgrid{display:grid;gap:3px;justify-content:center;margin:6px auto}
+.tgrid button{width:40px;height:40px;border:2px solid #1A237E;background:#fff;border-radius:4px;cursor:pointer}
+.tgrid button.on{background:#BBDEFB}
+.netrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+@media(max-width:480px){.netrow{gap:6px}}
+.netc{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px;text-align:center}
+.netc.sel{border-color:#2E7D32;background:#F1F8E9}
+.netc .nm{font-weight:800;color:#455A64;font-size:.9rem}
+.netc svg{max-width:100%;height:80px}
+.netc button{margin:3px 2px;background:#fff;border:2px solid #7986CB;border-radius:8px;padding:5px 10px;font-weight:700;color:#1A237E;cursor:pointer;font-size:.9rem}
+.netc button.pickb{background:#E8EAF6}
+.netc button.right{background:#C8E6C9;border-color:#2E7D32}
+.netc button.wrong{background:#FFE0B2;border-color:#EF6C00}
+.foldstage{perspective:700px;height:230px;display:flex;align-items:center;justify-content:center;background:#ECEFF1;border-radius:12px;margin:8px 0;overflow:hidden}
+.foldroot{position:relative;width:40px;height:40px;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(-25deg)}
+.fsq{position:absolute;width:40px;height:40px;transform-style:preserve-3d;background:rgba(144,202,249,.85);border:2px solid #1A237E;display:flex;align-items:center;justify-content:center;font-weight:800;color:#0D1B6B;box-sizing:border-box}
+.fsq.clash{background:rgba(239,83,80,.8);color:#fff}
+.fsq.sh{background:rgba(255,213,79,.9)}
+.rules{background:#E8F5E9;border:2px solid #66BB6A;border-radius:12px;padding:8px 12px;font-weight:700;color:#1B5E20;margin:8px 0}
+.netgrid{display:inline-grid;gap:0}
+.nsq{border:2px solid #1A237E;background:#E3F2FD;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-weight:800;color:#1A237E}
+.nsq.sh{background:#FFE082}
+.nsq.tap{cursor:pointer}
+.nsq.tap:hover{background:#C8E6C9}
+.nsq.chosen{background:#C8E6C9;box-shadow:0 0 0 3px #2E7D32 inset}
+.nsq.wrongc{background:#FFE0B2}
+.tgl{margin-left:8px}
+.fixhead{background:#FFF3E0;border:2px dashed #EF6C00;border-radius:12px;padding:8px 12px;margin:8px 0}
+.slipq{font-weight:700;margin:6px 0}
+.sect-note{font-size:.95rem;color:#455A64}
+.k-badge{display:inline-block;background:#FF8F00;color:#fff;border-radius:20px;padding:2px 12px;font-weight:800;font-size:.8rem;margin-bottom:6px}
+
+.why{font-size:.95rem;color:#455A64;font-weight:600;margin:2px 0 4px}
+select.in{width:92px;font-size:1.1rem;padding:7px 6px;border:2px solid #7986CB;border-radius:8px;font-weight:700;background:#fff;color:#1A237E}
+select.in:disabled{background:#ECEFF1;border-color:#B0BEC5}
+.boxpic{display:flex;flex-direction:column;gap:10px;align-items:flex-start;overflow-x:auto;max-width:100%}
+.bxrow .blab{margin-bottom:3px}
+.slabrow{display:flex;gap:8px;align-items:flex-start;flex-wrap:nowrap}
+.slabc .fl{font-size:.72rem;font-weight:800;color:#BF360C;text-align:center;margin-top:2px}
+.bxrow .tot{font-weight:800;color:#1B5E20;margin-top:3px}
+.stacker .cnt,.litre .cnt{font-size:.9rem}
+.cnt.hit{color:#1B5E20}
+.stripgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:8px 0;touch-action:none;user-select:none}
+.stripgrid .sc{background:#fff;border:2px solid #90A4AE;border-radius:6px;text-align:center;font-weight:800;color:#455A64;padding:6px 0;font-size:.95rem;cursor:pointer}
+.stripgrid .sc.win{background:#FFE082;border-color:#F57F17;color:#3E2723}
+.stripgrid .sc.win.hit{background:#A5D6A7;border-color:#2E7D32;color:#1B5E20}
+.stripsum{text-align:center;font-weight:800;font-size:1.1rem;color:#1A237E;min-height:1.5em;font-family:Consolas,'Courier New',monospace}
+.stripsum.hit{color:#1B5E20}
+</style></head>
+<body>
+<nav class="topnav"><a class="tnav-x" id="xclose" href="https://athipprem.github.io/mathlessons/index.html" onclick="return xClick(event)" aria-label="Close and go back to the hub" title="Close">&#10005;</a>
+<span class="tnav-title">Volume 2 · U79</span><span class="tnav-pill" id="pill">1 / 6</span>
+<div class="tnav-btns"><button type="button" id="pv">&#8592; Back</button><button type="button" id="nxt">Next &#8594;</button></div></nav>
+<section class="screen" id="s0"><h1>Fix-It 🔧</h1><p class="lead">Four questions went wrong before. For each one: 👀 watch me → 🤝 do it with me → 💪 do a twin alone.</p><p class="sect-note">Why learn volume? Boxes, tanks and rooms all hold things. Volume tells you how much.</p><details class="cardbox" open><summary>My card</summary><ul><li><b>FLOOR × FLOORS:</b> volume = length × breadth × height. Find the floor first. Then × the height.</li><li><b>HOW TALL?</b> height = volume ÷ the floor. (How many floors make the volume?)</li><li><b>LITRES:</b> 1 cm³ = 1 ml. 1000 cm³ = 1 l.</li><li><b>VIEWS:</b> stand where the arrow is. From the RIGHT, the front row is on your left.</li><li><b>WANT:</b> read the LAST sentence first. Two question marks? Write two answers.</li><li><b>1 BOX FIRST:</b> in a bar model, find 1 box first. Then multiply.</li></ul></details><div class="card locked" id="sec_FX12w"><span class="stage">Watch me</span><h2>Fix 1 · Two question marks</h2><div class="qbox">Box A is 6 cubes long, 5 cubes wide and 4 cubes high. Box B is 7 cubes long, 5 cubes wide and 3 cubes high. Kai says: '6 + 5 + 4 = 15 and 7 + 5 + 3 = 15, so they hold the same number of cubes.' Is Kai right? How many more cubes does the bigger box hold?</div><div class="walk" id="walk_FX12w"><div class="pic" id="pic_FX12w"></div><div class="narr" id="narr_FX12w" aria-live="polite">Press Next step. I will go slowly.</div><button type="button" class="btn big" id="ns_FX12w">Next step ▸</button><div class="wls"><div class="wl" data-card="V"><span class="m">Floor = 6 × 5</span><span class="why">FLOOR × FLOORS: the floor is length × breadth</span></div><div class="wl" data-card="V"><span class="m">= 30</span><span class="why">6 × 5 = 30</span></div><div class="wl" data-card="V"><span class="m">Box A = 30 × 4</span><span class="why">4 floors: × the height</span></div><div class="wl" data-card="V"><span class="m">= 120</span><span class="why">30 × 4 = 120</span></div><div class="wl" data-card="V"><span class="m">Floor = 7 × 5</span><span class="why">FLOOR × FLOORS: the floor is length × breadth</span></div><div class="wl" data-card="V"><span class="m">= 35</span><span class="why">7 × 5 = 35</span></div><div class="wl" data-card="V"><span class="m">Box B = 35 × 3</span><span class="why">3 floors: × the height</span></div><div class="wl" data-card="V"><span class="m">= 105</span><span class="why">35 × 3 = 105</span></div><div class="wl" data-card="K"><span class="m">Kai right? = No</span><span class="why">120 cubes is not 105 cubes</span></div><div class="wl" data-card="K"><span class="m">More = 120 − 105</span><span class="why">WANT: how many MORE — take away</span></div><div class="wl" data-card="K"><span class="m">= 15</span><span class="why">120 − 105 = 15</span></div></div></div></div><div class="card locked" id="sec_FX12r"></div><div class="card locked" id="sec_FX12t"></div><div class="card locked" id="sec_FX8w"><span class="stage">Watch me</span><h2>Fix 2 · Cubes to fill the box</h2><div class="qbox">How many more 1-cm cubes are needed to make this solid into a full cuboid of the same length, width and height?</div><div class="walk" id="walk_FX8w"><div class="pic" id="pic_FX8w"></div><div class="narr" id="narr_FX8w" aria-live="polite">Press Next step. I will go slowly.</div><button type="button" class="btn big" id="ns_FX8w">Next step ▸</button><div class="wls"><div class="wl" data-card="V"><span class="m">Floor = 3 × 2</span><span class="why">the full box: each floor is the whole rectangle</span></div><div class="wl" data-card="V"><span class="m">= 6</span><span class="why">3 × 2 = 6</span></div><div class="wl" data-card="V"><span class="m">Box = 6 × 3</span><span class="why">3 floors in the full box</span></div><div class="wl" data-card="V"><span class="m">= 18</span><span class="why">6 × 3 = 18</span></div><div class="wl" data-card="V"><span class="m">Cubes now = 11</span><span class="why">count floor by floor</span></div><div class="wl" data-card="K"><span class="m">Add = 18 − 11</span><span class="why">WANT: how many MORE cubes to make the box</span></div><div class="wl" data-card="K"><span class="m">= 7</span><span class="why">18 − 11 = 7</span></div></div></div></div><div class="card locked" id="sec_FX8r"></div><div class="card locked" id="sec_FX8t"></div><div class="card locked" id="sec_FX6w"><span class="stage">Watch me</span><h2>Fix 3 · The side view</h2><div class="qbox">Which picture shows the SIDE view (from the right) of this solid?</div><div class="walk" id="walk_FX6w"><div class="pic" id="pic_FX6w"></div><div class="narr" id="narr_FX6w" aria-live="polite">Press Next step. I will go slowly.</div><button type="button" class="btn big" id="ns_FX6w">Next step ▸</button><div class="wls"><div class="wl" data-card="W"><span class="m">Side view = 2 , 3</span><span class="why">stand at the RIGHT arrow: the front row is on your left</span></div></div></div></div><div class="card locked" id="sec_FX6r"></div><div class="card locked" id="sec_FX6t"></div><div class="card locked" id="sec_FX19w"><span class="stage">Watch me</span><h2>Fix 4 · Whole triangle minus a part</h2><div class="qbox">In the figure, HIJK is a rectangle. The area of triangle KXJ is 153 cm². Find the area of triangle JXM.</div><div class="walk" id="walk_FX19w"><div class="pic" id="pic_FX19w"></div><div class="narr" id="narr_FX19w" aria-live="polite">Press Next step. I will go slowly.</div><button type="button" class="btn big" id="ns_FX19w">Next step ▸</button><div class="wls"><div class="wl" data-card="T"><span class="m">Triangle KMJ = 25 × 16</span><span class="why">M is on the top side, so the height is 16</span></div><div class="wl" data-card="T"><span class="m">= 400</span><span class="why">25 × 16 = 400</span></div><div class="wl" data-card="T"><span class="m">Triangle KMJ = 400 ÷ 2</span><span class="why">every triangle: ÷ 2</span></div><div class="wl" data-card="T"><span class="m">= 200</span><span class="why">400 ÷ 2 = 200</span></div><div class="wl" data-card="T"><span class="m">JXM = 200 − 153</span><span class="why">whole − the shaded part</span></div><div class="wl" data-card="T"><span class="m">= 47</span><span class="why">200 − 153 = 47</span></div></div></div></div><div class="card locked" id="sec_FX19r"></div><div class="card locked" id="sec_FX19t"></div><p class="lockmsg" id="lockmsg_0">Finish every step above to open Next.</p></section><section class="screen" id="s1"><h1>Floor × floors 📦</h1><p class="lead">Floor × floors is floor by floor, when every floor is the same.</p><details class="cardbox" open><summary>My card</summary><ul><li><b>FLOOR × FLOORS:</b> volume = length × breadth × height. Find the floor first. Then × the height.</li><li><b>HOW TALL?</b> height = volume ÷ the floor. (How many floors make the volume?)</li><li><b>LITRES:</b> 1 cm³ = 1 ml. 1000 cm³ = 1 l.</li><li><b>VIEWS:</b> stand where the arrow is. From the RIGHT, the front row is on your left.</li><li><b>WANT:</b> read the LAST sentence first. Two question marks? Write two answers.</li><li><b>1 BOX FIRST:</b> in a bar model, find 1 box first. Then multiply.</li></ul></details><div class="card locked" id="sec_C1"><span class="stage">I do · watch</span><h2>Build it floor by floor</h2><div class="qbox">This cuboid is made of 1-cm cubes. It is 6 cubes long, 3 cubes wide and 4 cubes high. What is its volume?</div><div class="walk" id="walk_C1"><div class="pic" id="pic_C1"></div><div class="narr" id="narr_C1" aria-live="polite">Press Next step. I will go slowly.</div><button type="button" class="btn big" id="ns_C1">Next step ▸</button><div class="wls"><div class="wl" data-card="V"><span class="m">Floor = 6 × 3</span><span class="why">FLOOR × FLOORS: the floor is length × breadth</span></div><div class="wl" data-card="V"><span class="m">= 18</span><span class="why">6 × 3 = 18</span></div><div class="wl" data-card="V"><span class="m">Volume = 18 × 4</span><span class="why">4 floors: × the height</span></div><div class="wl" data-card="V"><span class="m">= 72</span><span class="why">18 × 4 = 72</span></div><div class="wl" data-card="V"><span class="m">Volume = 72 cm³</span><span class="why">answer in cm³</span></div></div></div></div><div class="card locked" id="sec_C2"></div><div class="card locked" id="sec_C3"></div><div class="card locked" id="sec_C4"></div><p class="lockmsg" id="lockmsg_1">Finish every step above to open Next.</p></section><section class="screen" id="s2"><h1>Litres and cm³ 🧃</h1><p class="lead">1 cm³ holds 1 ml. 1000 cm³ holds 1 litre.</p><details class="cardbox" open><summary>My card</summary><ul><li><b>FLOOR × FLOORS:</b> volume = length × breadth × height. Find the floor first. Then × the height.</li><li><b>HOW TALL?</b> height = volume ÷ the floor. (How many floors make the volume?)</li><li><b>LITRES:</b> 1 cm³ = 1 ml. 1000 cm³ = 1 l.</li><li><b>VIEWS:</b> stand where the arrow is. From the RIGHT, the front row is on your left.</li><li><b>WANT:</b> read the LAST sentence first. Two question marks? Write two answers.</li><li><b>1 BOX FIRST:</b> in a bar model, find 1 box first. Then multiply.</li></ul></details><div class="card locked" id="sec_W1"><span class="stage">I do · watch</span><h2>A litre is 1000 cubes</h2><div class="qbox">A fish tank is 25 cm long, 16 cm wide and 10 cm high. How many litres of water does it hold when full?</div><div class="walk" id="walk_W1"><div class="pic" id="pic_W1"></div><div class="narr" id="narr_W1" aria-live="polite">Press Next step. I will go slowly.</div><button type="button" class="btn big" id="ns_W1">Next step ▸</button><div class="wls"><div class="wl" data-card="V"><span class="m">Floor = 25 × 16</span><span class="why">FLOOR × FLOORS: the floor is length × breadth</span></div><div class="wl" data-card="V"><span class="m">= 400</span><span class="why">25 × 16 = 400</span></div><div class="wl" data-card="V"><span class="m">Volume = 400 × 10</span><span class="why">10 floors: × the height</span></div><div class="wl" data-card="V"><span class="m">= 4000</span><span class="why">400 × 10 = 4000</span></div><div class="wl" data-card="L"><span class="m">Litres = 4000 ÷ 1000</span><span class="why">LITRES: 1000 cm³ = 1 l</span></div><div class="wl" data-card="L"><span class="m">= 4</span><span class="why">4000 ÷ 1000 = 4</span></div><div class="wl" data-card="L"><span class="m">Answer = 4 l</span><span class="why">answer in litres</span></div></div></div></div><div class="card locked" id="sec_W2"></div><div class="card locked" id="sec_W3"></div><p class="lockmsg" id="lockmsg_2">Finish every step above to open Next.</p></section><section class="screen" id="s3"><span class="k-badge">KANGAROO CORNER</span><h1>The MIDDLE TRICK 🦘</h1><p class="lead">Your MIDDLE TRICK from June. Kangaroo loves it.</p><div class="rules">Numbers in a row: the middle number = the sum ÷ how many. No middle? It sits between two numbers.</div><details class="cardbox"><summary>My card</summary><ul><li><b>FLOOR × FLOORS:</b> volume = length × breadth × height. Find the floor first. Then × the height.</li><li><b>HOW TALL?</b> height = volume ÷ the floor. (How many floors make the volume?)</li><li><b>LITRES:</b> 1 cm³ = 1 ml. 1000 cm³ = 1 l.</li><li><b>VIEWS:</b> stand where the arrow is. From the RIGHT, the front row is on your left.</li><li><b>WANT:</b> read the LAST sentence first. Two question marks? Write two answers.</li><li><b>1 BOX FIRST:</b> in a bar model, find 1 box first. Then multiply.</li></ul></details><div class="card locked" id="sec_K1"><span class="stage">I do · watch</span><h2>Slide the window</h2><div class="qbox">Three numbers in a row (like 4, 5, 6) add up to 57. What is the largest of them?</div><div class="walk" id="walk_K1"><div class="pic" id="pic_K1"></div><div class="narr" id="narr_K1" aria-live="polite">Press Next step. I will go slowly.</div><button type="button" class="btn big" id="ns_K1">Next step ▸</button><div class="wls"><div class="wl" data-card="C"><span class="m">Middle = 57 ÷ 3</span><span class="why">MIDDLE NUMBER: the sum ÷ how many numbers</span></div><div class="wl" data-card="C"><span class="m">= 19</span><span class="why">57 ÷ 3 = 19</span></div><div class="wl" data-card="C"><span class="m">Numbers = 18, 19, 20</span><span class="why">count out from the middle</span></div><div class="wl" data-card="C"><span class="m">Largest = 20</span><span class="why">the last one</span></div></div></div></div><div class="card locked" id="sec_K2"></div><div class="card locked" id="sec_K3"></div><p class="lockmsg" id="lockmsg_3">Finish every step above to open Next.</p></section><section class="screen" id="s4"><h1>Your turn 💪</h1><p class="lead">Seven questions on your own. Do each one alone first.</p><details class="cardbox" open><summary>My card</summary><ul><li><b>FLOOR × FLOORS:</b> volume = length × breadth × height. Find the floor first. Then × the height.</li><li><b>HOW TALL?</b> height = volume ÷ the floor. (How many floors make the volume?)</li><li><b>LITRES:</b> 1 cm³ = 1 ml. 1000 cm³ = 1 l.</li><li><b>VIEWS:</b> stand where the arrow is. From the RIGHT, the front row is on your left.</li><li><b>WANT:</b> read the LAST sentence first. Two question marks? Write two answers.</li><li><b>1 BOX FIRST:</b> in a bar model, find 1 box first. Then multiply.</li></ul></details><div class="card locked" id="sec_Y1"></div><div class="card locked" id="sec_Y2"></div><div class="card locked" id="sec_Y3"></div><div class="card locked" id="sec_Y4"></div><div class="card locked" id="sec_Y5"></div><div class="card locked" id="sec_Y6"></div><div class="card locked" id="sec_Y7"></div><p class="lockmsg" id="lockmsg_4">Finish every step above to open Next.</p></section><section class="screen" id="s5"><h1>Ready check ✅</h1><p class="lead">One last question. Then you are done.</p><details class="cardbox"><summary>My card</summary><ul><li><b>FLOOR × FLOORS:</b> volume = length × breadth × height. Find the floor first. Then × the height.</li><li><b>HOW TALL?</b> height = volume ÷ the floor. (How many floors make the volume?)</li><li><b>LITRES:</b> 1 cm³ = 1 ml. 1000 cm³ = 1 l.</li><li><b>VIEWS:</b> stand where the arrow is. From the RIGHT, the front row is on your left.</li><li><b>WANT:</b> read the LAST sentence first. Two question marks? Write two answers.</li><li><b>1 BOX FIRST:</b> in a bar model, find 1 box first. Then multiply.</li></ul></details><div class="card locked" id="sec_RC1"></div><div class="card fin" id="finmsg" style="display:none">⭐ Done. <b>Press Save now</b> so Chusaki can see it. Then STOP. Test tomorrow — on your own.</div></section>
+<div class="savezone" id="savezone"><div class="sstat" id="sstat" aria-live="polite"></div><button type="button" id="savebtn" disabled>Save</button></div>
+<div id="unsavedov" role="alertdialog" aria-live="assertive"><div class="box"><p>You haven&rsquo;t saved yet. If you leave now, Chusaki will not see your answers.</p><button type="button" class="stay" onclick="stayAndSave()">Stay and save</button><button type="button" class="leave" onclick="leaveAnyway()">Leave without saving</button></div></div>
+<script>var DATA={"CARD": ["FLOOR × FLOORS: volume = length × breadth × height. Find the floor first. Then × the height.", "HOW TALL? height = volume ÷ the floor. (How many floors make the volume?)", "LITRES: 1 cm³ = 1 ml. 1000 cm³ = 1 l.", "VIEWS: stand where the arrow is. From the RIGHT, the front row is on your left.", "WANT: read the LAST sentence first. Two question marks? Write two answers.", "1 BOX FIRST: in a bar model, find 1 box first. Then multiply."], "ITEMS": {"C1": {"id": "C1", "kind": "stack", "stage": "", "q": "This cuboid is made of 1-cm cubes. It is 6 cubes long, 3 cubes wide and 4 cubes high. What is its volume?", "ans": "72 cm³", "fig": {"type": "solid", "heights_back_to_front": [[4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4]], "volume": 72, "length_width_height": [6, 3, 4], "floors": [18, 18, 18, 18], "front_view": [4, 4, 4, 4, 4, 4], "side_view_front_row_first": [4, 4, 4], "top_view_back_row_first": [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]], "markers": {"FRONT": "arrow at the front face", "RIGHT": "eye + arrow at the right face"}}, "lines": [{"m": "Floor = 6 × 3", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V"}, {"m": "= 18", "why": "6 × 3 = 18", "card": "V"}, {"m": "Volume = 18 × 4", "why": "4 floors: × the height", "card": "V"}, {"m": "= 72", "why": "18 × 4 = 72", "card": "V"}, {"m": "Volume = 72 cm³", "why": "answer in cm³", "card": "V"}], "steps": [{"pre": "Floor = 6 × ", "ans": [3], "sep": null, "suf": "", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V", "raw": "Floor = 6 × 3"}, {"pre": "= ", "ans": [18], "sep": null, "suf": "", "why": "6 × 3 = 18", "card": "V", "raw": "= 18"}, {"pre": "Volume = 18 × ", "ans": [4], "sep": null, "suf": "", "why": "4 floors: × the height", "card": "V", "raw": "Volume = 18 × 4"}, {"pre": "= ", "ans": [72], "sep": null, "suf": "", "why": "18 × 4 = 72", "card": "V", "raw": "= 72"}, {"pre": "Volume = ", "ans": [72], "sep": null, "suf": " cm³", "why": "answer in cm³", "card": "V", "raw": "Volume = 72 cm³"}], "H": [[4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 4, 4]], "cols": 6, "rows": 3, "floors": 4}, "C2": {"id": "C2", "kind": "num", "stage": "", "q": "A box is 8 cm long, 4 cm wide and 7 cm high. What is its volume?", "ans": "224 cm³", "fig": null, "lines": [{"m": "Floor = 8 × 4", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V"}, {"m": "= 32", "why": "8 × 4 = 32", "card": "V"}, {"m": "Volume = 32 × 7", "why": "7 floors: × the height", "card": "V"}, {"m": "= 224", "why": "32 × 7 = 224", "card": "V"}, {"m": "Volume = 224 cm³", "why": "answer in cm³", "card": "V"}], "steps": [{"pre": "Floor = 8 × ", "ans": [4], "sep": null, "suf": "", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V", "raw": "Floor = 8 × 4"}, {"pre": "= ", "ans": [32], "sep": null, "suf": "", "why": "8 × 4 = 32", "card": "V", "raw": "= 32"}, {"pre": "Volume = 32 × ", "ans": [7], "sep": null, "suf": "", "why": "7 floors: × the height", "card": "V", "raw": "Volume = 32 × 7"}, {"pre": "= ", "ans": [224], "sep": null, "suf": "", "why": "32 × 7 = 224", "card": "V", "raw": "= 224"}, {"pre": "Volume = ", "ans": [224], "sep": null, "suf": " cm³", "why": "answer in cm³", "card": "V", "raw": "Volume = 224 cm³"}], "sfx": "cm³"}, "C3": {"id": "C3", "kind": "num", "stage": "", "q": "A cube has edges of 6 cm. What is its volume?", "ans": "216 cm³", "fig": null, "lines": [{"m": "Face = 6 × 6", "why": "a cube: every edge is the same", "card": "V"}, {"m": "= 36", "why": "6 × 6 = 36", "card": "V"}, {"m": "Volume = 36 × 6", "why": "6 floors: × the edge", "card": "V"}, {"m": "= 216", "why": "36 × 6 = 216", "card": "V"}, {"m": "Volume = 216 cm³", "why": "answer in cm³", "card": "V"}], "steps": [{"pre": "Face = 6 × ", "ans": [6], "sep": null, "suf": "", "why": "a cube: every edge is the same", "card": "V", "raw": "Face = 6 × 6"}, {"pre": "= ", "ans": [36], "sep": null, "suf": "", "why": "6 × 6 = 36", "card": "V", "raw": "= 36"}, {"pre": "Volume = 36 × ", "ans": [6], "sep": null, "suf": "", "why": "6 floors: × the edge", "card": "V", "raw": "Volume = 36 × 6"}, {"pre": "= ", "ans": [216], "sep": null, "suf": "", "why": "36 × 6 = 216", "card": "V", "raw": "= 216"}, {"pre": "Volume = ", "ans": [216], "sep": null, "suf": " cm³", "why": "answer in cm³", "card": "V", "raw": "Volume = 216 cm³"}], "sfx": "cm³"}, "C4": {"id": "C4", "kind": "height", "stage": "", "q": "A box has a floor 5 cm long and 4 cm wide. Its volume is 140 cm³. How tall is it?", "ans": "7 cm", "fig": null, "lines": [{"m": "Floor = 5 × 4", "why": "FLOOR first: length × breadth", "card": "V"}, {"m": "= 20", "why": "5 × 4 = 20", "card": "V"}, {"m": "Height = 140 ÷ 20", "why": "HOW TALL: how many floors make the volume?", "card": "V"}, {"m": "= 7", "why": "140 ÷ 20 = 7", "card": "V"}, {"m": "Height = 7 cm", "why": "answer in cm", "card": "V"}], "steps": [{"pre": "Floor = 5 × ", "ans": [4], "sep": null, "suf": "", "why": "FLOOR first: length × breadth", "card": "V", "raw": "Floor = 5 × 4"}, {"pre": "= ", "ans": [20], "sep": null, "suf": "", "why": "5 × 4 = 20", "card": "V", "raw": "= 20"}, {"pre": "Height = 140 ÷ ", "ans": [20], "sep": null, "suf": "", "why": "HOW TALL: how many floors make the volume?", "card": "V", "raw": "Height = 140 ÷ 20"}, {"pre": "= ", "ans": [7], "sep": null, "suf": "", "why": "140 ÷ 20 = 7", "card": "V", "raw": "= 7"}, {"pre": "Height = ", "ans": [7], "sep": null, "suf": " cm", "why": "answer in cm", "card": "V", "raw": "Height = 7 cm"}], "sfx": "cm", "cols": 5, "rows": 4, "vol": 140}, "W1": {"id": "W1", "kind": "litre", "stage": "", "q": "A fish tank is 25 cm long, 16 cm wide and 10 cm high. How many litres of water does it hold when full?", "ans": "4 l", "fig": null, "lines": [{"m": "Floor = 25 × 16", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V"}, {"m": "= 400", "why": "25 × 16 = 400", "card": "V"}, {"m": "Volume = 400 × 10", "why": "10 floors: × the height", "card": "V"}, {"m": "= 4000", "why": "400 × 10 = 4000", "card": "V"}, {"m": "Litres = 4000 ÷ 1000", "why": "LITRES: 1000 cm³ = 1 l", "card": "L"}, {"m": "= 4", "why": "4000 ÷ 1000 = 4", "card": "L"}, {"m": "Answer = 4 l", "why": "answer in litres", "card": "L"}], "steps": [{"pre": "Floor = 25 × ", "ans": [16], "sep": null, "suf": "", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V", "raw": "Floor = 25 × 16"}, {"pre": "= ", "ans": [400], "sep": null, "suf": "", "why": "25 × 16 = 400", "card": "V", "raw": "= 400"}, {"pre": "Volume = 400 × ", "ans": [10], "sep": null, "suf": "", "why": "10 floors: × the height", "card": "V", "raw": "Volume = 400 × 10"}, {"pre": "= ", "ans": [4000], "sep": null, "suf": "", "why": "400 × 10 = 4000", "card": "V", "raw": "= 4000"}, {"pre": "Litres = 4000 ÷ ", "ans": [1000], "sep": null, "suf": "", "why": "LITRES: 1000 cm³ = 1 l", "card": "L", "raw": "Litres = 4000 ÷ 1000"}, {"pre": "= ", "ans": [4], "sep": null, "suf": "", "why": "4000 ÷ 1000 = 4", "card": "L", "raw": "= 4"}, {"pre": "Answer = ", "ans": [4], "sep": null, "suf": " l", "why": "answer in litres", "card": "L", "raw": "Answer = 4 l"}], "sfx": "l"}, "W2": {"id": "W2", "kind": "num", "stage": "", "q": "Write 2 l 640 ml in cm³.", "ans": "2640 cm³", "fig": null, "lines": [{"m": "Litres = 2 × 1000", "why": "LITRES: 1 l = 1000 ml", "card": "L"}, {"m": "= 2000", "why": "2 × 1000 = 2000", "card": "L"}, {"m": "Total = 2000 + 640", "why": "add the ml", "card": "L"}, {"m": "= 2640", "why": "2000 + 640 = 2640", "card": "L"}, {"m": "Volume = 2640 cm³", "why": "1 ml = 1 cm³", "card": "L"}], "steps": [{"pre": "Litres = 2 × ", "ans": [1000], "sep": null, "suf": "", "why": "LITRES: 1 l = 1000 ml", "card": "L", "raw": "Litres = 2 × 1000"}, {"pre": "= ", "ans": [2000], "sep": null, "suf": "", "why": "2 × 1000 = 2000", "card": "L", "raw": "= 2000"}, {"pre": "Total = 2000 + ", "ans": [640], "sep": null, "suf": "", "why": "add the ml", "card": "L", "raw": "Total = 2000 + 640"}, {"pre": "= ", "ans": [2640], "sep": null, "suf": "", "why": "2000 + 640 = 2640", "card": "L", "raw": "= 2640"}, {"pre": "Volume = ", "ans": [2640], "sep": null, "suf": " cm³", "why": "1 ml = 1 cm³", "card": "L", "raw": "Volume = 2640 cm³"}], "sfx": "cm³"}, "W3": {"id": "W3", "kind": "lml", "stage": "", "q": "Write 4075 cm³ in litres and millilitres.", "ans": "4 l 75 ml", "fig": null, "lines": [{"m": "Litres = 4075 ÷ 1000", "why": "LITRES: 1000 cm³ = 1 l", "card": "L"}, {"m": "= 4 r 75", "why": "4 whole litres and 75 left over", "card": "L"}, {"m": "Answer = 4 l 75 ml", "why": "1 cm³ = 1 ml", "card": "L"}], "steps": [{"pre": "Litres = 4075 ÷ ", "ans": [1000], "sep": null, "suf": "", "why": "LITRES: 1000 cm³ = 1 l", "card": "L", "raw": "Litres = 4075 ÷ 1000"}, {"pre": "= ", "ans": [4, 75], "sep": " r ", "suf": "", "why": "4 whole litres and 75 left over", "card": "L", "raw": "= 4 r 75"}, {"pre": "Answer = ", "ans": [4, 75], "sep": " l ", "suf": " ml", "why": "1 cm³ = 1 ml", "card": "L", "raw": "Answer = 4 l 75 ml"}], "trapAny": [750], "trapMsg": "75 ml, not 750. 4075 − 4000 = 75."}, "K1": {"id": "K1", "kind": "strip", "stage": "", "q": "Three numbers in a row (like 4, 5, 6) add up to 57. What is the largest of them?", "ans": "20", "fig": null, "lines": [{"m": "Middle = 57 ÷ 3", "why": "MIDDLE NUMBER: the sum ÷ how many numbers", "card": "C"}, {"m": "= 19", "why": "57 ÷ 3 = 19", "card": "C"}, {"m": "Numbers = 18, 19, 20", "why": "count out from the middle", "card": "C"}, {"m": "Largest = 20", "why": "the last one", "card": "C"}], "steps": [{"pre": "Middle = 57 ÷ ", "ans": [3], "sep": null, "suf": "", "why": "MIDDLE NUMBER: the sum ÷ how many numbers", "card": "C", "raw": "Middle = 57 ÷ 3"}, {"pre": "= ", "ans": [19], "sep": null, "suf": "", "why": "57 ÷ 3 = 19", "card": "C", "raw": "= 19"}, {"pre": "Numbers = ", "ans": [18, 19, 20], "sep": ", ", "suf": "", "why": "count out from the middle", "card": "C", "raw": "Numbers = 18, 19, 20"}, {"pre": "Largest = ", "ans": [20], "sep": null, "suf": "", "why": "the last one", "card": "C", "raw": "Largest = 20"}], "n": 3, "target": 57, "sol": 18}, "K2": {"id": "K2", "kind": "strip", "stage": "", "q": "Five numbers in a row add up to 115. What is the smallest of them?", "ans": "21", "fig": null, "lines": [{"m": "Middle = 115 ÷ 5", "why": "MIDDLE NUMBER: the sum ÷ how many numbers", "card": "C"}, {"m": "= 23", "why": "115 ÷ 5 = 23", "card": "C"}, {"m": "Numbers = 21, 22, 23, 24, 25", "why": "count out from the middle", "card": "C"}, {"m": "Smallest = 21", "why": "the first one", "card": "C"}], "steps": [{"pre": "Middle = 115 ÷ ", "ans": [5], "sep": null, "suf": "", "why": "MIDDLE NUMBER: the sum ÷ how many numbers", "card": "C", "raw": "Middle = 115 ÷ 5"}, {"pre": "= ", "ans": [23], "sep": null, "suf": "", "why": "115 ÷ 5 = 23", "card": "C", "raw": "= 23"}, {"pre": "Numbers = ", "ans": [21, 22, 23, 24, 25], "sep": ", ", "suf": "", "why": "count out from the middle", "card": "C", "raw": "Numbers = 21, 22, 23, 24, 25"}, {"pre": "Smallest = ", "ans": [21], "sep": null, "suf": "", "why": "the first one", "card": "C", "raw": "Smallest = 21"}], "n": 5, "target": 115, "sol": 21}, "K3": {"id": "K3", "kind": "strip", "stage": "", "q": "Four numbers in a row add up to 62. What is the largest of them?", "ans": "17", "fig": null, "lines": [{"m": "Middle = 62 ÷ 4", "why": "MIDDLE NUMBER: the sum ÷ how many numbers", "card": "C"}, {"m": "= 15.5", "why": "62 ÷ 4 = 15.5", "card": "C"}, {"m": "Numbers = 14, 15, 16, 17", "why": "count out from the middle", "card": "C"}, {"m": "Largest = 17", "why": "the last one", "card": "C"}], "steps": [{"pre": "Middle = 62 ÷ ", "ans": [4], "sep": null, "suf": "", "why": "MIDDLE NUMBER: the sum ÷ how many numbers", "card": "C", "raw": "Middle = 62 ÷ 4"}, {"pre": "= ", "ans": [15.5], "sep": null, "suf": "", "why": "62 ÷ 4 = 15.5", "card": "C", "raw": "= 15.5"}, {"pre": "Numbers = ", "ans": [14, 15, 16, 17], "sep": ", ", "suf": "", "why": "count out from the middle", "card": "C", "raw": "Numbers = 14, 15, 16, 17"}, {"pre": "Largest = ", "ans": [17], "sep": null, "suf": "", "why": "the last one", "card": "C", "raw": "Largest = 17"}], "n": 4, "target": 62, "sol": 14, "note": "62 ÷ 4 = 15.5. No middle number! The middle sits between 15 and 16. So: 14, 15, 16, 17."}, "Y1": {"id": "Y1", "kind": "num", "stage": "", "q": "A brick is 9 cm long, 4 cm wide and 3 cm high. What is its volume?", "ans": "108 cm³", "fig": null, "lines": [{"m": "Floor = 9 × 4", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V"}, {"m": "= 36", "why": "9 × 4 = 36", "card": "V"}, {"m": "Volume = 36 × 3", "why": "3 floors: × the height", "card": "V"}, {"m": "= 108", "why": "36 × 3 = 108", "card": "V"}, {"m": "Volume = 108 cm³", "why": "answer in cm³", "card": "V"}], "steps": [{"pre": "Floor = 9 × ", "ans": [4], "sep": null, "suf": "", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V", "raw": "Floor = 9 × 4"}, {"pre": "= ", "ans": [36], "sep": null, "suf": "", "why": "9 × 4 = 36", "card": "V", "raw": "= 36"}, {"pre": "Volume = 36 × ", "ans": [3], "sep": null, "suf": "", "why": "3 floors: × the height", "card": "V", "raw": "Volume = 36 × 3"}, {"pre": "= ", "ans": [108], "sep": null, "suf": "", "why": "36 × 3 = 108", "card": "V", "raw": "= 108"}, {"pre": "Volume = ", "ans": [108], "sep": null, "suf": " cm³", "why": "answer in cm³", "card": "V", "raw": "Volume = 108 cm³"}], "sfx": "cm³"}, "Y2": {"id": "Y2", "kind": "num", "stage": "", "q": "A dice is a cube with edges of 4 cm. What is its volume?", "ans": "64 cm³", "fig": null, "lines": [{"m": "Face = 4 × 4", "why": "a cube: every edge is the same", "card": "V"}, {"m": "= 16", "why": "4 × 4 = 16", "card": "V"}, {"m": "Volume = 16 × 4", "why": "4 floors: × the edge", "card": "V"}, {"m": "= 64", "why": "16 × 4 = 64", "card": "V"}, {"m": "Volume = 64 cm³", "why": "answer in cm³", "card": "V"}], "steps": [{"pre": "Face = 4 × ", "ans": [4], "sep": null, "suf": "", "why": "a cube: every edge is the same", "card": "V", "raw": "Face = 4 × 4"}, {"pre": "= ", "ans": [16], "sep": null, "suf": "", "why": "4 × 4 = 16", "card": "V", "raw": "= 16"}, {"pre": "Volume = 16 × ", "ans": [4], "sep": null, "suf": "", "why": "4 floors: × the edge", "card": "V", "raw": "Volume = 16 × 4"}, {"pre": "= ", "ans": [64], "sep": null, "suf": "", "why": "16 × 4 = 64", "card": "V", "raw": "= 64"}, {"pre": "Volume = ", "ans": [64], "sep": null, "suf": " cm³", "why": "answer in cm³", "card": "V", "raw": "Volume = 64 cm³"}], "sfx": "cm³"}, "Y3": {"id": "Y3", "kind": "num", "stage": "", "q": "A box has a floor 8 cm long and 3 cm wide. It holds 192 cm³. How tall is it?", "ans": "8 cm", "fig": null, "lines": [{"m": "Floor = 8 × 3", "why": "FLOOR first: length × breadth", "card": "V"}, {"m": "= 24", "why": "8 × 3 = 24", "card": "V"}, {"m": "Height = 192 ÷ 24", "why": "HOW TALL: how many floors make the volume?", "card": "V"}, {"m": "= 8", "why": "192 ÷ 24 = 8", "card": "V"}, {"m": "Height = 8 cm", "why": "answer in cm", "card": "V"}], "steps": [{"pre": "Floor = 8 × ", "ans": [3], "sep": null, "suf": "", "why": "FLOOR first: length × breadth", "card": "V", "raw": "Floor = 8 × 3"}, {"pre": "= ", "ans": [24], "sep": null, "suf": "", "why": "8 × 3 = 24", "card": "V", "raw": "= 24"}, {"pre": "Height = 192 ÷ ", "ans": [24], "sep": null, "suf": "", "why": "HOW TALL: how many floors make the volume?", "card": "V", "raw": "Height = 192 ÷ 24"}, {"pre": "= ", "ans": [8], "sep": null, "suf": "", "why": "192 ÷ 24 = 8", "card": "V", "raw": "= 8"}, {"pre": "Height = ", "ans": [8], "sep": null, "suf": " cm", "why": "answer in cm", "card": "V", "raw": "Height = 8 cm"}], "sfx": "cm"}, "Y4": {"id": "Y4", "kind": "num", "stage": "", "q": "Write 5 l 8 ml in cm³.", "ans": "5008 cm³", "fig": null, "lines": [{"m": "Litres = 5 × 1000", "why": "LITRES: 1 l = 1000 ml", "card": "L"}, {"m": "= 5000", "why": "5 × 1000 = 5000", "card": "L"}, {"m": "Total = 5000 + 8", "why": "add the ml", "card": "L"}, {"m": "= 5008", "why": "5000 + 8 = 5008", "card": "L"}, {"m": "Volume = 5008 cm³", "why": "1 ml = 1 cm³", "card": "L"}], "steps": [{"pre": "Litres = 5 × ", "ans": [1000], "sep": null, "suf": "", "why": "LITRES: 1 l = 1000 ml", "card": "L", "raw": "Litres = 5 × 1000"}, {"pre": "= ", "ans": [5000], "sep": null, "suf": "", "why": "5 × 1000 = 5000", "card": "L", "raw": "= 5000"}, {"pre": "Total = 5000 + ", "ans": [8], "sep": null, "suf": "", "why": "add the ml", "card": "L", "raw": "Total = 5000 + 8"}, {"pre": "= ", "ans": [5008], "sep": null, "suf": "", "why": "5000 + 8 = 5008", "card": "L", "raw": "= 5008"}, {"pre": "Volume = ", "ans": [5008], "sep": null, "suf": " cm³", "why": "1 ml = 1 cm³", "card": "L", "raw": "Volume = 5008 cm³"}], "sfx": "cm³", "traps": [5800, 580], "trapMsg": "8 ml is just 8. Write 5008."}, "Y5": {"id": "Y5", "kind": "num", "stage": "", "q": "A cooler box is 30 cm long, 25 cm wide and 20 cm high inside. How many litres does it hold?", "ans": "15 l", "fig": null, "lines": [{"m": "Floor = 30 × 25", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V"}, {"m": "= 750", "why": "30 × 25 = 750", "card": "V"}, {"m": "Volume = 750 × 20", "why": "20 floors: × the height", "card": "V"}, {"m": "= 15000", "why": "750 × 20 = 15000", "card": "V"}, {"m": "Litres = 15000 ÷ 1000", "why": "LITRES: 1000 cm³ = 1 l", "card": "L"}, {"m": "= 15", "why": "15000 ÷ 1000 = 15", "card": "L"}, {"m": "Answer = 15 l", "why": "answer in litres", "card": "L"}], "steps": [{"pre": "Floor = 30 × ", "ans": [25], "sep": null, "suf": "", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V", "raw": "Floor = 30 × 25"}, {"pre": "= ", "ans": [750], "sep": null, "suf": "", "why": "30 × 25 = 750", "card": "V", "raw": "= 750"}, {"pre": "Volume = 750 × ", "ans": [20], "sep": null, "suf": "", "why": "20 floors: × the height", "card": "V", "raw": "Volume = 750 × 20"}, {"pre": "= ", "ans": [15000], "sep": null, "suf": "", "why": "750 × 20 = 15000", "card": "V", "raw": "= 15000"}, {"pre": "Litres = 15000 ÷ ", "ans": [1000], "sep": null, "suf": "", "why": "LITRES: 1000 cm³ = 1 l", "card": "L", "raw": "Litres = 15000 ÷ 1000"}, {"pre": "= ", "ans": [15], "sep": null, "suf": "", "why": "15000 ÷ 1000 = 15", "card": "L", "raw": "= 15"}, {"pre": "Answer = ", "ans": [15], "sep": null, "suf": " l", "why": "answer in litres", "card": "L", "raw": "Answer = 15 l"}], "sfx": "l"}, "Y6": {"id": "Y6", "kind": "num", "stage": "", "q": "Three numbers in a row add up to 87. What is the smallest of them?", "ans": "28", "fig": null, "lines": [{"m": "Middle = 87 ÷ 3", "why": "MIDDLE NUMBER: the sum ÷ how many numbers", "card": "C"}, {"m": "= 29", "why": "87 ÷ 3 = 29", "card": "C"}, {"m": "Numbers = 28, 29, 30", "why": "count out from the middle", "card": "C"}, {"m": "Smallest = 28", "why": "the first one", "card": "C"}], "steps": [{"pre": "Middle = 87 ÷ ", "ans": [3], "sep": null, "suf": "", "why": "MIDDLE NUMBER: the sum ÷ how many numbers", "card": "C", "raw": "Middle = 87 ÷ 3"}, {"pre": "= ", "ans": [29], "sep": null, "suf": "", "why": "87 ÷ 3 = 29", "card": "C", "raw": "= 29"}, {"pre": "Numbers = ", "ans": [28, 29, 30], "sep": ", ", "suf": "", "why": "count out from the middle", "card": "C", "raw": "Numbers = 28, 29, 30"}, {"pre": "Smallest = ", "ans": [28], "sep": null, "suf": "", "why": "the first one", "card": "C", "raw": "Smallest = 28"}], "sfx": ""}, "Y7": {"id": "Y7", "kind": "num", "stage": "", "q": "A classroom is 9 m long, 7 m wide and 3 m high. What is the volume of air inside it, in m³?", "ans": "189 m³", "fig": null, "lines": [{"m": "Floor = 9 × 7", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V"}, {"m": "= 63", "why": "9 × 7 = 63", "card": "V"}, {"m": "Volume = 63 × 3", "why": "3 floors: × the height", "card": "V"}, {"m": "= 189", "why": "63 × 3 = 189", "card": "V"}, {"m": "Volume = 189 m³", "why": "answer in m³", "card": "V"}], "steps": [{"pre": "Floor = 9 × ", "ans": [7], "sep": null, "suf": "", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V", "raw": "Floor = 9 × 7"}, {"pre": "= ", "ans": [63], "sep": null, "suf": "", "why": "9 × 7 = 63", "card": "V", "raw": "= 63"}, {"pre": "Volume = 63 × ", "ans": [3], "sep": null, "suf": "", "why": "3 floors: × the height", "card": "V", "raw": "Volume = 63 × 3"}, {"pre": "= ", "ans": [189], "sep": null, "suf": "", "why": "63 × 3 = 189", "card": "V", "raw": "= 189"}, {"pre": "Volume = ", "ans": [189], "sep": null, "suf": " m³", "why": "answer in m³", "card": "V", "raw": "Volume = 189 m³"}], "sfx": "m³"}, "RC1": {"id": "RC1", "kind": "num", "stage": "", "q": "Ready check: a box is 8 cm long, 7 cm wide and 5 cm high. What is its volume?", "ans": "280 cm³", "fig": null, "lines": [{"m": "Floor = 8 × 7", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V"}, {"m": "= 56", "why": "8 × 7 = 56", "card": "V"}, {"m": "Volume = 56 × 5", "why": "5 floors: × the height", "card": "V"}, {"m": "= 280", "why": "56 × 5 = 280", "card": "V"}, {"m": "Volume = 280 cm³", "why": "answer in cm³", "card": "V"}], "steps": [{"pre": "Floor = 8 × ", "ans": [7], "sep": null, "suf": "", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V", "raw": "Floor = 8 × 7"}, {"pre": "= ", "ans": [56], "sep": null, "suf": "", "why": "8 × 7 = 56", "card": "V", "raw": "= 56"}, {"pre": "Volume = 56 × ", "ans": [5], "sep": null, "suf": "", "why": "5 floors: × the height", "card": "V", "raw": "Volume = 56 × 5"}, {"pre": "= ", "ans": [280], "sep": null, "suf": "", "why": "56 × 5 = 280", "card": "V", "raw": "= 280"}, {"pre": "Volume = ", "ans": [280], "sep": null, "suf": " cm³", "why": "answer in cm³", "card": "V", "raw": "Volume = 280 cm³"}], "sfx": "cm³"}, "FX12r": {"id": "FX12r", "kind": "fix12r", "stage": "", "q": "Box A is 6 cubes long, 5 cubes wide and 4 cubes high. Box B is 7 cubes long, 5 cubes wide and 3 cubes high. Kai says: '6 + 5 + 4 = 15 and 7 + 5 + 3 = 15, so they hold the same number of cubes.' Is Kai right? How many more cubes does the bigger box hold?", "ans": "No — Box A holds 15 more cubes (120 against 105)", "fig": null, "lines": [{"m": "Floor = 6 × 5", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V"}, {"m": "= 30", "why": "6 × 5 = 30", "card": "V"}, {"m": "Box A = 30 × 4", "why": "4 floors: × the height", "card": "V"}, {"m": "= 120", "why": "30 × 4 = 120", "card": "V"}, {"m": "Floor = 7 × 5", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V"}, {"m": "= 35", "why": "7 × 5 = 35", "card": "V"}, {"m": "Box B = 35 × 3", "why": "3 floors: × the height", "card": "V"}, {"m": "= 105", "why": "35 × 3 = 105", "card": "V"}, {"m": "Kai right? = No", "why": "120 cubes is not 105 cubes", "card": "K"}, {"m": "More = 120 − 105", "why": "WANT: how many MORE — take away", "card": "K"}, {"m": "= 15", "why": "120 − 105 = 15", "card": "K"}], "steps": [{"pre": "Floor = 6 × ", "ans": [5], "sep": null, "suf": "", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V", "raw": "Floor = 6 × 5"}, {"pre": "= ", "ans": [30], "sep": null, "suf": "", "why": "6 × 5 = 30", "card": "V", "raw": "= 30"}, {"pre": "Box A = 30 × ", "ans": [4], "sep": null, "suf": "", "why": "4 floors: × the height", "card": "V", "raw": "Box A = 30 × 4"}, {"pre": "= ", "ans": [120], "sep": null, "suf": "", "why": "30 × 4 = 120", "card": "V", "raw": "= 120"}, {"pre": "Floor = 7 × ", "ans": [5], "sep": null, "suf": "", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V", "raw": "Floor = 7 × 5"}, {"pre": "= ", "ans": [35], "sep": null, "suf": "", "why": "7 × 5 = 35", "card": "V", "raw": "= 35"}, {"pre": "Box B = 35 × ", "ans": [3], "sep": null, "suf": "", "why": "3 floors: × the height", "card": "V", "raw": "Box B = 35 × 3"}, {"pre": "= ", "ans": [105], "sep": null, "suf": "", "why": "35 × 3 = 105", "card": "V", "raw": "= 105"}, {"pre": "Kai right? = ", "ans": ["No"], "choice": true, "sep": null, "suf": "", "why": "120 cubes is not 105 cubes", "card": "K", "raw": "Kai right? = No"}, {"pre": "More = 120 − ", "ans": [105], "sep": null, "suf": "", "why": "WANT: how many MORE — take away", "card": "K", "raw": "More = 120 − 105"}, {"pre": "= ", "ans": [15], "sep": null, "suf": "", "why": "120 − 105 = 15", "card": "K", "raw": "= 15"}], "twin": false, "traps": [120, 105]}, "FX12t": {"id": "FX12t", "kind": "fix12t", "stage": "", "q": "Your twin: Box P is 9 cubes long, 2 cubes wide and 5 cubes high. Box Q is 5 cubes long, 5 cubes wide and 6 cubes high. Sam says: '9 + 2 + 5 = 16 and 5 + 5 + 6 = 16, so they hold the same number of cubes.' Is Sam right? How many more cubes does the bigger box hold?", "ans": "No — Box Q holds 60 more cubes (150 against 90)", "fig": null, "lines": [{"m": "Floor = 9 × 2", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V"}, {"m": "= 18", "why": "9 × 2 = 18", "card": "V"}, {"m": "Box P = 18 × 5", "why": "5 floors: × the height", "card": "V"}, {"m": "= 90", "why": "18 × 5 = 90", "card": "V"}, {"m": "Floor = 5 × 5", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V"}, {"m": "= 25", "why": "5 × 5 = 25", "card": "V"}, {"m": "Box Q = 25 × 6", "why": "6 floors: × the height", "card": "V"}, {"m": "= 150", "why": "25 × 6 = 150", "card": "V"}, {"m": "Sam right? = No", "why": "90 cubes is not 150 cubes", "card": "K"}, {"m": "More = 150 − 90", "why": "WANT: how many MORE — take away", "card": "K"}, {"m": "= 60", "why": "150 − 90 = 60", "card": "K"}], "steps": [{"pre": "Floor = 9 × ", "ans": [2], "sep": null, "suf": "", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V", "raw": "Floor = 9 × 2"}, {"pre": "= ", "ans": [18], "sep": null, "suf": "", "why": "9 × 2 = 18", "card": "V", "raw": "= 18"}, {"pre": "Box P = 18 × ", "ans": [5], "sep": null, "suf": "", "why": "5 floors: × the height", "card": "V", "raw": "Box P = 18 × 5"}, {"pre": "= ", "ans": [90], "sep": null, "suf": "", "why": "18 × 5 = 90", "card": "V", "raw": "= 90"}, {"pre": "Floor = 5 × ", "ans": [5], "sep": null, "suf": "", "why": "FLOOR × FLOORS: the floor is length × breadth", "card": "V", "raw": "Floor = 5 × 5"}, {"pre": "= ", "ans": [25], "sep": null, "suf": "", "why": "5 × 5 = 25", "card": "V", "raw": "= 25"}, {"pre": "Box Q = 25 × ", "ans": [6], "sep": null, "suf": "", "why": "6 floors: × the height", "card": "V", "raw": "Box Q = 25 × 6"}, {"pre": "= ", "ans": [150], "sep": null, "suf": "", "why": "25 × 6 = 150", "card": "V", "raw": "= 150"}, {"pre": "Sam right? = ", "ans": ["No"], "choice": true, "sep": null, "suf": "", "why": "90 cubes is not 150 cubes", "card": "K", "raw": "Sam right? = No"}, {"pre": "More = 150 − ", "ans": [90], "sep": null, "suf": "", "why": "WANT: how many MORE — take away", "card": "K", "raw": "More = 150 − 90"}, {"pre": "= ", "ans": [60], "sep": null, "suf": "", "why": "150 − 90 = 60", "card": "K", "raw": "= 60"}], "twin": true, "traps": [150, 90]}, "FX8r": {"id": "FX8r", "kind": "fix8r", "stage": "", "q": "How many more 1-cm cubes are needed to make this solid into a full cuboid of the same length, width and height?", "ans": "7", "fig": {"type": "solid", "heights_back_to_front": [[3, 2, 2], [2, 1, 1]], "volume": 11, "length_width_height": [3, 2, 3], "floors": [6, 4, 1], "front_view": [3, 2, 2], "side_view_front_row_first": [2, 3], "top_view_back_row_first": [[1, 1, 1], [1, 1, 1]], "markers": {"FRONT": "arrow at the front face", "RIGHT": "eye + arrow at the right face"}}, "lines": [{"m": "Floor = 3 × 2", "why": "the full box: each floor is the whole rectangle", "card": "V"}, {"m": "= 6", "why": "3 × 2 = 6", "card": "V"}, {"m": "Box = 6 × 3", "why": "3 floors in the full box", "card": "V"}, {"m": "= 18", "why": "6 × 3 = 18", "card": "V"}, {"m": "Cubes now = 11", "why": "count floor by floor", "card": "V"}, {"m": "Add = 18 − 11", "why": "WANT: how many MORE cubes to make the box", "card": "K"}, {"m": "= 7", "why": "18 − 11 = 7", "card": "K"}], "steps": [{"pre": "Floor = 3 × ", "ans": [2], "sep": null, "suf": "", "why": "the full box: each floor is the whole rectangle", "card": "V", "raw": "Floor = 3 × 2"}, {"pre": "= ", "ans": [6], "sep": null, "suf": "", "why": "3 × 2 = 6", "card": "V", "raw": "= 6"}, {"pre": "Box = 6 × ", "ans": [3], "sep": null, "suf": "", "why": "3 floors in the full box", "card": "V", "raw": "Box = 6 × 3"}, {"pre": "= ", "ans": [18], "sep": null, "suf": "", "why": "6 × 3 = 18", "card": "V", "raw": "= 18"}, {"pre": "Cubes now = ", "ans": [11], "sep": null, "suf": "", "why": "count floor by floor", "card": "V", "raw": "Cubes now = 11"}, {"pre": "Add = 18 − ", "ans": [11], "sep": null, "suf": "", "why": "WANT: how many MORE cubes to make the box", "card": "K", "raw": "Add = 18 − 11"}, {"pre": "= ", "ans": [7], "sep": null, "suf": "", "why": "18 − 11 = 7", "card": "K", "raw": "= 7"}], "twin": false, "H": [[3, 2, 2], [2, 1, 1]], "sfx": "cubes"}, "FX8t": {"id": "FX8t", "kind": "fix8t", "stage": "", "q": "Your twin: how many more 1-cm cubes are needed to make this solid into a full cuboid of the same length, width and height?", "ans": "6", "fig": {"type": "solid", "heights_back_to_front": [[2, 2, 2, 1], [2, 1, 0, 0]], "volume": 10, "length_width_height": [4, 2, 2], "floors": [6, 4], "front_view": [2, 2, 2, 1], "side_view_front_row_first": [2, 2], "top_view_back_row_first": [[1, 1, 1, 1], [1, 1, 0, 0]], "markers": {"FRONT": "arrow at the front face", "RIGHT": "eye + arrow at the right face"}}, "lines": [{"m": "Floor = 4 × 2", "why": "the full box: each floor is the whole rectangle", "card": "V"}, {"m": "= 8", "why": "4 × 2 = 8", "card": "V"}, {"m": "Box = 8 × 2", "why": "2 floors in the full box", "card": "V"}, {"m": "= 16", "why": "8 × 2 = 16", "card": "V"}, {"m": "Cubes now = 10", "why": "count floor by floor", "card": "V"}, {"m": "Add = 16 − 10", "why": "WANT: how many MORE cubes to make the box", "card": "K"}, {"m": "= 6", "why": "16 − 10 = 6", "card": "K"}], "steps": [{"pre": "Floor = 4 × ", "ans": [2], "sep": null, "suf": "", "why": "the full box: each floor is the whole rectangle", "card": "V", "raw": "Floor = 4 × 2"}, {"pre": "= ", "ans": [8], "sep": null, "suf": "", "why": "4 × 2 = 8", "card": "V", "raw": "= 8"}, {"pre": "Box = 8 × ", "ans": [2], "sep": null, "suf": "", "why": "2 floors in the full box", "card": "V", "raw": "Box = 8 × 2"}, {"pre": "= ", "ans": [16], "sep": null, "suf": "", "why": "8 × 2 = 16", "card": "V", "raw": "= 16"}, {"pre": "Cubes now = ", "ans": [10], "sep": null, "suf": "", "why": "count floor by floor", "card": "V", "raw": "Cubes now = 10"}, {"pre": "Add = 16 − ", "ans": [10], "sep": null, "suf": "", "why": "WANT: how many MORE cubes to make the box", "card": "K", "raw": "Add = 16 − 10"}, {"pre": "= ", "ans": [6], "sep": null, "suf": "", "why": "16 − 10 = 6", "card": "K", "raw": "= 6"}], "twin": true, "H": [[2, 2, 2, 1], [2, 1, 0, 0]], "sfx": "cubes"}, "FX6r": {"id": "FX6r", "kind": "fix6r", "stage": "", "q": "Which picture shows the SIDE view (from the right) of this solid?", "ans": "[2, 3] (front row first)", "fig": {"type": "solid", "heights_back_to_front": [[3, 3, 1], [2, 1, 1]], "volume": 11, "length_width_height": [3, 2, 3], "floors": [6, 3, 2], "front_view": [3, 3, 1], "side_view_front_row_first": [2, 3], "top_view_back_row_first": [[1, 1, 1], [1, 1, 1]], "markers": {"FRONT": "arrow at the front face", "RIGHT": "eye + arrow at the right face"}}, "lines": [{"m": "Side view = 2 , 3", "why": "stand at the RIGHT arrow: the front row is on your left", "card": "W"}], "steps": [{"pre": "Side view = ", "ans": [2, 3], "sep": " , ", "suf": "", "why": "stand at the RIGHT arrow: the front row is on your left", "card": "W", "raw": "Side view = 2 , 3"}], "twin": false, "H": [[3, 3, 1], [2, 1, 1]], "viewAns": {"front": [3, 3, 1], "side": [2, 3], "top": [[1, 1, 1], [1, 1, 1]]}}, "FX6t": {"id": "FX6t", "kind": "fix6t", "stage": "", "q": "Your twin: draw the SIDE view (from the right) of this solid.", "ans": "[1, 3, 3] (front row first)", "fig": {"type": "solid", "heights_back_to_front": [[3, 2, 2], [3, 1, 0], [1, 1, 0]], "volume": 13, "length_width_height": [3, 3, 3], "floors": [7, 4, 2], "front_view": [3, 2, 2], "side_view_front_row_first": [1, 3, 3], "top_view_back_row_first": [[1, 1, 1], [1, 1, 0], [1, 1, 0]], "markers": {"FRONT": "arrow at the front face", "RIGHT": "eye + arrow at the right face"}}, "lines": [{"m": "Side view = 1 , 3 , 3", "why": "stand at the RIGHT arrow: the front row is on your left", "card": "W"}], "steps": [{"pre": "Side view = ", "ans": [1, 3, 3], "sep": " , ", "suf": "", "why": "stand at the RIGHT arrow: the front row is on your left", "card": "W", "raw": "Side view = 1 , 3 , 3"}], "twin": true, "H": [[3, 2, 2], [3, 1, 0], [1, 1, 0]], "viewAns": {"front": [3, 2, 2], "side": [1, 3, 3], "top": [[1, 1, 1], [1, 1, 0], [1, 1, 0]]}}, "FX19r": {"id": "FX19r", "kind": "fix19r", "stage": "", "q": "In the figure, HIJK is a rectangle. The area of triangle KXJ is 153 cm². Find the area of triangle JXM.", "ans": "47 cm²", "fig": {"type": "triangle-figure", "rect": {"H": [0, 16], "I": [25, 16], "J": [25, 0], "K": [0, 0]}, "pts": {"L": [14.32, 16], "M": [22, 16], "X": [16.83, 12.24]}, "segs": ["KM", "KL", "LJ", "MJ"], "shaded": "KXJ", "labels": {"KJ": "25 cm", "HK": "16 cm", "KXJ": "153 cm²"}}, "lines": [{"m": "Triangle KMJ = 25 × 16", "why": "M is on the top side, so the height is 16", "card": "T"}, {"m": "= 400", "why": "25 × 16 = 400", "card": "T"}, {"m": "Triangle KMJ = 400 ÷ 2", "why": "every triangle: ÷ 2", "card": "T"}, {"m": "= 200", "why": "400 ÷ 2 = 200", "card": "T"}, {"m": "JXM = 200 − 153", "why": "whole − the shaded part", "card": "T"}, {"m": "= 47", "why": "200 − 153 = 47", "card": "T"}], "steps": [{"pre": "Triangle KMJ = 25 × ", "ans": [16], "sep": null, "suf": "", "why": "M is on the top side, so the height is 16", "card": "T", "raw": "Triangle KMJ = 25 × 16"}, {"pre": "= ", "ans": [400], "sep": null, "suf": "", "why": "25 × 16 = 400", "card": "T", "raw": "= 400"}, {"pre": "Triangle KMJ = 400 ÷ ", "ans": [2], "sep": null, "suf": "", "why": "every triangle: ÷ 2", "card": "T", "raw": "Triangle KMJ = 400 ÷ 2"}, {"pre": "= ", "ans": [200], "sep": null, "suf": "", "why": "400 ÷ 2 = 200", "card": "T", "raw": "= 200"}, {"pre": "JXM = 200 − ", "ans": [153], "sep": null, "suf": "", "why": "whole − the shaded part", "card": "T", "raw": "JXM = 200 − 153"}, {"pre": "= ", "ans": [47], "sep": null, "suf": "", "why": "200 − 153 = 47", "card": "T", "raw": "= 47"}], "twin": false, "sfx": "cm²"}, "FX19t": {"id": "FX19t", "kind": "fix19t", "stage": "", "q": "Your twin: ABCD is a rectangle, 20 cm long and 14 cm high. E is on side AB and F is on line DE. The area of triangle DFC is 89 cm². Find the area of triangle CFE.", "ans": "51 cm²", "fig": {"type": "triangle-figure", "rect": {"A": [0, 14], "B": [20, 14], "C": [20, 0], "D": [0, 0]}, "pts": {"E": [17, 14], "F": [10.81, 8.9]}, "segs": ["DE", "CE", "CF"], "shaded": "DFC", "labels": {"DC": "20 cm", "AD": "14 cm", "DFC": "89 cm²"}}, "lines": [{"m": "Triangle DEC = 20 × 14", "why": "E is on the top side, so the height is 14", "card": "T"}, {"m": "= 280", "why": "20 × 14 = 280", "card": "T"}, {"m": "Triangle DEC = 280 ÷ 2", "why": "every triangle: ÷ 2", "card": "T"}, {"m": "= 140", "why": "280 ÷ 2 = 140", "card": "T"}, {"m": "CFE = 140 − 89", "why": "whole − the shaded part", "card": "T"}, {"m": "= 51", "why": "140 − 89 = 51", "card": "T"}], "steps": [{"pre": "Triangle DEC = 20 × ", "ans": [14], "sep": null, "suf": "", "why": "E is on the top side, so the height is 14", "card": "T", "raw": "Triangle DEC = 20 × 14"}, {"pre": "= ", "ans": [280], "sep": null, "suf": "", "why": "20 × 14 = 280", "card": "T", "raw": "= 280"}, {"pre": "Triangle DEC = 280 ÷ ", "ans": [2], "sep": null, "suf": "", "why": "every triangle: ÷ 2", "card": "T", "raw": "Triangle DEC = 280 ÷ 2"}, {"pre": "= ", "ans": [140], "sep": null, "suf": "", "why": "280 ÷ 2 = 140", "card": "T", "raw": "= 140"}, {"pre": "CFE = 140 − ", "ans": [89], "sep": null, "suf": "", "why": "whole − the shaded part", "card": "T", "raw": "CFE = 140 − 89"}, {"pre": "= ", "ans": [51], "sep": null, "suf": "", "why": "140 − 89 = 51", "card": "T", "raw": "= 51"}], "twin": true, "sfx": "cm²"}}};</script>
+<script>const D=DATA,KEY='chusaki_u079_v10';
+let S=null,fh=null,openedAt=new Date().toISOString(),storageBad=false;
+const MSG={reversedView:'You wrote the right numbers the wrong way round. Stand at the RIGHT arrow. Which row is on your left?',wrong:'Not yet. Try again, one step at a time.',slip:'This is the step that tripped you.',
+ wrongAmount:'That is a real number, but not the one they WANT. Read the last sentence again.',
+ noBackCheck:'Multiply back up. Do you get the question’s numbers?',
+ reversed:'You wrote the right numbers the wrong way round. Which side is the front?',
+ pickWrong:'Not that one. Read the question again.',netWrong:'That net does fold. Fold the others and look for a clash.'};
+const $=id=>document.getElementById(id);
+function h(t,c,i){const e=document.createElement(t);if(c)e.className=c;if(i!==undefined)e.innerHTML=i;return e;}
+function sload(){try{const s=window.localStorage.getItem(KEY);return s?JSON.parse(s):null;}catch(e){storageBad=true;return null;}}
+function sstore(){try{window.localStorage.setItem(KEY,JSON.stringify(S));}catch(e){storageBad=true;}}
+function parseNum(s){s=String(s).trim().replace(',','.').replace(/^\$/,'');const m=s.match(/^(-?\d+(?:\.\d+)?)\s*[a-zA-Z³²]*$/);return m?parseFloat(m[1]):null;}
+function eqn(a,b){return a!==null&&Math.abs(a-b)<1e-9;}
+function ido(id){return S.ido[id]||(S.ido[id]={steps:0,done:false});}
+function iDone(id){return !!(S.ido[id]&&S.ido[id].done);}
+function tDone(id){return !!(S.items[id]&&S.items[id].done);}
+function nDone(){let n=0,k;for(k in S.items)if(S.items[k].done)n++;for(k in S.ido)if(S.ido[k].done)n++;return n;}
+/* ---------- geometry ---------- */
+function cubesOf(H){const R=H.length,o=[];for(let r=0;r<R;r++)for(let c=0;c<H[r].length;c++)for(let z=0;z<H[r][c];z++)o.push({x:c,y:R-1-r,z:z,g:false});return o;}
+function ghostOf(H){const R=H.length,C=H[0].length;let M=0;H.forEach(r=>r.forEach(v=>{if(v>M)M=v;}));const o=[];
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++)for(let z=H[r][c];z<M;z++)o.push({x:c,y:R-1-r,z:z,g:true});return o;}
+function camv(az,el){const a=az*Math.PI/180,e=el*Math.PI/180;
+ return {c:[Math.sin(a)*Math.cos(e),-Math.cos(a)*Math.cos(e),Math.sin(e)],r:[Math.cos(a),Math.sin(a),0],u:[-Math.sin(a)*Math.sin(e),Math.cos(a)*Math.sin(e),Math.cos(e)]};}
+const dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2];
+const FACES=[['top',[0,0,1],[[0,0,1],[1,0,1],[1,1,1],[0,1,1]]],['front',[0,-1,0],[[0,0,0],[1,0,0],[1,0,1],[0,0,1]]],['right',[1,0,0],[[1,0,0],[1,1,0],[1,1,1],[1,0,1]]],
+ ['back',[0,1,0],[[0,1,0],[1,1,0],[1,1,1],[0,1,1]]],['left',[-1,0,0],[[0,0,0],[0,1,0],[0,1,1],[0,0,1]]]];
+const COLN={top:'#DCE8FF',front:'#8FB0F2',right:'#5C82D6',back:'#7898E6',left:'#7898E6'};
+const COLL={top:'#FFE082',front:'#FFB74D',right:'#F57C00',back:'#FFB74D',left:'#FFB74D'};
+function colsPic(hs){const n=hs.length,M=Math.max.apply(null,hs),s=24;let r='';hs.forEach((v,i)=>{for(let z=0;z<v;z++)r+='<rect x="'+(i*s+2)+'" y="'+((M-1-z)*s+2)+'" width="'+s+'" height="'+s+'" fill="#BBDEFB" stroke="#1A237E" stroke-width="2"/>';});
+ return '<svg width="'+(n*s+4)+'" height="'+(M*s+4)+'" role="img" aria-label="a view">'+r+'</svg>';}
+function gridPic(g){const R=g.length,C=g[0].length,s=24;let r='';g.forEach((row,i)=>row.forEach((v,j)=>{if(v)r+='<rect x="'+(j*s+2)+'" y="'+(i*s+2)+'" width="'+s+'" height="'+s+'" fill="#BBDEFB" stroke="#1A237E" stroke-width="2"/>';}));
+ return '<svg width="'+(C*s+4)+'" height="'+(R*s+4)+'" role="img" aria-label="a top view">'+r+'</svg>';}
+function viewsOf(H){const R=H.length,C=H[0].length;return {front:Array.from({length:C},(_,c)=>Math.max.apply(null,H.map(r=>r[c]))),
+ side:Array.from({length:R},(_,i)=>Math.max.apply(null,H[R-1-i])),top:H.map(r=>r.map(v=>v>0?1:0))};}
+/* ---------- records ---------- */
+const HAB={FX12r:'WANT',FX12t:'WANT',FX8r:'FLOOR × FLOORS',FX8t:'FLOOR × FLOORS',FX6r:'VIEWS',FX6t:'VIEWS',FX19r:'TRIANGLES',FX19t:'TRIANGLES',C2:'FLOOR × FLOORS',C3:'FLOOR × FLOORS',C4:'HOW TALL',W2:'LITRES',W3:'LITRES',K2:'MIDDLE TRICK',K3:'MIDDLE TRICK',Y1:'FLOOR × FLOORS',Y2:'FLOOR × FLOORS',Y3:'HOW TALL',Y4:'LITRES',Y5:'LITRES',Y6:'MIDDLE TRICK',Y7:'FLOOR × FLOORS',RC1:'FLOOR × FLOORS'};
+const WEIDS={C2:1,C3:1,C4:1,W2:1,W3:1,K2:1,K3:1,FX12r:1,FX8r:1,FX6r:1,FX19r:1};
+const spec=id=>D.ITEMS[id];
+function newRec(iid,stage){return {id:iid,habit:HAB[iid],stage:stage,firstTryRight:null,tries:0,wrongAnswers:[],flags:{roundedEarly:0,wrongAmount:0,noBackCheck:0,reversedView:0},
+ wantTries:null,wantFirstRight:null,hintsUsed:0,showMeUsed:0,doItTogether:false,stepTries:[],answerGiven:null,seconds:0,done:false,t0:Date.now()};}
+function stageBadge(m){return '<span class="stage '+(m==='we'?'we':'you')+'">'+(m==='we'?'We do · together':'You do · alone')+'</span>';}
+function finishTask(rec,ans){rec.done=true;rec.answerGiven=ans;rec.seconds=Math.round((Date.now()-rec.t0)/1000);sstore();refresh();}
+function addWrong(rec,a,flag,step){rec.tries++;const o={a:String(a),flag:flag||'wrong'};if(step!==undefined)o.step=step;rec.wrongAnswers.push(o);if(flag&&rec.flags[flag]!==undefined)rec.flags[flag]++;sstore();}
+/* ---------- We do: one blank per line ---------- */
+/* ---------- You do: one answer box ---------- */
+function fallbackBtn(rec,iid,cont,fbRow,mounter){const b=h('button','btn tog','Do it together');b.addEventListener('click',()=>{rec.doItTogether=true;if(rec.firstTryRight===null)rec.firstTryRight=false;sstore();mounter();});fbRow.innerHTML='';fbRow.appendChild(b);}
+/* ---------- view builders ---------- */
+function heightsBuilder(box,n,max){const st=new Array(n).fill(0),row=h('div','vcol');
+ for(let i=0;i<n;i++){const c=h('div','c'),stk=h('div','stk'),up=h('button','','+'),dn=h('button','','−');
+  const draw=()=>{stk.innerHTML='';for(let z=0;z<st[i];z++)stk.appendChild(h('i'));};
+  up.addEventListener('click',()=>{if(st[i]<max){st[i]++;draw();}});dn.addEventListener('click',()=>{if(st[i]>0){st[i]--;draw();}});
+  c.appendChild(stk);c.appendChild(up);c.appendChild(dn);row.appendChild(c);}
+ box.appendChild(row);return {get:()=>st.slice(),lock:()=>row.querySelectorAll('button').forEach(b=>b.disabled=true)};}
+function topBuilder(box,R,C){const g=Array.from({length:R},()=>new Array(C).fill(0)),el=h('div','tgrid');el.style.gridTemplateColumns='repeat('+C+',40px)';
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const b=h('button');b.addEventListener('click',()=>{g[r][c]=g[r][c]?0:1;b.classList.toggle('on',!!g[r][c]);});el.appendChild(b);}
+ box.appendChild(h('p','hintline','Tap squares to shade the floor plan. The back row is at the top.'));box.appendChild(el);return {get:()=>g.map(r=>r.slice()),lock:()=>el.querySelectorAll('button').forEach(b=>b.disabled=true)};}
+function sameArr(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+const VNAME={front:'FRONT',side:'SIDE (from the right)',top:'TOP'};
+/* one view task: kind in front|side|top. we=true adds Show me / Hint */
+function viewTask(cont,rec,sp,kind,we,pic,onright,onwrong,idx){
+ const ans=sp.viewAns[kind],box=h('div','step cur');cont.appendChild(box);
+ box.insertAdjacentHTML('beforeend','<p class="blab">'+(we?'Draw':'Which picture shows')+' the '+VNAME[kind]+' view.</p>');
+ const bld=(kind==='top')?topBuilder(box,ans.length,ans[0].length):heightsBuilder(box,ans.length,Math.max.apply(null,sp.H.map(r=>Math.max.apply(null,r))));
+ const fb=h('div','fb'),hint=h('div','hint'),row=h('div');box.appendChild(hint);box.appendChild(fb);box.appendChild(row);
+ const chk=h('button','btn chk','Check');row.appendChild(chk);let stage=0;
+ if(we){const bs=h('button','btn alt','Show me');bs.addEventListener('click',()=>{if(stage===0){if(pic&&pic.w){pic.w.cam(kind==='front'?0:kind==='side'?90:0,kind==='top'?90:0);}rec.showMeUsed++;bs.textContent='Hint';stage=1;
+   hint.innerHTML=kind==='side'?'Look from the right. The left of the picture is the FRONT row.':kind==='top'?'Look from above. The back row is at the top of the picture.':'Look from the front. Read the columns left to right.';hint.classList.add('on');}
+  else if(stage===1){const pv=h('div','vpic');pv.innerHTML=kind==='top'?gridPic(ans):colsPic(ans);hint.appendChild(pv);rec.hintsUsed++;bs.disabled=true;stage=2;}sstore();});row.appendChild(bs);}
+ chk.addEventListener('click',()=>{const v=bld.get();
+  if(sameArr(v,ans)){bld.lock();row.innerHTML='';fb.className='fb good';fb.textContent='✓ Right!';const ap=h('div','vpic');ap.innerHTML=kind==='top'?gridPic(ans):colsPic(ans);box.appendChild(ap);box.className='step done';onright(kind==='top'?JSON.stringify(ans):ans.join(' , '));}
+  else{let f=null;if(kind!=='top'&&sameArr(v.slice().reverse(),ans)&&!sameArr(v,ans))f='reversedView';rec.stepTries[idx||0]=(rec.stepTries[idx||0]||0)+1;
+   addWrong(rec,kind==='top'?JSON.stringify(v):v.join(' , '),f,idx||0);fb.className='fb err';fb.textContent=f?MSG[f]:MSG.wrong;if(onwrong)onwrong(row);}});}
+function weViews(iid,cont,rec,sp,pic){ // L4: side then top
+ const wrap=h('div');cont.appendChild(wrap);
+ viewTask(wrap,rec,sp,'side',true,pic,a1=>{viewTask(wrap,rec,sp,'top',true,pic,a2=>{const ans='side '+a1+' | top '+a2;finishTask(rec,ans);wrap.appendChild(h('p','done-sum','✓ Done.'));},null,1);},null,0);}
+function youViews(iid,cont,rec,sp,kind){const wrap=h('div');cont.appendChild(wrap);const row2=h('div');
+ viewTask(wrap,rec,sp,kind,false,null,a=>{row2.innerHTML='';if(rec.firstTryRight===null)rec.firstTryRight=(rec.tries===0);finishTask(rec,a);wrap.appendChild(h('p','done-sum','✓ Done. Answer: '+a));},
+  r=>{fallbackBtn(rec,iid,cont,row2,()=>mountTask(iid,'we',cont));if(!row2.parentNode)wrap.appendChild(row2);},0);}
+function weViewGuided(iid,cont,rec,sp,kind,pic){const wrap=h('div');cont.appendChild(wrap);viewTask(wrap,rec,sp,kind,true,pic,a=>{finishTask(rec,a);wrap.appendChild(h('p','done-sum','✓ Done. Answer: '+a));},null,0);}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function qHTML(sp){return esc(sp.q);}
+/* ---------- I do walks ---------- */
+function walkEngine(iid,steps,setup){const wrap=$('walk_'+iid),rows=wrap.querySelectorAll('.wl'),btn=$('ns_'+iid),nr=$('narr_'+iid),st=ido(iid),n=steps.length;let busy=false;
+ function paint(k,anim){rows.forEach((r,i)=>{let on=false;for(let a=0;a<k;a++)if(steps[a].line>=i)on=true;r.classList.toggle('on',on);});
+  if(k>0){nr.textContent=steps[k-1].narr;}else nr.textContent='Press Next step. I will go slowly.';
+  if(k>=n){btn.style.display='none';if(!st.done){st.done=true;sstore();refresh();}}else btn.style.display='inline-block';}
+ for(let a=0;a<(st.steps||0);a++)if(steps[a].apply)steps[a].apply(true);
+ paint(st.steps||0);
+ btn.addEventListener('click',()=>{if(busy)return;busy=true;btn.disabled=true;const k=Math.min(n,(st.steps||0)+1);st.steps=k;sstore();const s=steps[k-1];
+  rows.forEach(r=>r.classList.remove('hl'));nr.textContent='';
+  if(s.apply)s.apply(false);
+  setTimeout(()=>{paint(k,true);},s.delay||450);setTimeout(()=>{busy=false;btn.disabled=false;},s.hold||900);});
+ if(setup)setup();}
+function tx(x,y,t,o){o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.s||13)+'" font-weight="'+(o.w||700)+'" fill="'+(o.c||'#1A237E')+'" text-anchor="'+(o.a||'middle')+'" font-family="Segoe UI,Arial,sans-serif">'+t+'</text>';}
+/* ---------- U79 solids: markers, modes, fixed box ---------- */
+function solidSVG(H,o){o=o||{};const az=o.az===undefined?45:o.az,el=o.el===undefined?30:o.el,mode=o.mode||{t:'plain'};
+ const cv=camv(az,el);let all=cubesOf(H);if(o.ghost)all=all.concat(ghostOf(H));
+ all.sort((a,b)=>dot([a.x+.5,a.y+.5,a.z+.5],cv.c)-dot([b.x+.5,b.y+.5,b.z+.5],cv.c));
+ const S0=34,R=H.length,C=H[0].length;let M=0;H.forEach(r=>r.forEach(v=>{if(v>M)M=v;}));if(o.maxM&&o.maxM>M)M=o.maxM;
+ let out='',minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;
+ const proj=p=>[dot(p,cv.r)*S0,-dot(p,cv.u)*S0];
+ all.forEach(cb=>{let lit=null;
+  if(mode.t==='floor')lit=cb.z===mode.k;else if(mode.t==='upto')lit=cb.z<=mode.k;else if(mode.t==='col')lit=(cb.x===mode.c&&!cb.g);
+  else if(mode.t==='row')lit=(cb.y===mode.y&&!cb.g);
+  else if(mode.t==='real')lit=!cb.g;else if(mode.t==='add')lit=cb.g;else if(mode.t==='all'||mode.t==='full')lit=true;
+  if(mode.t==='real'&&cb.g)return;
+  FACES.forEach(f=>{if(dot(f[1],cv.c)<=1e-6)return;
+   const pts=f[2].map(v=>proj([cb.x+v[0],cb.y+v[1],cb.z+v[2]]));
+   pts.forEach(p=>{if(p[0]<minx)minx=p[0];if(p[0]>maxx)maxx=p[0];if(p[1]<miny)miny=p[1];if(p[1]>maxy)maxy=p[1];});
+   let fill,op=1,st='#1A237E',dash='';
+   if(cb.g){fill=(mode.t==='add')?'rgba(255,193,7,.62)':(mode.t==='full'?'rgba(255,213,79,.42)':'rgba(255,213,79,.16)');st='#F9A825';dash=' stroke-dasharray="3 2"';}
+   else if(lit===null||lit===true){fill=(lit?COLL:COLN)[f[0]];}
+   else{fill=COLN[f[0]];op=.28;}
+   out+='<polygon points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="'+fill+'" stroke="'+st+'" stroke-width="1.2" stroke-linejoin="round"'+dash+(op<1?' opacity="'+op+'"':'')+'/>';});});
+ const q=Math.max(1,(C+R)*S0*0.7*0.06/12);
+ if(!o.noMarks){
+  const mk=(P,Q,txt,col,eye)=>{const a=proj(P),b=proj(Q),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
+   const x1=a[0]+ux*(eye?20:15)*q,y1=a[1]+uy*(eye?20:15)*q;
+   out+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+col+'" stroke-width="'+(2.4*q).toFixed(1)+'"/>';
+   const hx=b[0],hy=b[1],px=-uy,py=ux;
+   out+='<polygon points="'+hx.toFixed(1)+','+hy.toFixed(1)+' '+(hx-ux*9*q+px*5*q).toFixed(1)+','+(hy-uy*9*q+py*5*q).toFixed(1)+' '+(hx-ux*9*q-px*5*q).toFixed(1)+','+(hy-uy*9*q-py*5*q).toFixed(1)+'" fill="'+col+'"/>';
+   out+='<text x="'+a[0].toFixed(1)+'" y="'+(a[1]+4*q).toFixed(1)+'" font-size="'+(12*q).toFixed(1)+'" font-weight="800" fill="'+col+'" stroke="#fff" stroke-width="'+(3*q).toFixed(1)+'" paint-order="stroke" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">'+txt+'</text>';
+   if(eye){const ex=a[0],ey=a[1]-14*q;out+='<ellipse cx="'+ex.toFixed(1)+'" cy="'+ey.toFixed(1)+'" rx="'+(10*q).toFixed(1)+'" ry="'+(5.5*q).toFixed(1)+'" fill="#fff" stroke="'+col+'" stroke-width="'+(1.6*q).toFixed(1)+'"/><circle cx="'+ex.toFixed(1)+'" cy="'+ey.toFixed(1)+'" r="'+(2.8*q).toFixed(1)+'" fill="'+col+'"/>';}
+   [a[0]-26*q,a[0]+26*q].forEach(x=>{if(x<minx)minx=x;if(x>maxx)maxx=x;});[a[1]-26*q,a[1]+10*q].forEach(y=>{if(y<miny)miny=y;if(y>maxy)maxy=y;});};
+  mk([C/2,-1.7,0.25],[C/2,-0.08,0.3],'FRONT','#00796B',false);
+  mk([C+1.7,R/2,0.25],[C+0.08,R/2,0.3],'RIGHT','#C62828',true);}
+ let vb;if(o.fixed){const ce=proj([C/2,R/2,M/2]),half=Math.sqrt(C*C+R*R+M*M)/2*S0+(o.noMarks?10:80*q);vb=[ce[0]-half,ce[1]-half,half*2,half*2];}
+ else vb=[minx-6,miny-6,maxx-minx+12,maxy-miny+12];
+ const wpx=Math.min(o.maxw||300,vb[2]*(o.scale||1.2));
+ return '<svg viewBox="'+vb.map(v=>v.toFixed(1)).join(' ')+'" width="'+Math.round(wpx)+'" role="img" aria-label="a solid made of cubes, with the FRONT and RIGHT arrows">'+out+'</svg>';}
+function SolidW(box,H,o){o=o||{};const w={az:45,el:30,mode:{t:'plain'},H:H};
+ const wrap=h('div','svgwrap');box.appendChild(wrap);
+ function draw(){wrap.innerHTML=solidSVG(w.H,{az:w.az,el:w.el,mode:w.mode,ghost:o.ghost,fixed:!!(o.rot||o.look||o.fixed),maxw:o.maxw,maxM:o.maxM,noMarks:o.noMarks});}
+ w.draw=draw;w.setMode=m=>{w.mode=m;draw();};w.setH=hh=>{w.H=hh;draw();};
+ w.cam=(az,el,fast)=>{const a0=w.az,e0=w.el,t0=performance.now(),dur=fast?1:520;
+  function step(t){let k=Math.min(1,(t-t0)/dur);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;w.az=a0+(az-a0)*k;w.el=e0+(el-e0)*k;draw();if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);};
+ if(o.rot||o.look){let dx0=null,az0=0;
+  wrap.addEventListener('pointerdown',e=>{dx0=e.clientX;az0=w.az;try{wrap.setPointerCapture(e.pointerId);}catch(x){}});
+  wrap.addEventListener('pointermove',e=>{if(dx0===null)return;w.az=az0+(e.clientX-dx0)*0.7;draw();});
+  const up=()=>{dx0=null;};wrap.addEventListener('pointerup',up);wrap.addEventListener('pointercancel',up);}
+ draw();return w;}
+/* ---------- U79 pictures ---------- */
+function boxPic(st){st=st||{};
+ function one(name,L,W,Hh,m){let o='<div class="bxrow"><div class="blab">'+name+': '+L+' long, '+W+' wide, '+Hh+' high</div><div class="slabrow">';
+  for(let f=0;f<Hh;f++){const lit=(m===2)||(m===1&&f===0);o+='<div class="slabc" style="opacity:'+((m===0||lit)?1:.4)+'"><div class="netgrid" style="grid-template-columns:repeat('+L+',11px);grid-template-rows:repeat('+W+',11px)">';
+   for(let a=0;a<L*W;a++)o+='<div class="nsq'+(lit?' sh':'')+'" style="border-width:1px"></div>';o+='</div>'+(m>=1&&f===0?'<div class="fl">floor = '+(L*W)+'</div>':'')+'</div>';}
+  return o+'</div>'+(m===2?'<div class="tot">'+L+' × '+W+' × '+Hh+' = '+(L*W*Hh)+'</div>':'')+'</div>';}
+ const A=st.A||[6,5,4,'Box A'],B=st.B||[7,5,3,'Box B'];
+ return '<div class="boxpic">'+one(A[3],A[0],A[1],A[2],st.a||0)+one(B[3],B[0],B[1],B[2],st.b||0)+'</div>';}
+function triSVG(fig,st){st=st||{};const sc=st.sc||9,pad=36,pts=Object.assign({},fig.rect||{},fig.pts||{});const nm=Object.keys(pts);
+ const xs=nm.map(k=>pts[k][0]),ys=nm.map(k=>pts[k][1]),minx=Math.min.apply(null,xs),maxy=Math.max.apply(null,ys),W=Math.max.apply(null,xs)-minx,Hh=maxy-Math.min.apply(null,ys);
+ const P=n=>[pad+(pts[n][0]-minx)*sc,pad+(maxy-pts[n][1])*sc];
+ const cx=pad+W*sc/2,cy=pad+Hh*sc/2;let o='';
+ const poly=(s,f,sw,stk)=>'<polygon points="'+s.split('').map(n=>P(n).map(v=>v.toFixed(1)).join(',')).join(' ')+'" fill="'+f+'" stroke="'+(stk||'none')+'" stroke-width="'+(sw||0)+'" stroke-linejoin="round"/>';
+ const lin=(a,b,c,w,d)=>{const p=P(a),q=P(b);return '<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="'+c+'" stroke-width="'+w+'"'+(d?' stroke-dasharray="5 4"':'')+' stroke-linecap="round"/>';};
+ if(fig.rect){const r=Object.keys(fig.rect);o+=poly(r.join(''),'#fff',1.6,'#78909C');}
+ (st.vdash||[]).forEach(n=>{const p=P(n),y0=pad+(maxy-Math.min.apply(null,ys))*sc;o+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+p[0].toFixed(1)+'" y2="'+y0.toFixed(1)+'" stroke="#EF6C00" stroke-width="2.6" stroke-dasharray="5 4"/>'+tx((p[0]-7).toFixed(1),((p[1]+y0)/2+4).toFixed(1),st.vlabel||'',{s:13,c:'#EF6C00',a:'end'});});
+ (st.fill||[]).forEach(f=>{o+=poly(f[0],f[1],0);});
+ if(fig.shaded&&!st.noShade){o+=poly(fig.shaded,st.shadeCol||'#C8E6C9',0);}
+ (fig.segs||[]).forEach(s=>{o+=lin(s[0],s[1],'#1A237E',2);});
+ (fig.dashed||[]).forEach(s=>{o+=lin(s[0],s[1],'#455A64',1.6,true);});
+ if(st.outline)o+=poly(st.outline,'none',4.2,'#2E7D32');
+ if(st.base)o+=lin(st.base[0],st.base[1],'#EF6C00',5);
+ if(fig.right_angle){const d=fig.right_angle,p=P(d);o+='<path d="M'+(p[0]-9).toFixed(1)+' '+p[1].toFixed(1)+' l0 -9 l9 0" fill="none" stroke="#455A64" stroke-width="1.6"/>';}
+ nm.forEach(k=>{const p=P(k),dx=p[0]-cx,dy=p[1]-cy,L=Math.hypot(dx,dy)||1;o+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.6" fill="#1A237E"/>'+tx((p[0]+dx/L*12).toFixed(1),(p[1]+dy/L*12+5).toFixed(1),k,{s:14,c:'#1A237E'});});
+ Object.keys(fig.labels||{}).forEach(k=>{const t=fig.labels[k];let mx,my,a='middle';
+  if(k.length===2){const p=P(k[0]),q=P(k[1]);mx=(p[0]+q[0])/2;my=(p[1]+q[1])/2;let dx=mx-cx,dy=my-cy;const L=Math.hypot(dx,dy)||1;
+   if(Math.abs(dx)>Math.abs(dy)){mx+=(dx>0?1:-1)*22;a=dx>0?'start':'end';my+=4;}else{my+=(dy>0?1:-1)*20;}
+   if(a==='start'||a==='end'){mx+=(dx>0?-8:8);}}
+  else{const ps=k.split('').map(n=>P(n));mx=ps.reduce((s,p)=>s+p[0],0)/ps.length;my=ps.reduce((s,p)=>s+p[1],0)/ps.length+4;}
+  o+=tx(mx.toFixed(1),my.toFixed(1),t,{s:13,c:k.length===3?'#1B5E20':'#BF360C',a:a});});
+ const w=Math.round(W*sc+pad*2+30),hh=Math.round(Hh*sc+pad*2);
+ return '<svg viewBox="-15 0 '+w+' '+hh+'" width="'+w+'" role="img" aria-label="a figure with triangles">'+o+'</svg>';}
+function stackerW(box,cols,rows,max,o){o=o||{};let n=o.start||1;const per=cols*rows;
+ const wrap=h('div','stacker'),pic=h('div'),cnt=h('div','cnt'),ctl=h('div','ctl');wrap.appendChild(pic);
+ const Hh=()=>Array.from({length:rows},()=>new Array(cols).fill(n));
+ const w=SolidW(pic,Hh(),{rot:true,maxw:o.maxw||280,maxM:max});
+ const up=h('button','','+ floor'),dn=h('button','','− floor');up.id=o.id?o.id+'_up':'';dn.id=o.id?o.id+'_dn':'';ctl.appendChild(up);ctl.appendChild(dn);
+ function paint(){w.setH(Hh());let t='';for(let k=1;k<=n;k++)t+=(k>1?' · ':'')+k+' floor'+(k>1?'s':'')+' = '+(per*k);cnt.textContent=t;cnt.classList.toggle('hit',!!(o.target&&per*n===o.target));
+  if(o.target&&per*n===o.target)cnt.textContent+='  ✓ that is '+o.target;if(o.onchange)o.onchange(n);}
+ up.addEventListener('click',()=>{if(n<max){n++;paint();}});dn.addEventListener('click',()=>{if(n>1){n--;paint();}});
+ wrap.appendChild(ctl);wrap.appendChild(cnt);box.appendChild(wrap);paint();
+ return {w:w,set:k=>{n=Math.max(1,Math.min(max,k));paint();},get:()=>n};}
+function litreW(box){const wrap=h('div','litre'),pic=h('div'),cap=h('div','cnt');wrap.appendChild(pic);wrap.appendChild(cap);box.appendChild(wrap);let w=null;
+ function set(k){let Hh,t;if(k<=0){Hh=[[1]];t='1 cm³ holds 1 ml.';}else{const f=Math.min(10,k);Hh=Array.from({length:10},()=>new Array(10).fill(f));t=f===1?'One floor: 10 × 10 = 100 cubes.':(f<10?f+' floors = '+(f*100)+' cubes.':'10 floors = 1000 cubes = 1000 cm³ = 1 litre.');}
+  pic.innerHTML='';w=SolidW(pic,Hh,{fixed:true,maxM:k<=0?1:10,maxw:260});cap.textContent=t;cap.classList.toggle('hit',k>=10);}
+ set(0);return {set:set};}
+function stripW(box,nWin,target,o){o=o||{};let st=1;const MAX=40;
+ const wrap=h('div','stripw'),grid=h('div','stripgrid'),sum=h('div','stripsum'),ctl=h('div','ctl'),cells=[];
+ for(let i=1;i<=MAX;i++){const c=h('div','sc',String(i));c.dataset.n=i;grid.appendChild(c);cells.push(c);}
+ function paint(){const nums=[];for(let i=0;i<nWin;i++)nums.push(st+i);const s=nums.reduce((a,b)=>a+b,0);
+  cells.forEach((c,i)=>{c.classList.toggle('win',i+1>=st&&i+1<st+nWin);c.classList.toggle('hit',s===target&&i+1>=st&&i+1<st+nWin);});
+  sum.textContent=nums.join(' + ')+' = '+s+(s===target?'  ✓':'');sum.className='stripsum'+(s===target?' hit':'');if(o.onchange)o.onchange(st,s);}
+ function setSt(v){st=Math.max(1,Math.min(MAX-nWin+1,v));paint();}
+ let down=false;function at(e){const el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.dataset&&el.dataset.n)setSt(+el.dataset.n-Math.floor((nWin-1)/2));}
+ grid.addEventListener('pointerdown',e=>{down=true;at(e);try{grid.setPointerCapture(e.pointerId);}catch(x){}});
+ grid.addEventListener('pointermove',e=>{if(down)at(e);});const up=()=>{down=false;};grid.addEventListener('pointerup',up);grid.addEventListener('pointercancel',up);
+ const bl=h('button','','◀ slide'),br=h('button','','slide ▶');bl.addEventListener('click',()=>setSt(st-1));br.addEventListener('click',()=>setSt(st+1));ctl.appendChild(bl);ctl.appendChild(br);
+ wrap.appendChild(h('p','hintline','Drag across the numbers, or press the slide buttons. The window has '+nWin+' numbers. Target sum: '+target+'.'));
+ wrap.appendChild(grid);wrap.appendChild(sum);wrap.appendChild(ctl);box.appendChild(wrap);paint();
+ return {set:setSt,get:()=>st};}
+
+/* ---------- U79 We do / You do ---------- */
+function inputsFor(st){if(st.choice)return '<select class="in sel" data-k="0" aria-label="Yes or No"><option value="">?</option><option>Yes</option><option>No</option></select>';
+ let o='';for(let k=0;k<st.ans.length;k++)o+=(k?'<span>'+(st.sep||' ').replace(/ /g,'&nbsp;')+'</span>':'')+'<input class="in sm" inputmode="decimal" autocomplete="off" data-k="'+k+'">';return o;}
+function ansText(sp,typed){const steps=sp.steps,N=steps.length,last=steps[N-1],t=typed[N-1];let s='';t.forEach((x,k)=>{s+=(k?(last.sep||' '):'')+x;});s+=last.suf;if(!last.suf&&sp.sfx)s+=' '+sp.sfx;
+ if(sp.kind.indexOf('fix12')===0){const ci=steps.findIndex(z=>z.choice);s=typed[ci][0]+' | '+typed[N-1][0];}return s.trim();}
+function trapOf(sp,v,i,N){const nums=v.map(parseNum);if(sp.trapAny&&nums.some(x=>sp.trapAny.indexOf(x)>=0))return true;
+ if(sp.traps&&i===N-1&&nums.length===1&&sp.traps.indexOf(nums[0])>=0)return true;return false;}
+function weSteps(iid,cont,rec,sp,pic,afterFirst){const steps=sp.steps,N=steps.length,wrap=h('div');cont.appendChild(wrap);const typed=[];
+ function render(i){const st=steps[i],box=h('div','step cur');
+  box.innerHTML='<p class="blab">Step '+(i+1)+' of '+N+'</p><div class="why">'+esc(st.why)+'</div><div class="brow2"><span>'+st.pre.replace(/ /g,'&nbsp;')+'</span>'+inputsFor(st)+'<span>'+esc(st.suf)+'</span></div><div class="fb"></div><div><button type="button" class="btn chk">Check</button><button type="button" class="btn alt shw1">Show me</button></div>';
+  wrap.appendChild(box);const fb=box.querySelector('.fb'),bs=box.querySelector('.shw1'),chk=box.querySelector('.chk');
+  bs.addEventListener('click',()=>{const ins=box.querySelectorAll('.in');st.ans.forEach((a,k)=>{ins[k].value=String(a);});rec.showMeUsed++;(rec.showAt=rec.showAt||[]).push(i);bs.disabled=true;
+   fb.className='fb info';fb.textContent='Now press Check.';if(pic&&pic.show)pic.show(i);sstore();});
+  function go(){const ins=box.querySelectorAll('.in'),v=[];let bad=false;ins.forEach(x=>{v.push(x.value.trim());if(x.value.trim()==='')bad=true;});
+   if(bad){fb.className='fb err';fb.textContent='Fill every box first.';return;}
+   let ok=true;st.ans.forEach((a,k)=>{if(typeof a==='string'){if(v[k].toLowerCase()!==a.toLowerCase())ok=false;}else if(!eqn(parseNum(v[k]),a))ok=false;});
+   if(ok){ins.forEach(x=>x.disabled=true);chk.style.display='none';bs.style.display='none';box.className='step done';fb.className='fb good';fb.textContent='✓ Right.';typed[i]=v.slice();
+    if(pic&&pic.show)pic.show(i);
+    if(i===N-1){const a=ansText(sp,typed);finishTask(rec,a);wrap.appendChild(h('p','done-sum','✓ Done. Answer: '+a));}else render(i+1);}
+   else{rec.stepTries[i]=(rec.stepTries[i]||0)+1;const trap=trapOf(sp,v,i,N);addWrong(rec,v.join(' '),trap?'wrongAmount':null,i);fb.className='fb err';fb.textContent=trap?(sp.trapMsg||MSG.wrongAmount):MSG.wrong;if(!bs.disabled)fb.textContent+=' Try Show me.';}}
+  chk.addEventListener('click',go);box.querySelectorAll('.in').forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')go();}));const f=box.querySelector('.in');if(f&&i>0)f.focus();
+  if(i===0&&afterFirst)afterFirst();}
+ render(0);}
+function youNum(iid,cont,rec,sp){const lastSt=sp.steps[sp.steps.length-1],lastAns=lastSt.ans[0],suf=(sp.sfx!==undefined?sp.sfx:lastSt.suf.trim());
+ const area=h('div');area.innerHTML='<p class="blab">'+(sp.kind==='fix8t'?'How many more cubes?':'Your answer')+'</p><div class="brow2"><input class="in" inputmode="decimal" autocomplete="off"><span class="sfx">'+esc(suf)+'</span></div><button type="button" class="btn chk">Check</button>';
+ cont.appendChild(area);const fb=h('div','fb'),row=h('div');cont.appendChild(fb);cont.appendChild(row);const inp=area.querySelector('input');
+ function go(){if(inp.value.trim()===''){fb.className='fb err';fb.textContent='Write your answer first.';return;}const x=parseNum(inp.value);
+  if(eqn(x,lastAns)){if(rec.firstTryRight===null)rec.firstTryRight=(rec.tries===0);inp.disabled=true;area.querySelector('.chk').style.display='none';row.innerHTML='';fb.className='fb good';fb.textContent='✓ Right!';
+   const a=(lastAns+' '+suf).trim();finishTask(rec,a);cont.appendChild(h('p','done-sum','✓ Done. Answer: '+a));}
+  else{const trap=sp.traps&&sp.traps.indexOf(x)>=0;addWrong(rec,inp.value.trim(),trap?'wrongAmount':null);fb.className='fb err';
+   if(iid==='RC1'){fb.textContent='Go to the floor stacker on screen 2.';}
+   else{fb.textContent=trap?(sp.trapMsg||MSG.wrongAmount):MSG.wrong;fallbackBtn(rec,iid,cont,row,()=>mountTask(iid,'we',cont));}}}
+ area.querySelector('.chk').addEventListener('click',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});}
+function youFix12(iid,cont,rec,sp){const area=h('div'),fb=h('div','fb'),row=h('div'),nm=sp.steps.find(z=>z.choice).pre.split(' ')[0],tgt=sp.steps[sp.steps.length-1].ans[0];
+ area.innerHTML='<p class="blab">Is '+nm+' right?</p><div class="brow2"><select class="in sel" id="yn_'+iid+'" aria-label="Yes or No"><option value="">?</option><option>Yes</option><option>No</option></select></div><p class="blab">How many more cubes does the bigger box hold?</p><div class="brow2"><input class="in" inputmode="decimal" autocomplete="off" id="mo_'+iid+'"><span class="sfx">cubes</span></div><button type="button" class="btn chk">Check</button>';
+ cont.appendChild(area);cont.appendChild(fb);cont.appendChild(row);const sel=area.querySelector('select'),inp=area.querySelector('input');
+ function go(){if(sel.value===''||inp.value.trim()===''){fb.className='fb err';fb.textContent='Two question marks. Write two answers.';return;}
+  const x=parseNum(inp.value),yn=sel.value;
+  if(yn==='No'&&eqn(x,tgt)){if(rec.firstTryRight===null)rec.firstTryRight=(rec.tries===0);sel.disabled=true;inp.disabled=true;area.querySelector('.chk').style.display='none';row.innerHTML='';fb.className='fb good';fb.textContent='✓ Right! Two answers: No, and '+tgt+' more.';
+   const a='No | '+tgt;finishTask(rec,a);cont.appendChild(h('p','done-sum','✓ Done. Answer: '+a));}
+  else{const trap=sp.traps.indexOf(x)>=0;addWrong(rec,yn+' | '+inp.value.trim(),trap?'wrongAmount':null);fb.className='fb err';fb.textContent=trap?MSG.wrongAmount:MSG.wrong;fallbackBtn(rec,iid,cont,row,()=>mountTask(iid,'we',cont));}}
+ area.querySelector('.chk').addEventListener('click',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});}
+/* ---------- U79 Fix-It pictures and mounts ---------- */
+function fix8Mode(sp,i){const L=sp.steps;let j=i;while(j>0&&L[j].raw.indexOf('= ')===0)j--;const r=L[j].raw;
+ if(/^Floor/.test(r))return {t:'floor',k:0};if(/^Box/.test(r))return {t:'full'};if(/^Cubes now/.test(r))return {t:'real'};return {t:'add'};}
+function fixPicFor(iid,cont,sp,alone){const k=sp.kind,box=h('div');cont.appendChild(box);
+ if(k.indexOf('fix12')===0)return null;
+ if(k.indexOf('fix8')===0){const w=SolidW(box,sp.H,{ghost:true,fixed:true,maxw:270});return {w:w,show:i=>w.setMode(fix8Mode(sp,i))};}
+ if(k.indexOf('fix6')===0){const w=SolidW(box,sp.H,{look:true,maxw:270});return {w:w};}
+ if(k.indexOf('fix19')===0){const sv=h('div','svgwrap');box.appendChild(sv);const fig=sp.fig,out=fig.shaded===undefined?null:null;
+  const A=iid.indexOf('t')>0?{whole:'DEC',part:'CFE',base:['D','C']}:{whole:'KMJ',part:'JXM',base:['K','J']};
+  sv.innerHTML=triSVG(fig,{});return {show:i=>{sv.innerHTML=triSVG(fig,{outline:A.whole,fill:i>=4?[[A.part,'#FFCDD2']]:[]});}};}
+ return null;}
+function mountFix(iid,cont,rec,sp){const head=h('div','fixhead');head.innerHTML='<b>Now we do it together.</b><br>Same question. Fill one box at a time.<br>Stuck? Press Show me.';cont.appendChild(head);
+ const k=sp.kind;
+ if(k.indexOf('fix12')===0){const bx=h('div','svgwrap');bx.innerHTML=boxPic(sp.twin?{A:[9,2,5,'Box P'],B:[5,5,6,'Box Q']}:{});cont.appendChild(bx);
+  const pc=sp.twin?{A:[9,2,5,'Box P'],B:[5,5,6,'Box Q']}:{};
+  const pic={show:i=>{const s=i>=7?{a:2,b:2}:i>=5?{a:2,b:1}:i>=3?{a:2}:i>=1?{a:1}:{};bx.innerHTML=boxPic(Object.assign({},pc,s));}};
+  const rest=h('div');cont.appendChild(rest);weSteps(iid,rest,rec,sp,pic);return;}
+ if(k.indexOf('fix6')===0){const pic=fixPicFor(iid,cont,sp,false);const rest=h('div');cont.appendChild(rest);weViewGuided(iid,rest,rec,sp,'side',pic);return;}
+ const pic=fixPicFor(iid,cont,sp,false);const rest=h('div');cont.appendChild(rest);weSteps(iid,rest,rec,sp,pic);}
+const LINKS={C3:'A cube: every edge is the same.',C4:'Same as your 40-cubes question: how many floors fit?'};
+function mountTask(iid,mode,cont){const sp=spec(iid);let rec=S.items[iid];cont.innerHTML='';
+ if(rec&&rec.done){cont.innerHTML=stageBadge(rec.doItTogether?'we':mode)+'<div class="qbox">'+qHTML(sp)+'</div><p class="done-sum">✓ Done. Answer: '+esc(rec.answerGiven)+'</p>';return;}
+ if(!rec)rec=S.items[iid]=newRec(iid,mode==='we'?'weDo':'youDo');
+ if(rec.doItTogether)mode='we';
+ cont.innerHTML=stageBadge(mode)+(LINKS[iid]?'<p class="sect-note">'+LINKS[iid]+'</p>':'')+'<div class="qbox">'+qHTML(sp)+'</div>';const k=sp.kind;
+ if(k==='fix12r'||k==='fix8r'||k==='fix6r'||k==='fix19r'){mountFix(iid,cont,rec,sp);return;}
+ if(k==='fix12t'){if(mode==='we')mountFix(iid,cont,rec,sp);else youFix12(iid,cont,rec,sp);return;}
+ if(k==='fix8t'||k==='fix19t'||k==='fix6t'){if(mode==='we'){mountFix(iid,cont,rec,sp);return;}
+  if(k==='fix6t'){const w=SolidW(cont,sp.H,{rot:true,maxw:270});youViews(iid,cont,rec,sp,'side');return;}
+  const pic=fixPicFor(iid,cont,sp,true);youNum(iid,cont,rec,sp);return;}
+ if(k==='num'||k==='lml'){if(mode==='we')weSteps(iid,cont,rec,sp,null);else youNum(iid,cont,rec,sp);return;}
+ if(k==='height'){const bx=h('div');cont.appendChild(bx);bx.appendChild(h('p','sect-note','Add floors until you reach the volume. Each floor has 20 cubes.'));stackerW(bx,sp.cols,sp.rows,8,{target:sp.vol,maxw:250,id:'stk_'+iid});weSteps(iid,cont,rec,sp,null);return;}
+ if(k==='strip'){const bx=h('div');cont.appendChild(bx);stripW(bx,sp.n,sp.target);weSteps(iid,cont,rec,sp,null);return;}}
+/* ---------- U79 I do walks ---------- */
+function cleanWhy(w){return w;}
+function walkFX12(){const pic=$('pic_FX12w');const set=s=>{pic.innerHTML=boxPic(s);};set({});
+ const N=['There are TWO question marks. So we need TWO answers.','Box A: the floor is 6 × 5 = 30 cubes.','Box A has 4 floors. 30 × 4 = 120 cubes.','Box B: the floor is 7 × 5 = 35 cubes.','Box B has 3 floors. 35 × 3 = 105 cubes.','120 is not 105. So Kai is wrong. Answer 1: No.','Question 2 asks how many MORE. More means take away.','120 − 105 = 15. Answer 2: 15 more cubes.','Last time you wrote 120. That is all of Box A, not the difference.'];
+ const L=[-1,1,3,5,7,8,9,10,10],S2=[{},{a:1},{a:2},{a:2,b:1},{a:2,b:2},{a:2,b:2},{a:2,b:2},{a:2,b:2},{a:2,b:2}];
+ walkEngine('FX12w',N.map((t,i)=>({line:L[i],narr:t,delay:250,hold:1100,apply:()=>set(S2[i])})));}
+function walkFX8(){const sp=spec('FX8r'),pic=$('pic_FX8w');const w=SolidW(pic,sp.H,{ghost:true,fixed:true,maxw:280});
+ const N=['The ghost box shows the full cuboid.','Its floor is 3 × 2 = 6 cubes.','It is 3 floors high. 6 × 3 = 18 cubes.','Count the cubes now, floor by floor: 6 + 4 + 1 = 11.','Add = 18 − 11 = 7 cubes.','Check: count the glowing gaps. Floor 2 has 2. Floor 3 has 5. 2 + 5 = 7 ✓','Last time you wrote 14. Full box minus cubes now is 7.'];
+ const L=[-1,1,3,4,6,6,6],M=[{t:'full'},{t:'floor',k:0},{t:'full'},{t:'real'},{t:'add'},{t:'add'},{t:'add'}];
+ walkEngine('FX8w',N.map((t,i)=>({line:L[i],narr:t,delay:250,hold:1100,apply:()=>w.setMode(M[i])})));}
+function walkFX6(){const sp=spec('FX6r'),pic=$('pic_FX6w');const w=SolidW(pic,sp.H,{look:true,maxw:280});const sil=h('div','vpic');pic.appendChild(sil);
+ const N=['Find the FRONT arrow. That is where you usually stand.','Now walk round to the RIGHT arrow. Look from there.','From the right, the front row is on your LEFT.','Front row: the tallest stack is 2.','Back row: the tallest stack is 3.','So the side view is 2 , 3, from left to right.','Last time you picked 3, 3, 1. That is the FRONT view.'];
+ const L=[-1,-1,-1,-1,-1,0,0];
+ const A=[()=>{w.cam(45,30);},()=>{w.cam(90,0);},()=>{},()=>w.setMode({t:'row',y:0}),()=>w.setMode({t:'row',y:1}),()=>{w.setMode({t:'plain'});sil.innerHTML=colsPic([2,3]);},()=>{}];
+ walkEngine('FX6w',N.map((t,i)=>({line:L[i],narr:t,delay:250,hold:1100,apply:A[i]})));}
+function walkFX19(){const fig=spec('FX19r').fig,pic=$('pic_FX19w'),box=h('div','svgwrap');pic.appendChild(box);
+ const set=o=>{box.innerHTML=triSVG(fig,o);};set({noShade:true});
+ const N=['Look for the BIG triangle first: K, M and J.','Its base is KJ = 25 cm.','M is on the top side. So its height is 16 cm.','25 × 16 = 400. Every triangle: ÷ 2. 400 ÷ 2 = 200.','The shaded part KXJ is 153.','The rest is JXM. 200 − 153 = 47 cm².','Last time you hunted for X’s height. You never needed X!'];
+ const L=[-1,-1,0,3,3,5,5];
+ const S3=[{noShade:true,outline:'KMJ'},{noShade:true,outline:'KMJ',base:['K','J']},{noShade:true,outline:'KMJ',base:['K','J'],vdash:['M']},{noShade:true,outline:'KMJ',base:['K','J'],vdash:['M']},{outline:'KMJ'},{outline:'KMJ',fill:[['JXM','#FFCDD2']]},{outline:'KMJ',fill:[['JXM','#FFCDD2']]}];
+ walkEngine('FX19w',N.map((t,i)=>({line:L[i],narr:t,delay:250,hold:1100,apply:()=>set(S3[i])})));}
+function walkC1(){const sp=spec('C1'),pic=$('pic_C1');const st=stackerW(pic,6,3,4,{maxw:280,id:'stk_C1'});
+ const N=['Here is floor 1. It is 6 cubes long and 3 wide.','Floor = 6 × 3 = 18 cubes.','Add a floor. Now 2 floors: 18 + 18 = 36.','Keep adding. 3 floors = 54. 4 floors = 72.','The same floor, 4 times. So 18 × 4 = 72.','Volume = 72 cm³. Each cube is 1 cm³.'];
+ const L=[-1,1,1,1,3,4],F=[1,1,2,4,4,4];
+ walkEngine('C1',N.map((t,i)=>({line:L[i],narr:t,delay:250,hold:1100,apply:()=>st.set(F[i])})));}
+function walkW1(){const pic=$('pic_W1'),lt=litreW(pic);
+ const N=['This small cube is 1 cm long. It holds 1 ml.','A floor of 10 by 10 is 100 cubes.','Stack floors up. 5 floors = 500 cubes.','10 floors = 1000 cm³. That is 1 litre.','Now the tank. Floor = 25 × 16 = 400.','10 floors high. 400 × 10 = 4000 cm³.','1000 cm³ is 1 litre. 4000 ÷ 1000 = 4.','The tank holds 4 litres.'];
+ const L=[-1,-1,-1,-1,1,3,5,6],K=[0,1,5,10,10,10,10,10];
+ walkEngine('W1',N.map((t,i)=>({line:L[i],narr:t,delay:250,hold:1100,apply:()=>lt.set(K[i])})));}
+function walkK1(){const pic=$('pic_K1'),sw=stripW(pic,3,57);
+ const N=['Slide the window. Three numbers: 1 + 2 + 3 = 6. Too small.','10 + 11 + 12 = 33. Still too small.','18 + 19 + 20 = 57. That is it!','Quicker: the middle number = 57 ÷ 3 = 19.','Count out from 19: 18, 19, 20.','The largest is 20.'];
+ const L=[-1,-1,-1,1,2,3],P=[1,10,18,18,18,18];
+ walkEngine('K1',N.map((t,i)=>({line:L[i],narr:t,delay:250,hold:1100,apply:()=>sw.set(P[i])})));}
+/* ---------- sections, screens ---------- */
+const SECS=[['FX12w','FX12r','FX12t','FX8w','FX8r','FX8t','FX6w','FX6r','FX6t','FX19w','FX19r','FX19t'],['C1','C2','C3','C4'],['W1','W2','W3'],['K1','K2','K3'],['Y1','Y2','Y3','Y4','Y5','Y6','Y7'],['RC1']];
+const IDO={FX12w:1,FX8w:1,FX6w:1,FX19w:1,C1:1,W1:1,K1:1},MOUNTED={};
+const WALKS={FX12w:walkFX12,FX8w:walkFX8,FX6w:walkFX6,FX19w:walkFX19,C1:walkC1,W1:walkW1,K1:walkK1};
+function secDone(id){return IDO[id]?iDone(id):tDone(id);}
+function mountSec(id){const c=$('sec_'+id);if(WALKS[id])WALKS[id]();else mountTask(id,WEIDS[id]?'we':'you',c);}
+
+function screenDone(s){return SECS[s].every(secDone);}
+function refresh(){for(let s=0;s<SECS.length;s++){let prev=true;SECS[s].forEach(id=>{const e=$('sec_'+id);if(!e)return;const locked=!prev;e.classList.toggle('locked',locked);
+  if(!locked&&S.seen.indexOf(s)>=0&&!MOUNTED[id]){MOUNTED[id]=true;mountSec(id);}prev=prev&&secDone(id);});}
+ const cur=S.screen,nx=$('nxt');nx.disabled=(cur>=SECS.length-1)||!screenDone(cur);$('pv').disabled=(cur<=0);
+ const msg=$('lockmsg_'+cur);if(msg)msg.style.display=(cur<SECS.length-1&&!screenDone(cur))?'block':'none';
+ const f=$('finmsg');if(f)f.style.display=(tDone('RC1'))?'block':'none';paintSave();}
+function show(i){S.screen=i;if(S.seen.indexOf(i)<0)S.seen.push(i);const sc=document.querySelectorAll('.screen');sc.forEach((e,k)=>e.classList.toggle('active',k===i));$('pill').textContent=(i+1)+' / '+sc.length;sstore();refresh();window.scrollTo(0,0);}
+function nav(d){const n=S.screen+d;if(n<0||n>=SECS.length)return;if(d>0&&!screenDone(S.screen))return;show(n);}
+/* ---------- saving ---------- */
+function fileName(){const d=new Date(),p=n=>(n<10?'0':'')+n;return 'MATH_U079_Lesson_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_a'+(S.attemptNo||1)+'.json';}
+function dirty(){return nDone()>(S.savedN||0);}
+function payload(){const now=new Date(),items=[],tot={roundedEarly:0,wrongAmount:0,noBackCheck:0,doItTogether:0,reversedView:0};let first=0,hint=0;
+ Object.keys(S.items).sort().forEach(id=>{const r=S.items[id];if(!r.done)return;const o={};for(const k in r)o[k]=r[k];delete o.t0;items.push(o);
+  for(const k in r.flags)tot[k]+=r.flags[k];if(r.doItTogether)tot.doItTogether++;if(r.firstTryRight)first++;hint+=r.hintsUsed;});
+ const idoOut={};for(const k in S.ido)if(S.ido[k].done)idoOut[k]=S.ido[k];
+ const P={student:'Prem',subject:'Math'};P['un'+'it']='U079';
+ return Object.assign(P,{type:'lesson',version:'v1.0',attempt:S.attemptNo||1,openedAt:openedAt,lastSavedAt:now.toISOString(),minutesSpent:Math.round((S.activeSec||0)/6)/10,
+  screensSeen:S.seen.length,finished:(nDone()>=ALLN),itemsSaved:items.length,firstTryRight:first,hintsUsed:hint,flagTotals:tot,viewSwitchUsed:S.vs||0,netFoldTaps:S.nf||0,items:items,iDo:idoOut});}
+let ALLN=30;
+function paintSave(){const z=$('savezone'),st=$('sstat'),bt=$('savebtn'),n=nDone();if(!z)return;bt.disabled=(n<1);z.classList.toggle('saved',n>0&&!dirty());
+ if(n<1)st.textContent='Finish your first step, then press Save so Chusaki can see it.';
+ else if(!dirty())st.textContent='Saved. Chusaki can see it now ('+(S.savedN||0)+' parts, file '+fileName()+').';
+ else st.textContent='Not saved yet. '+n+' part'+(n>1?'s':'')+' kept on this device. Press Save.';}
+function markSaved(){S.savedN=nDone();sstore();paintSave();}
+function writeTo(hd){return hd.createWritable().then(w=>w.write(JSON.stringify(payload(),null,2)).then(()=>w.close()));}
+async function saveClick(){const name=fileName();
+ if(window.showSaveFilePicker){try{fh=await window.showSaveFilePicker({suggestedName:name,types:[{description:'JSON results',accept:{'application/json':['.json']}}]});await writeTo(fh);markSaved();return;}
+  catch(e){fh=null;if(e&&e.name==='AbortError'){$('sstat').textContent='You closed the save box, so nothing was saved yet. Press Save again.';return;}}}
+ try{const json=JSON.stringify(payload(),null,2),blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),4000);markSaved();}
+ catch(e2){$('sstat').textContent='Saving did not work. Tell Chusaki.';}}
+let bypass=false;
+window.addEventListener('beforeunload',e=>{if(!bypass&&S&&dirty()){e.preventDefault();e.returnValue='';return '';}});
+function xClick(ev){if(S&&dirty()){ev.preventDefault();$('unsavedov').classList.add('on');return false;}return true;}
+function stayAndSave(){$('unsavedov').classList.remove('on');const z=$('savezone');z.classList.add('pulse');z.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>z.classList.remove('pulse'),3000);}
+function leaveAnyway(){bypass=true;window.location.href=$('xclose').href;}
+function init(){let P=sload();
+ if(!P){let n=1;try{n=(parseInt(window.localStorage.getItem('chusaki_u079_attempts'),10)||0)+1;window.localStorage.setItem('chusaki_u079_attempts',String(n));}catch(e){}
+  P={screen:0,seen:[0],items:{},ido:{},savedN:0,base:0,attemptNo:n,vs:0,nf:0,openedAt:openedAt};}
+ S=P;if(S.openedAt)openedAt=S.openedAt;if(!S.activeSec)S.activeSec=0;setInterval(()=>{if(!document.hidden){S.activeSec+=5;}},5000);S.items=S.items||{};S.ido=S.ido||{};S.seen=S.seen||[0];
+ $('nxt').addEventListener('click',()=>nav(1));$('pv').addEventListener('click',()=>nav(-1));$('savebtn').addEventListener('click',saveClick);show(S.screen||0);}
+init();
+
+</script>
+</body>
+</html>
