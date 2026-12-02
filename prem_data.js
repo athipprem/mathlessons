@@ -15,13 +15,26 @@
 var PREM_DATA = {
 
   // ── Meta ─────────────────────────────────────────────────────────
-  updated:        '23 Nov 2026',
+  updated:        '2 Dec 2026',
   coachStartDate: '2026-05-14',
   isaDate:        '2027-02-26',
 
   // ── Current state ────────────────────────────────────────────────
-  currentUnit: { n:79, topic:'Volume, part 2: length x breadth x height, the cube, how tall (volume / floor), litres and ml (Shaping Maths 5A Chapter 6)', status:'Lesson + Paper Pending', buildNote:'Built 23 Nov 2026 per BUILD_PLAN_MATH_U79_Volume_FloorTimesFloors.md v1.1. Lesson Volume_Lesson_FloorTimesFloors.html: Fix-It (Watch, Together, Twin) on U78 Q12, Q8, Q6 and School Test 4 Q19, then floor x floors, the cube, how tall, litres and ml, Kangaroo Corner number strip, You do, Ready check. FRONT and RIGHT markers on every solid picture. Paper Unit_079_Test_Volume_FloorTimesFloors.docx: 16 questions, 4 question pages plus key. Gate verify_u79_plan.py --html PASS; lesson driven at 390/810/1280, right and wrong paths, 0 errors.' },
+  currentUnit: { n:'M8', topic:'Milestone 8: Cycle 8 (Units 70-79: Area of Triangles, Ratio, Volume) cold block + ISA decay probe + 5 Kangaroo', status:'Paper Pending', buildNote:'Built 2 Dec 2026 per BUILD_PLAN_MATH_M8_Cycle8.md v1.0. Test only, no lesson. Paper Milestone_08_Test_Units70to79.docx: 20 questions (Q1-15 ISA-style written, Q16-20 Kangaroo circle one letter), 60 minutes, 4 question pages plus the key. Cycle 8 block 9 questions (Q1-6, Q10-12), decay probe 6 (Q7-9, Q13-15). Sit Sat 5 or Sun 6 Dec, alone; the Kangaroo Benjamin 2026 diagnostic goes on the other day. Gate verify_m8_plan.py --docx PASS.' },
   lastUnit: {
+    n:79, outOf:12, score:11, markedScore:10, pct:92, delta:2, prevScore:9, prevOutOf:12, prevLabel:'U78 (verified)',
+    coached: false, independentResult: null, distanceFromClass: 'Shaping Maths 5A Chapter 6 Volume, the live chapter. Provenance not stated (neither header box ticked). Lesson JSON: 12.6 active minutes, finished, 6/6 screens, 9 of 12 You do first try; paper scan file time 18 minutes after the last lesson save',
+    patternLabel: 'Unit 79 &mdash; Volume 2, sat 29 Nov 2026 &mdash; Part 1 11/12 verified (marked 10/12) &middot; Part 2 3/4 &middot; provenance not stated',
+    patternInsight: '<strong>Part 1 11/12 verified (teacher marked 10/12: Q7 correct but unmarked) &middot; Part 2 3/4.</strong> Pass 10/12 reached; Part 2 target 3/4 reached. Misses: Q4 (36, key 30), Q15 Kangaroo (A, key C). Q12 both answers right; Q8 and Q6 (U78 misses) right. Full record: TEST_RECORD_U79.md. Observation only.',
+    analysisLabel: 'Next: Milestone 8 &mdash; Cycle 8 (Units 70&ndash;79) cold block + ISA decay probe + Kangaroo (built 2 Dec 2026, plan v1.0)',
+    analysisInsight: 'M8 is test only: 20 questions, 60 minutes, sat alone this weekend. The Kangaroo Benjamin 2026 diagnostic goes on the other weekend day.',
+    qSummary: '<strong>Part 1 11/12 (marked 10/12) | Part 2 3/4</strong> &mdash; U79',
+    qBreakdown: [
+      { q:'Part 1', topic:'Volume 2: floor x floors, how tall, litres and ml', lvl:'m', pass:true, note:'11/12 verified, 10/12 marked. Miss Q4.' },
+      { q:'Part 2', topic:'Recall + Kangaroo', lvl:'h', pass:true, note:'3/4. Miss Q15.' }
+    ]
+  },
+  _U78archived: {
     n:78, outOf:12, score:9, markedScore:10, pct:75, delta:3, prevScore:6, prevOutOf:12, prevLabel:'U77',
     coached: false, independentResult: null, distanceFromClass: 'Shaping Maths 5A Chapter 6 Volume, the live chapter. Sat alone (header box ticked); lesson JSON shows the whole lesson done, 13.8 active minutes',
     patternLabel: 'Unit 78 &mdash; Volume 1, scanned 21 Nov 2026 &mdash; Part 1 9/12 verified (marked 10/12) &middot; Part 2 4/4 &middot; sat alone',
@@ -1003,24 +1016,39 @@ var PREM_DATA = {
     { n:75, score:9, outOf:12, delta:0, color:'linear-gradient(135deg,#3F51B5,#283593)', star:false, recallScore:3, recallOutOf:4 },
     { n:76, score:39, outOf:50, delta:0, color:'linear-gradient(135deg,#3F51B5,#283593)', star:false },
     { n:77, score:6, outOf:12, delta:null, color:'linear-gradient(135deg,#3F51B5,#283593)', star:false },
-    { n:78, score:9, outOf:12, delta:3, color:'linear-gradient(135deg,#0277BD,#01579B)', star:false }
+    { n:78, score:9, outOf:12, delta:3, color:'linear-gradient(135deg,#0277BD,#01579B)', star:false },
+    { n:79, score:11, outOf:12, delta:2, color:'linear-gradient(135deg,#0277BD,#01579B)', star:false }
   ],
 
   // ── Unit log (newest first — renders Dashboard session log) ───────
   unitLog: [
+    {
+      n: 'M8',
+      badge: 'linear-gradient(135deg,#283593,#1A237E)',
+      title: 'Milestone 8 &mdash; Units 70&ndash;79: Area of Triangles &middot; Ratio &middot; Volume + ISA decay probe + Kangaroo',
+      tags: [
+        { t:'Built 2 Dec 2026 (plan v1.0)', c:'tblue' },
+        { t:'Not yet done', s:'background:#FFF3E0;color:#F57F17;font-weight:700' },
+        { t:'Test only, 20 questions, 60 minutes, sit alone', c:'tgreen' },
+        { t:'Cycle 8 block 9 &middot; Decay probe 6 &middot; Kangaroo 5', c:'tgreen' },
+        { t:'Gate: verify_m8_plan.py --docx PASS', c:'tgreen' }
+      ],
+      note: 'Built from BUILD_PLAN_MATH_M8_Cycle8.md v1.0. Sit Sat 5 or Sun 6 Dec; the Kangaroo Benjamin 2026 diagnostic goes on the other day. Q15 (fraction of the remainder) is the item the plan says decides what the first holiday unit opens with. The next unit waits for TEST_RECORD_M8.md and the Benjamin 2026 result.',
+      status: 'live'
+    },
     {
       n: 79,
       badge: 'linear-gradient(135deg,#0277BD,#01579B)',
       title: 'Unit 79 &mdash; Volume 2: floor x floors &middot; the cube &middot; how tall &middot; litres and ml (Shaping Maths 5A Chapter 6)',
       tags: [
         { t:'Built 23 Nov 2026 (plan v1.1)', c:'tblue' },
-        { t:'Not yet done', s:'background:#FFF3E0;color:#F57F17;font-weight:700' },
+        { t:'Part 1 11/12 verified (marked 10/12) &middot; Part 2 3/4 &middot; sat 29 Nov', s:'background:#E3F2FD;color:#01579B;font-weight:700' },
         { t:'Lesson: Fix-It Watch / Together / Twin, then I do / We do / You do', c:'tgreen' },
         { t:'Paper: 16 questions, 4 question pages + key', c:'tgreen' },
         { t:'Gates: plan gate --html PASS + lesson driven at 3 widths, 0 errors', c:'tgreen' }
       ],
-      note: 'Built from BUILD_PLAN_MATH_U79_Volume_FloorTimesFloors.md v1.1. Fix-It on U78 Q12, Q8, Q6 and School Test 4 Q19; length x breadth x height, the cube, how tall, litres and ml; Kangaroo Corner number strip. FRONT and RIGHT markers on every solid picture. Next unit waits for the U79 result and TEST_RECORD_U79.md.',
-      status: 'live'
+      note: 'Built from BUILD_PLAN_MATH_U79_Volume_FloorTimesFloors.md v1.1. Fix-It on U78 Q12, Q8, Q6 and School Test 4 Q19; length x breadth x height, the cube, how tall, litres and ml; Kangaroo Corner number strip. FRONT and RIGHT markers on every solid picture. Record: TEST_RECORD_U79.md. Misses Q4 (36, key 30) and Q15 Kangaroo (A, key C). Next: Milestone 8.',
+      status: 'done'
     },
     {
       n: 78,
