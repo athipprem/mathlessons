@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kangaroo Benjamin 2026 — Online Test</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--bg:#f4f6fb;--card:#fff;
+  --brand:#283593;--brand2:#3949ab;--accent:#f57c00;--ok:#2e7d32;--okbg:#e8f5e9;--bad:#c62828;--badbg:#ffebee;--blank:#6b7280;--blankbg:#f3f4f6;
+  --sel:#fff3e0;--selline:#f57c00;
+}
+*{box-sizing:border-box}
+body{overflow-anchor:none}
+html{overflow-anchor:none;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--brand2)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 120px}
+header.top{background:linear-gradient(135deg,#283593,#3949ab);color:#fff;padding:18px 16px 20px}
+header.top .in{max-width:880px;margin:0 auto}
+header.top a.back{color:#c5cae9;font-size:14px;text-decoration:none}
+header.top h1{margin:6px 0 4px;font-size:24px;line-height:1.2}
+header.top p{margin:0;color:#c5cae9;font-size:14px}
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.bar .in{max-width:880px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.bar .prog{flex:1;min-width:0}
+.bar .prog b{font-size:14px}
+.meter{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.bar .time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);white-space:nowrap}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--brand);color:#fff;font-weight:700;min-height:44px}
+.btn:hover{background:var(--brand2)}
+.btn.alt{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+.btn.small{padding:6px 12px;min-height:36px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.panel h2{margin:0 0 8px;font-size:18px}
+.panel ul{margin:6px 0 0 18px;padding:0}
+.who{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.who label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer}
+.who input{width:20px;height:20px;accent-color:var(--brand)}
+.who label.on{border-color:var(--brand);background:#eef0fb}
+.tier{margin:26px 0 8px;display:flex;align-items:center;gap:10px}
+.tier span{background:var(--brand);color:#fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.tier hr{flex:1;border:0;border-top:2px solid var(--line)}
+.q{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin:12px 0;transition:border-color .15s}
+.q.answered{border-color:#c5cae9}
+.q h3{margin:0 0 6px;font-size:15px;color:var(--brand);display:flex;gap:8px;align-items:center}
+.q h3 .pts{font-weight:600;color:var(--muted);font-size:13px}
+.q .stem{margin:0 0 8px}
+.q img{max-width:100%;height:auto;display:block}
+.q img.inl{display:inline-block;vertical-align:middle;margin:0 4px}
+.fig{margin:8px 0;text-align:center}
+.fig.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start}
+.fig.row img{flex:0 1 auto;max-width:48%}
+.fig.left{text-align:left}
+.fig img{margin:0 auto}
+.fig.left img{margin:0}
+.optimg{margin:8px 0 6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.optimg img{margin:0 auto;min-width:0}
+.chips{margin-top:8px}
+.chip{height:48px;border-radius:12px;border:2px solid #c7cbe0;background:#fff;font-weight:800;font-size:18px;color:var(--brand)}
+.chip:hover{border-color:var(--brand2)}
+.chip[aria-checked=true]{background:var(--selline);border-color:var(--selline);color:#fff}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid #d8dbea;background:#fff;border-radius:12px;padding:8px 12px;min-height:46px;width:100%}
+.opt b{flex:none;width:30px;height:30px;border-radius:8px;background:#eef0fb;color:var(--brand);display:grid;place-items:center;font-size:15px}
+.opt:hover{border-color:var(--brand2)}
+.opt[aria-checked=true]{border-color:var(--selline);background:var(--sel)}
+.opt[aria-checked=true] b{background:var(--selline);color:#fff}
+.opts.inl{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.clear{margin-top:6px;background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:4px 0;min-height:32px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.05;margin:0 2px}
+.frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
+table.g{border-collapse:collapse;margin:8px auto}
+table.g td{border:1.5px solid #333;width:48px;height:42px;text-align:center;font-size:18px}
+.submitbox{text-align:center;padding:22px 16px}
+.submitbox p{margin:6px 0 14px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(17,24,39,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:16px;max-width:460px;width:100%;padding:20px}
+.modal h3{margin:0 0 8px}
+.modal .miss{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.modal .miss a{background:var(--blankbg);border-radius:8px;padding:4px 10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
+.modal .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#results{display:none}
+body.done #results{display:block}
+body.done .bar .btn,body.done #submitSection,body.done #intro{display:none}
+.score{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.score .big{font-size:44px;font-weight:800;color:var(--brand);line-height:1}
+.score .big small{font-size:20px;color:var(--muted);font-weight:600}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.blank{background:var(--blankbg);color:var(--blank)}
+table.res{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.res th,table.res td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:center}
+table.res th:first-child,table.res td:first-child{text-align:left}
+table.res tr.ok td.st{color:var(--ok);font-weight:800}
+table.res tr.bad td.st{color:var(--bad);font-weight:800}
+table.res tr.blank td.st{color:var(--blank);font-weight:800}
+.note{background:#fff8e1;border:1px solid #ffe082;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.q.locked .chip,.q.locked .opt,.q.locked .clear{pointer-events:none}
+.q.locked.right{border-color:#81c784}.q.locked.wrong{border-color:#e57373}
+.q .verdict{display:none;margin-top:8px;font-weight:700;font-size:14px}
+.q.locked .verdict{display:block}
+.q.right .verdict{color:var(--ok)}.q.wrong .verdict{color:var(--bad)}.q.skipped .verdict{color:var(--blank)}
+
+.tiles{display:grid;grid-template-columns:repeat(var(--m),1fr);gap:10px;margin:10px 0 4px}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(var(--d),1fr)}}
+.tile{position:relative;border:2px solid #d8dbea;background:#fff;border-radius:12px;padding:8px;display:grid;place-items:center;min-height:72px}
+.tile img{width:100%;height:auto;max-height:190px;object-fit:contain}
+.tile:hover{border-color:var(--brand2)}
+.tile[aria-checked=true]{border-color:var(--selline);background:var(--sel);box-shadow:0 0 0 2px var(--selline) inset}
+.tile .tl{position:absolute;left:6px;top:6px;background:#eef0fb;color:var(--brand);font-weight:800;border-radius:7px;width:26px;height:26px;display:grid;place-items:center;font-size:14px}
+.tile[aria-checked=true] .tl{background:var(--selline);color:#fff}
+.q.locked .tile{pointer-events:none}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:420px}
+.chips .lab{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.chip{width:100%}
+.q img.inl.t{height:54px;width:auto}.q img.inl.f{height:86px;width:auto}
+.hint{display:none;font-size:12px;color:var(--muted);text-align:center;margin-top:-2px}.fig.wide{overflow-x:auto}.fig.wide img{min-width:600px}
+@media (max-width:640px){.hint{display:block}}
+@media (max-width:480px){
+  header.top h1{font-size:20px}
+  .chip{height:52px}
+  .fig.row img{max-width:100%}
+  .score .big{font-size:36px}
+}
+@media print{.bar,.submitbox,.modal{display:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="back" href="../index.html">&larr; Back to the hub</a>
+  <h1>Kangaroo Math &mdash; Benjamin 2026</h1>
+  <p>Kangaroo Mathematics Thailand &middot; 30 questions &middot; Competition practice</p>
+</div></header>
+
+<div class="bar"><div class="in">
+  <div class="prog"><b id="pcount">0 of 30 answered</b><div class="meter"><i id="pmeter"></i></div></div>
+  <div class="time" id="clock" aria-label="Time spent">0:00</div>
+  <button class="btn small" id="topSubmit" type="button">Submit</button>
+</div></div>
+
+<main class="wrap">
+  <section class="panel" id="intro">
+    <h2>Before you start</h2>
+    <ul>
+      <li>Pick <b>one letter</b> for each question. Tap the same letter again to un-pick it.</li>
+      <li>You may leave a question blank.</li>
+      <li>Nothing is marked and no hints are shown until you press <b>Submit</b>. You can only submit once.</li>
+      <li>Scoring (standard Kangaroo rule, assumed): you start with 30 points. Right answers add <b>3, 4 or 5</b>. A wrong answer takes away a quarter of that question's points. Blank is 0.</li>
+    </ul>
+    <div style="margin-top:12px;font-weight:700">How are you doing this test?</div>
+    <div class="who" id="who" role="radiogroup" aria-label="How you are doing this test">
+      <label><input type="radio" name="prov" value="alone"> On my own</label>
+      <label><input type="radio" name="prov" value="open-book"> With my notes or book open</label>
+      <label><input type="radio" name="prov" value="with-help"> With someone helping me</label>
+    </div>
+  </section>
+
+  <section id="results" aria-live="polite">
+    <div class="panel">
+      <h2>Your result</h2>
+      <div class="score">
+        <div class="big"><span id="rScore">0</span><small> / 150</small></div>
+        <div id="rPills"></div>
+      </div>
+      <div class="note" id="rKeyNote">Marked with a coach-made answer key, not the official key. A few answers may change when the official key is checked.</div>
+      <table class="res" id="tierTable"></table>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="saveBtn" type="button">Save results (JSON)</button>
+        <a class="btn alt" style="text-decoration:none;display:inline-flex;align-items:center" href="../index.html">Back to hub</a>
+      </div>
+      <div class="note" id="saveNote">Press <b>Save results</b>. The file goes to your Downloads. Put it in <b>Lessons &rsaquo; SelfCheck Results</b> so Chusaki can read it.</div>
+    </div>
+    <div class="panel">
+      <h2>Question by question</h2>
+      <table class="res" id="qTable"></table>
+    </div>
+  </section>
+
+  <div id="paper"></div>
+
+  <section class="panel submitbox" id="submitSection">
+    <h2>All done?</h2>
+    <p id="submitHint">Check your answers, then submit. You cannot change them after.</p>
+    <button class="btn" id="bottomSubmit" type="button">Submit my answers</button>
+  </section>
+
+</main>
+
+<div class="modal" id="confirm" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="box">
+    <h3 id="cTitle">Submit now?</h3>
+    <div id="cBody"></div>
+    <div class="miss" id="cMiss"></div>
+    <div class="acts">
+      <button class="btn alt" id="cBack" type="button">Go back</button>
+      <button class="btn" id="cGo" type="button">Submit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var VERSION="1.0";
+var PAPER="Benjamin 2026";
+var KEYB64="fSJDIjoiMDMiLCJDIjoiOTIiLCJCIjoiODIiLCJCIjoiNzIiLCJEIjoiNjIiLCJDIjoiNTIiLCJEIjoiNDIiLCJFIjoiMzIiLCJDIjoiMjIiLCJCIjoiMTIiLCJCIjoiMDIiLCJDIjoiOTEiLCJFIjoiODEiLCJEIjoiNzEiLCJCIjoiNjEiLCJBIjoiNTEiLCJEIjoiNDEiLCJBIjoiMzEiLCJEIjoiMjEiLCJDIjoiMTEiLCJEIjoiMDEiLCJDIjoiOSIsIkMiOiI4IiwiRSI6IjciLCJCIjoiNiIsIkEiOiI1IiwiRSI6IjQiLCJEIjoiMyIsIkMiOiIyIiwiRCI6IjEiew==";
+var IMG="images/";
+function img(n,alt,cls){return '<img src="'+IMG+n+'.png"'+(cls?' class="'+cls+'"':'')+' alt="'+alt+'" loading="lazy">';}
+function frac(a,b){return '<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';}
+var L=["A","B","C","D","E"];
+var ALTS={q01:"Row of 5 tiles",q02:"Bracelet",q03:"Piece",q07:"Template",q10:"Kangaroo triangle",q12:"Cut on the shape",q22:"Shaded region",q23:"Pot",q28:"Cup"};
+function tiles(q,m,d,lab){return {q:q,m:m,d:d,lab:!!lab};}
+/* kind: 'img' = answer choices are inside a picture (letter buttons only); 'txt' = text choices */
+var Q=[
+{n:1,t:3,topic:"Patterns",stem:"A floor is made of 5 different tiles. The tiles are laid in a repeating pattern. Eva takes a picture of the floor with her phone, as shown. What is the repeating pattern of the 5 tiles?",fig:img("q01_photo","Phone photo of part of the floor"),tiles:tiles("q01",1,2)},
+{n:2,t:3,topic:"Reasoning",stem:"Luna’s bracelet is made of three different types of bead. There are two beads that are spheres next to each other. There are not two beads that are cubes next to each other. Which of the following could be Luna’s bracelet?",tiles:tiles("q02",2,5)},
+{n:3,t:3,topic:"Spatial",stem:"Which of the pieces shown below is needed to complete the puzzle?",fig:img("q03_puzzle","Puzzle of quarter-circle tiles with a gap"),tiles:tiles("q03",3,5,1)},
+{n:4,t:3,topic:"Art of Counting",stem:"Sepehr has two types of small paper pieces, as shown. How many small pieces of paper in total does he need to create the ship shown?",figwide:1,fig:img("q04_pieces","The two paper pieces and the ship"),opts:["4","5","6","7","8"],inl:1},
+{n:5,t:3,topic:"Spatial",stem:"A standard dice has six faces numbered from 1 to 6. The sum of the numbers on opposite faces is always 7. The numbers on three faces that share a common vertex have a sum of 14. What are the numbers on the other three faces?",opts:["1, 2 and 4","3, 5 and 6","2, 5 and 6","1, 2 and 6","2, 3 and 4"]},
+{n:6,t:3,topic:"Spatial",stem:"There are four solids hanging in the classroom, as shown in the picture. Betty is looking at them from below. What can she see?",fig:img("q06_solids","A cylinder, a hexagonal prism, a cube and a cone hanging from a bar"),optimg:img("q06_opts","Choices A to E: five rows of four shapes")},
+{n:7,t:3,topic:"Spatial",stem:"On a template, dashed lines show where to fold and solid lines show where to cut. Which of the templates below did Edvard use to create the figure on the right?",fig:img("q07_fig","A flat sheet with four panels folded up"),tiles:tiles("q07",2,3)},
+{n:8,t:3,topic:"Spatial",html:"Anthea wants to lay several templates of the following shape "+img("q08_template","Template: two circles joined by a star","inl t")+" on top of each other to form a flower that looks like this: "+img("q08_flower","Flower of six circles around a star","inl f")+" The templates can overlap. What is the smallest number of templates she needs?",opts:["2","3","4","5","6"],inl:1},
+{n:9,t:3,topic:"Arithmetic",html:"A pizza is cut into 8 equal slices. Max eats "+frac(1,4)+" of the pizza and Grace eats "+frac(1,2)+" of what is left. How many slices remain?",opts:["1","2","3","4","5"],inl:1},
+{n:10,t:3,topic:"Spatial",stem:"The first figure shows the face of a kangaroo. The second figure shows what has happened after the kangaroo has been reflected twice in the lines of the figure. When this process is continued to fill all the cells, what will the picture of the kangaroo in the shaded triangle look like?",figrow:[img("q10_fig1","First figure: hexagon with one kangaroo"),img("q10_fig2","Second figure: hexagon with three kangaroos")],tiles:tiles("q10",2,5)},
+{n:11,t:4,topic:"Arithmetic",stem:"Cave tours are conducted in three-seater vehicles. The vehicles leave at two-minute intervals, and the ride takes 10 minutes. The first group of three from a large group of 30 people started their tour at 13:00. At what time did the final group of three from the large group finish their tour?",opts:["13:18","13:20","13:28","13:30","14:40"],inl:1},
+{n:12,t:4,topic:"Geometric",stem:"Which option shows a cut that divides the figure shown below into two identical parts? The parts may be flipped.",fig:img("q12_fig","A blue shape: six squares with a notch on top left and a triangle at bottom right"),tiles:tiles("q12",2,3)},
+{n:13,t:4,topic:"Reasoning",stem:"A 24-hour digital clock runs correctly but the positions of two of its digits are swapped. The clock currently shows 15:69. What will the clock show 1 minute later?",opts:["10:70","15:70","16:69","16:70","25:69"],inl:1},
+{n:14,t:4,topic:"Spatial",stem:"Lukas has a rectangular strip of paper. One side is white, the other side is dark. On the white side he drew 5 lines and folded the strip along them, as shown in the picture. What did the strip look like before folding?",fig:img("q14_fig","The folded strip, white and dark parts"),optimg:img("q14_opts","Choices A to E: five strips with five fold lines each")},
+{n:15,t:4,topic:"Algebraic",stem:"The numbers 0, 1, 2, 3, 4, 5 and 6 are written in the circles shown below. Each number is placed in a different circle, so that the sum of the numbers in each row is the same. What is the product of the numbers written in the middle row?",fig:img("q15_fig","Seven circles in three rows: two, three and two"),opts:["0","15","18","24","30"],inl:1},
+{n:16,t:4,topic:"Patterns",html:"Ira wrote the numbers from 1 to 16 into the cells of a strip of paper, as shown."+'<div class="fig left">'+img("q16_a","Strip with numbers 1 to 16")+'</div>Then she folded the strip in half, as shown:<div class="fig left">'+img("q16_b","Folded strip with numbers 1 to 8")+'</div>She continued folding it in half in the same way and ended up with only two cells:<div class="fig left">'+img("q16_c","Folded strip with two cells, 1 and 2")+'</div>Ira then poked a needle through the whole strip where the number 1 was written, unfolded the strip and added up all numbers in pierced cells. What answer did she get?',opts:["64","68","99","128","136"],inl:1},
+{n:17,t:4,topic:"Geometric",stem:"The trapezium on the left has a perimeter of 22 cm. Four of these trapezia are joined together, without overlapping, to form the pinwheel design shown on the right. The perimeter of the pinwheel is 56 cm. What is the length of the side AB in the trapezium?",fig:img("q17_fig","A trapezium with side AB, and the pinwheel made of four trapezia"),opts:["8 cm","6 cm","3 cm","4 cm","5 cm"],inl:1},
+{n:18,t:4,topic:"Patterns",stem:"There are some toffees in a box. Charles, Paul and Simon take turns to take some toffees from the box. Charles takes 1, then Paul takes 2, then Simon takes 3, then Charles takes 4, then Paul takes 5 and so on. When the box does not contain enough toffees to follow this rule, the person whose turn it is takes all the remaining toffees. Paul took 25 toffees in total. How many toffees were there in the box initially?",opts:["48","50","55","56","65"],inl:1},
+{n:19,t:4,topic:"Geometric",stem:"The square ABCD is divided into 4 identical grey rectangles, 4 identical white rectangles and one black square, as shown. The side-length of the black square is 7 cm. The side-length of the longer sides of the white rectangles is 15 cm and the side-length of the longer sides of the grey rectangles is 29 cm. What is the side-length of the square ABCD?",fig:img("q19_fig","Square ABCD with grey and white rectangles around a black square"),opts:["33 cm","34 cm","35 cm","36 cm","37 cm"],inl:1},
+{n:20,t:4,topic:"Algebraic",html:"A group of students has a box of apples. They want to divide the apples equally among themselves. They note that:<br>If there were 80 more apples, every student would get 4 more apples each.<br>If there were 8 fewer students, every student would get 6 more apples each.<br>How many apples are in the box?",opts:["240","180","160","120","It can not be determined."],inl:1},
+{n:21,t:5,topic:"Reasoning",html:"A detective is trying to determine the route the suspect took. The suspect gives three different statements:<br>”I went from New York via Chicago to Omaha.”<br>”I went from New York via Miami to Kansas City.”<br>”I went from San Francisco via Miami to Omaha.”<br>In each statement, exactly one of the places and its position in that statement is correct. What is the route the suspect took?",opts:["New York → Chicago → Omaha","San Francisco → Chicago → Kansas City","New York → Miami → Kansas City","San Francisco → Miami → Omaha","Chicago → San Francisco → Kansas City"]},
+{n:22,t:5,topic:"Geometric",stem:"The areas of four of the shaded regions shown are the same. Which shaded region has a different area?",tiles:tiles("q22",2,3,1)},
+{n:23,t:5,topic:"Algebraic",stem:"Five siblings have each planted flowers in a pot on their balcony. Now the first flowers are starting to sprout. The 5 pots are shown below. In Jim’s and Frederic’s pots there are 3 times as many flowers in total as there are in Zoe’s pot. In Frederic’s and Carl’s pots there are twice as many flowers in total as there are in Rene’s pot. Which is Frederic’s pot?",tiles:tiles("q23",2,5)},
+{n:24,t:5,topic:"Reasoning",stem:"Julia has 9 balls with masses 1 kg, 2 kg and so on up to 9 kg. She puts seven of the balls on a scale so that the scales balance, as shown. Two of the balls are placed on the left plate and five of the balls are placed on the right plate. What is the smallest possible total of the masses of the two balls that are not used?",fig:img("q24_fig","A balanced scale: two balls on the left, five on the right, two balls beside it"),opts:["5 kg","7 kg","9 kg","11 kg","17 kg"],inl:1},
+{n:25,t:5,topic:"Art of Counting",stem:"Flo has a combination lock with 4 digits ranging from 0 to 9. He has forgotten the combination, but he does remember that the digits are all odd and they either increase or decrease from left to right. What is the largest number of combinations he would need to try to be sure he can open his lock?",opts:["6","8","10","12","14"],inl:1},
+{n:26,t:5,topic:"Arithmetic",stem:"Renate removed several numbers from the table below so that the sum of the remaining numbers in each row and each column is 15. What is the sum of the numbers she removed?",table:[[4,7,7,4],[6,4,4,5],[5,5,4,6],[5,8,7,4]],opts:["31","29","27","25","24"],inl:1},
+{n:27,t:5,topic:"Algebraic",stem:"Each circle contains a number so that the calculations are correct. What is the sum of the numbers in grey circles?",fig:img("q27_fig","Four circles in a square with sums: grey + white = 10; white − grey = 4; left column = 16; right column = 10"),opts:["10","12","14","16","23"],inl:1},
+{n:28,t:5,topic:"Reasoning",stem:"The five cups shown belong to Leonard, Rajesh, Amy, Penny and Sheldon, in some order. All the cups’ handles are either black or white. Leonard’s cup and Rajesh’s cup are the same size but their handles are different colours. Amy’s cup and Penny’s cup are different sizes but their handles are the same colour. Which cup belongs to Sheldon?",tiles:tiles("q28",2,5)},
+{n:29,t:5,topic:"Reasoning",stem:"A square playground is divided into 25 small squares which form five regions. The regions are marked in the picture with a bold line. Karla the Kangaroo places five swings in the playground. Each row, each column and each region contains exactly one swing. No two swings can occupy adjacent squares. Adjacent means that they share a side or a corner. In which of the squares marked with a letter can Karla place one of the swings?",fig:img("q29_fig","5 by 5 grid in five bold-lined regions, with squares A to E marked"),opts:["Square A","Square B","Square C","Square D","Square E"],inl:1},
+{n:30,t:5,topic:"Art of Counting",stem:"Ali wrote out all the numbers from 1 to 7000 in order, without separating them with spaces, commas or any other symbols. How many times does the digit sequence ‘2026’ appear in the resulting list of numbers?",opts:["1","2","3","4","5"],inl:1}
+];
+var COACH_TAG_NOTE="topic = coach tag, not from the paper";
+var PTS={3:3,4:4,5:5};
+
+/* ---------- state ---------- */
+var S={ans:{},changes:{},secs:{},active:0,openedAt:new Date().toISOString(),prov:"",submitted:false,saved:false};
+var KEY=null;
+var DRAFT="kang_benjamin_2026_draft_v1";
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+
+/* ---------- render ---------- */
+var paper=document.getElementById("paper");
+function build(){
+  var html="",lastT=0;
+  Q.forEach(function(q){
+    if(q.t!==lastT){lastT=q.t;html+='<div class="tier"><span>'+q.t+' points</span><hr></div>';}
+    html+='<article class="q" id="q'+q.n+'" data-n="'+q.n+'"><h3>Question '+q.n+' <span class="pts">'+q.t+' points</span></h3>';
+    if(q.stem)html+='<p class="stem">'+q.stem+'</p>';
+    if(q.html)html+='<div class="stem">'+q.html+'</div>';
+    if(q.table){html+='<table class="g">'+q.table.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</table>';}
+    if(q.fig)html+='<div class="fig'+(q.figwide?' wide':'')+'">'+q.fig+'</div>'+(q.figwide?'<div class="hint">Swipe sideways to see the whole picture.</div>':'');
+    if(q.figrow)html+='<div class="fig row">'+q.figrow.join('')+'</div>';
+    if(q.tiles){
+      var tl=q.tiles;
+      html+='<div class="tiles" style="--m:'+tl.m+';--d:'+tl.d+'" role="radiogroup" aria-label="Question '+q.n+' answer choices">'+
+        L.map(function(l){return '<button type="button" class="tile" role="radio" aria-checked="false" data-n="'+q.n+'" data-l="'+l+'" aria-label="Choice '+l+'"><img src="'+IMG+tl.q+'_o'+l+'.png" alt="Choice '+l+': '+ALTS[tl.q]+'" loading="lazy">'+(tl.lab?'<span class="tl">'+l+'</span>':'')+'</button>';}).join('')+'</div>'+
+        '<div class="chips" role="radiogroup" aria-label="Question '+q.n+' answer"><span class="lab">My answer:</span>'+
+        L.map(function(l){return '<button type="button" class="chip" role="radio" aria-checked="false" data-n="'+q.n+'" data-l="'+l+'">'+l+'</button>';}).join('')+'</div>';
+    }else if(q.optimg){
+      html+='<div class="optimg">'+q.optimg+'</div><div class="chips" role="radiogroup" aria-label="Question '+q.n+' answer"><span class="lab">My answer:</span>'+
+        L.map(function(l){return '<button type="button" class="chip" role="radio" aria-checked="false" data-n="'+q.n+'" data-l="'+l+'">'+l+'</button>';}).join('')+'</div>';
+    }else{
+      html+='<div class="opts'+(q.inl?' inl':'')+'" role="radiogroup" aria-label="Question '+q.n+' answer">'+
+        q.opts.map(function(o,i){return '<button type="button" class="opt" role="radio" aria-checked="false" data-n="'+q.n+'" data-l="'+L[i]+'"><b>'+L[i]+'</b><span>'+o+'</span></button>';}).join('')+'</div>';
+    }
+    html+='<button type="button" class="clear" data-clear="'+q.n+'" hidden>Clear my answer</button><div class="verdict" id="v'+q.n+'"></div></article>';
+  });
+  paper.innerHTML=html;
+}
+build();
+
+/* ---------- answering ---------- */
+function paint(n){
+  var el=document.getElementById("q"+n);
+  var a=S.ans[n]||"";
+  el.classList.toggle("answered",!!a);
+  Array.prototype.forEach.call(el.querySelectorAll("[data-l]"),function(b){b.setAttribute("aria-checked",b.getAttribute("data-l")===a?"true":"false");});
+  var c=el.querySelector(".clear");c.hidden=!a||S.submitted;
+}
+function counts(){var n=0;Q.forEach(function(q){if(S.ans[q.n])n++;});return n;}
+function refresh(){
+  var n=counts();
+  document.getElementById("pcount").textContent=n+" of 30 answered";
+  document.getElementById("pmeter").style.width=(n/30*100)+"%";
+}
+function setAns(n,l){
+  if(S.submitted)return;
+  var prev=S.ans[n]||"";
+  var next=(prev===l)?"":l;
+  if(next)S.ans[n]=next;else delete S.ans[n];
+  S.changes[n]=(S.changes[n]||0)+1;
+  paint(n);refresh();saveDraft();
+}
+paper.addEventListener("click",function(e){
+  var b=e.target.closest("[data-l]");
+  if(b){setAns(+b.getAttribute("data-n"),b.getAttribute("data-l"));return;}
+  var c=e.target.closest("[data-clear]");
+  if(c){var n=+c.getAttribute("data-clear");if(S.ans[n]){delete S.ans[n];S.changes[n]=(S.changes[n]||0)+1;paint(n);refresh();saveDraft();}}
+});
+Array.prototype.forEach.call(document.querySelectorAll('input[name=prov]'),function(r){
+  r.addEventListener("change",function(){
+    S.prov=r.value;
+    Array.prototype.forEach.call(document.querySelectorAll("#who label"),function(l){l.classList.toggle("on",l.querySelector("input").checked);});
+    saveDraft();
+  });
+});
+
+/* ---------- draft ---------- */
+function saveDraft(){lsSet(DRAFT,JSON.stringify({ans:S.ans,changes:S.changes,secs:S.secs,active:S.active,openedAt:S.openedAt,prov:S.prov}));}
+(function loadDraft(){
+  var d=lsGet(DRAFT);if(!d)return;
+  try{
+    d=JSON.parse(d);
+    S.ans=d.ans||{};S.changes=d.changes||{};S.secs=d.secs||{};S.active=d.active||0;S.openedAt=d.openedAt||S.openedAt;S.prov=d.prov||"";
+    Q.forEach(function(q){paint(q.n);});
+    if(S.prov){var r=document.querySelector('input[name=prov][value="'+S.prov+'"]');if(r){r.checked=true;r.closest("label").classList.add("on");}}
+    refresh();
+  }catch(e){}
+})();
+
+/* ---------- clock + per-question time ---------- */
+var vis={};
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){vis[en.target.getAttribute("data-n")]=en.intersectionRatio>=0.5||en.isIntersecting&&en.intersectionRect.height>innerHeight*0.4;});},{threshold:[0,.25,.5,.75,1]});
+  Array.prototype.forEach.call(document.querySelectorAll(".q"),function(el){io.observe(el);});
+}
+function fmt(s){var m=Math.floor(s/60),x=s%60;return m+":"+(x<10?"0":"")+x;}
+document.getElementById("clock").textContent=fmt(S.active);
+var tick=setInterval(function(){
+  if(S.submitted||document.visibilityState!=="visible")return;
+  S.active++;
+  document.getElementById("clock").textContent=fmt(S.active);
+  for(var k in vis){if(vis[k])S.secs[k]=(S.secs[k]||0)+1;}
+  if(S.active%10===0)saveDraft();
+},1000);
+
+/* ---------- submit ---------- */
+var modal=document.getElementById("confirm");
+function openConfirm(){
+  if(S.submitted)return;
+  var blanks=Q.filter(function(q){return !S.ans[q.n];});
+  var body=document.getElementById("cBody"),miss=document.getElementById("cMiss");
+  if(blanks.length){
+    body.textContent="You left "+blanks.length+" question"+(blanks.length>1?"s":"")+" blank. Tap a number to go and look at it, or submit as it is.";
+    miss.innerHTML=blanks.map(function(q){return '<a href="#q'+q.n+'" data-jump="1">'+q.n+'</a>';}).join("");
+  }else{body.textContent="You answered all 30. You cannot change anything after you submit.";miss.innerHTML="";}
+  modal.classList.add("show");
+  document.getElementById("cGo").focus();
+}
+function closeConfirm(){modal.classList.remove("show");}
+document.getElementById("topSubmit").addEventListener("click",openConfirm);
+document.getElementById("bottomSubmit").addEventListener("click",openConfirm);
+document.getElementById("cBack").addEventListener("click",closeConfirm);
+document.getElementById("cMiss").addEventListener("click",function(e){if(e.target.closest("[data-jump]"))closeConfirm();});
+modal.addEventListener("click",function(e){if(e.target===modal)closeConfirm();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeConfirm();});
+document.getElementById("cGo").addEventListener("click",function(){closeConfirm();submit();});
+
+function decodeKey(){
+  try{var s=atob(KEYB64).split("").reverse().join("");return JSON.parse(s);}catch(e){return null;}
+}
+var RESULT=null;
+function submit(){
+  if(S.submitted)return;
+  KEY=decodeKey();
+  if(!KEY){alert("Could not mark this test. Please tell Dad or Mum.");return;}
+  S.submitted=true;
+  var submittedAt=new Date().toISOString();
+  var base=30,total=base;
+  var tier={3:{right:0,wrong:0,blank:0,points:0,count:10},4:{right:0,wrong:0,blank:0,points:0,count:10},5:{right:0,wrong:0,blank:0,points:0,count:10}};
+  var items=Q.map(function(q){
+    var given=S.ans[q.n]||null,correct=KEY[String(q.n)];
+    var status=given?(given===correct?"correct":"wrong"):"blank";
+    var pts=0;
+    if(status==="correct"){pts=q.t;tier[q.t].right++;}
+    else if(status==="wrong"){pts=-q.t/4;tier[q.t].wrong++;}
+    else tier[q.t].blank++;
+    tier[q.t].points+=pts;total+=pts;
+    return {q:q.n,tier:q.t+" points",tierPoints:q.t,topic:q.topic,given:given,correct:correct,isCorrect:status==="correct",status:status,pointsAwarded:pts,answerChanges:S.changes[q.n]||0,secondsOnScreen:S.secs[q.n]||0};
+  });
+  var right=items.filter(function(i){return i.status==="correct";}).length;
+  var wrong=items.filter(function(i){return i.status==="wrong";}).length;
+  var blank=30-right-wrong;
+  var attempt=1;
+  var ak="kang_benjamin_2026_attempts";
+  var prevN=parseInt(lsGet(ak)||"0",10);if(prevN>0)attempt=prevN+1;lsSet(ak,String(attempt));
+  var tierSplit={};
+  [3,4,5].forEach(function(t){tierSplit[t+"_points"]={questions:10,right:tier[t].right,wrong:tier[t].wrong,blank:tier[t].blank,pointsFromTier:tier[t].points};});
+  RESULT={
+    student:"Prem",subject:"Math",unit:"COMP-KANGAROO-BENJAMIN-2026",type:"competition",
+    source:"Kangaroo Mathematics Thailand",paper:PAPER,level:"Benjamin",year:2026,
+    version:VERSION,attempt:attempt,
+    provenance:S.prov||"not stated",
+    openedAt:S.openedAt,submittedAt:submittedAt,lastSavedAt:null,minutesSpent:Math.round(S.active/6)/10,activeSeconds:S.active,
+    scoring:{scheme:"Standard Kangaroo scheme (assumed, not printed on the paper): start 30; right +3/+4/+5; wrong minus one quarter of the question points; blank 0",startPoints:30,maxScore:150,minScore:0,schemeSource:"assumed"},
+    keySource:"self-derived by Chusaki from the printed paper, not the official key",keyVerified:false,
+    score:total,maxScore:150,correct:right,wrong:wrong,blank:blank,
+    tierSplit:tierSplit,
+    items:items,
+    notes:COACH_TAG_NOTE
+  };
+  lsDel(DRAFT);
+  paintResults();
+}
+function r2(x){return Math.round(x*100)/100;}
+function paintResults(){
+  document.body.classList.add("done");
+  var R=RESULT;
+  document.getElementById("rScore").textContent=r2(R.score);
+  document.getElementById("rPills").innerHTML='<span class="pill ok">'+R.correct+' right</span> <span class="pill bad">'+R.wrong+' wrong</span> <span class="pill blank">'+R.blank+' blank</span>';
+  var rows='<tr><th>Section</th><th>Right</th><th>Wrong</th><th>Blank</th><th>Points</th></tr>';
+  [3,4,5].forEach(function(t){var x=R.tierSplit[t+"_points"];rows+='<tr><td>'+t+' points (Q'+(t===3?"1–10":t===4?"11–20":"21–30")+')</td><td>'+x.right+'</td><td>'+x.wrong+'</td><td>'+x.blank+'</td><td>'+(x.pointsFromTier>0?"+":"")+r2(x.pointsFromTier)+'</td></tr>';});
+  rows+='<tr><td>Start points</td><td colspan="3"></td><td>+30</td></tr><tr><td><b>Total</b></td><td colspan="3"></td><td><b>'+r2(R.score)+'</b></td></tr>';
+  document.getElementById("tierTable").innerHTML=rows;
+  var qr='<tr><th>Q</th><th></th><th>You</th><th>Key</th><th>Points</th></tr>';
+  R.items.forEach(function(i){
+    var cls=i.status==="correct"?"ok":i.status==="wrong"?"bad":"blank";
+    var mark=i.status==="correct"?"✓":i.status==="wrong"?"✗":"–";
+    qr+='<tr class="'+cls+'"><td><a href="#q'+i.q+'">'+i.q+'</a></td><td class="st">'+mark+'</td><td>'+(i.given||"blank")+'</td><td>'+i.correct+'</td><td>'+(i.pointsAwarded>0?"+":"")+r2(i.pointsAwarded)+'</td></tr>';
+    var el=document.getElementById("q"+i.q);
+    el.classList.add("locked",i.status==="correct"?"right":i.status==="wrong"?"wrong":"skipped");
+    document.getElementById("v"+i.q).textContent=i.status==="correct"?"Right (+"+i.tierPoints+")":i.status==="wrong"?"Not right. Key says "+i.correct+" ("+r2(i.pointsAwarded)+")":"Left blank";
+    paint(i.q);
+  });
+  document.getElementById("qTable").innerHTML=qr;
+  var goTop=function(){document.documentElement.style.scrollBehavior="auto";window.scrollTo(0,0);document.documentElement.style.scrollBehavior="";};
+  goTop();requestAnimationFrame(function(){goTop();setTimeout(goTop,120);setTimeout(goTop,500);});
+}
+document.getElementById("saveBtn").addEventListener("click",function(){
+  if(!RESULT)return;
+  RESULT.lastSavedAt=new Date().toISOString();
+  var d=new Date(RESULT.submittedAt);
+  var ds=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+  var name="MATH_COMP_KangarooBenjamin2026_"+ds+"_a"+RESULT.attempt+".json";
+  var blob=new Blob([JSON.stringify(RESULT,null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  S.saved=true;
+  document.getElementById("saveNote").innerHTML='Saved as <b>'+name+'</b>. Put it in <b>Lessons › SelfCheck Results</b>. If nothing downloaded, press the button again.';
+});
+window.addEventListener("beforeunload",function(e){
+  if(S.submitted&&!S.saved){e.preventDefault();e.returnValue="";}
+});
+})();
+</script>
+</body>
+</html>

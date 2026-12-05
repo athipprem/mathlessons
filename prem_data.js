@@ -15,12 +15,17 @@
 var PREM_DATA = {
 
   // ── Meta ─────────────────────────────────────────────────────────
-  updated:        '2 Dec 2026',
+  updated:        '5 Dec 2026',
   coachStartDate: '2026-05-14',
   isaDate:        '2027-02-26',
 
+  // ── Competition tests (online HTML, Lessons/Tests) ───────────────
+  competitionTests: [
+    { id:'COMP-KANG-BEN-2026', source:'Kangaroo Mathematics Thailand', paper:'Benjamin 2026', file:'Tests/Competition_Kangaroo_Benjamin_2026.html', questions:30, tiers:'3/4/5 points', maxScore:150, status:'Ready - not sat', builtOn:'5 Dec 2026', keySource:'self-derived by Chusaki, unverified', scoringScheme:'standard Kangaroo (assumed): start 30, +3/+4/+5, wrong minus a quarter, blank 0', resultsFile:'MATH_COMP_KangarooBenjamin2026_<date>_a<n>.json (save to SelfCheck Results)', score:null }
+  ],
+
   // ── Current state ────────────────────────────────────────────────
-  currentUnit: { n:'M8', topic:'Milestone 8: Cycle 8 (Units 70-79: Area of Triangles, Ratio, Volume) cold block + ISA decay probe + 5 Kangaroo', status:'Paper Pending', buildNote:'Built 2 Dec 2026 per BUILD_PLAN_MATH_M8_Cycle8.md v1.0. Test only, no lesson. Paper Milestone_08_Test_Units70to79.docx: 20 questions (Q1-15 ISA-style written, Q16-20 Kangaroo circle one letter), 60 minutes, 4 question pages plus the key. Cycle 8 block 9 questions (Q1-6, Q10-12), decay probe 6 (Q7-9, Q13-15). Sit Sat 5 or Sun 6 Dec, alone; the Kangaroo Benjamin 2026 diagnostic goes on the other day. Gate verify_m8_plan.py --docx PASS.' },
+  currentUnit: { n:'M8', topic:'Milestone 8: Cycle 8 (Units 70-79: Area of Triangles, Ratio, Volume) cold block + ISA decay probe + 5 Kangaroo', status:'Paper Pending', buildNote:'Built 2 Dec 2026 per BUILD_PLAN_MATH_M8_Cycle8.md v1.0. Test only, no lesson. Paper Milestone_08_Test_Units70to79.docx: 20 questions (Q1-15 ISA-style written, Q16-20 Kangaroo circle one letter), 60 minutes, 4 question pages plus the key. Cycle 8 block 9 questions (Q1-6, Q10-12), decay probe 6 (Q7-9, Q13-15). Sit Sat 5 or Sun 6 Dec, alone; the Kangaroo Benjamin 2026 diagnostic goes on the other day. Gate verify_m8_plan.py --docx PASS. Kangaroo Benjamin 2026 online test built 5 Dec 2026 (Lessons/Tests/Competition_Kangaroo_Benjamin_2026.html), key self-derived and unverified.' },
   lastUnit: {
     n:79, outOf:12, score:11, markedScore:10, pct:92, delta:2, prevScore:9, prevOutOf:12, prevLabel:'U78 (verified)',
     coached: false, independentResult: null, distanceFromClass: 'Shaping Maths 5A Chapter 6 Volume, the live chapter. Provenance not stated (neither header box ticked). Lesson JSON: 12.6 active minutes, finished, 6/6 screens, 9 of 12 You do first try; paper scan file time 18 minutes after the last lesson save',
