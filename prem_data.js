@@ -15,18 +15,49 @@
 var PREM_DATA = {
 
   // ── Meta ─────────────────────────────────────────────────────────
-  updated:        '5 Dec 2026',
+  updated:        '7 Dec 2026',
   coachStartDate: '2026-05-14',
   isaDate:        '2027-02-26',
 
   // ── Competition tests (online HTML, Lessons/Tests) ───────────────
   competitionTests: [
-    { id:'COMP-KANG-BEN-2026', source:'Kangaroo Mathematics Thailand', paper:'Benjamin 2026', file:'Tests/Competition_Kangaroo_Benjamin_2026.html', questions:30, tiers:'3/4/5 points', maxScore:150, status:'Ready - not sat', builtOn:'5 Dec 2026', keySource:'self-derived by Chusaki, unverified', scoringScheme:'standard Kangaroo (assumed): start 30, +3/+4/+5, wrong minus a quarter, blank 0', resultsFile:'MATH_COMP_KangarooBenjamin2026_<date>_a<n>.json (save to SelfCheck Results)', score:null }
+    { id:'COMP-KANG-BEN-2026', source:'Kangaroo Mathematics Thailand', paper:'Benjamin 2026', file:'Tests/Competition_Kangaroo_Benjamin_2026.html', questions:30, tiers:'3/4/5 points', maxScore:150, status:'Sat 6 Dec 2026 (round 2 saved; round 1 not saved) - 78.75/150, key unverified', builtOn:'5 Dec 2026', keySource:'self-derived by Chusaki, unverified', record:'TEST_RECORD_KANG2026.md', scoringScheme:'standard Kangaroo (assumed): start 30, +3/+4/+5, wrong minus a quarter, blank 0', resultsFile:'MATH_COMP_KangarooBenjamin2026_<date>_a<n>.json (save to SelfCheck Results)', score:78.75 }
   ],
 
   // ── Current state ────────────────────────────────────────────────
-  currentUnit: { n:'M8', topic:'Milestone 8: Cycle 8 (Units 70-79: Area of Triangles, Ratio, Volume) cold block + ISA decay probe + 5 Kangaroo', status:'Paper Pending', buildNote:'Built 2 Dec 2026 per BUILD_PLAN_MATH_M8_Cycle8.md v1.0. Test only, no lesson. Paper Milestone_08_Test_Units70to79.docx: 20 questions (Q1-15 ISA-style written, Q16-20 Kangaroo circle one letter), 60 minutes, 4 question pages plus the key. Cycle 8 block 9 questions (Q1-6, Q10-12), decay probe 6 (Q7-9, Q13-15). Sit Sat 5 or Sun 6 Dec, alone; the Kangaroo Benjamin 2026 diagnostic goes on the other day. Gate verify_m8_plan.py --docx PASS. Kangaroo Benjamin 2026 online test built 5 Dec 2026 (Lessons/Tests/Competition_Kangaroo_Benjamin_2026.html), key self-derived and unverified.' },
+  currentUnit: { n:80, topic:'Unit 80: Area - every triangle divide 2, whole first, add or take away, paths (holiday unit 1, ISA Measurement and Geometry)', status:'Paper Pending', buildNote:'Built 7 Dec 2026 per BUILD_PLAN_MATH_U80_Area_WholeFirst.md v1.0. Lesson Area_Lesson_WholeFirst.html (about 35 minutes; press Save at the end), then the paper Unit_080_Test_Area_WholeFirst.docx on a different day (about 40 minutes): 16 questions, Part 1 Q1-12 (pass 10/12), Part 2 Q13-16 (Recall x2, Kangaroo x2, target 3/4), key question Q10. Fix-It on M8 Q4 and School Test 5 Q24 and Q25(b). Gate verify_u80_plan.py --html --docx PASS.' },
   lastUnit: {
+    n:'M8', outOf:20, score:18, markedScore:18, pct:90, delta:6, prevScore:12, prevOutOf:20, prevLabel:'M7 (verified)',
+    coached: false, independentResult: true, distanceFromClass: 'Cumulative review of Units 70-79 (Shaping Maths 5A Ch.4 Triangles, Ch.5 Ratio, Ch.6 Volume; Ch.6 is the live chapter) plus older ISA skills. Sat alone (header box ticked); time not recorded; total, tier and block lines left blank on the paper',
+    patternLabel: 'Milestone 8 &mdash; Units 70&ndash;79 &mdash; 18/20 verified (18 ticks) &mdash; sat alone 5 Dec 2026',
+    patternInsight: '<strong>Basic 3/3 &middot; Intermediate 5/6 &middot; Applied 5/6 &middot; Kangaroo 5/5 &middot; Cycle 8 block 7/9 &middot; Decay probe 6/6.</strong> Both misses are triangles: Q4 (turned triangle, 96, key 48: base &times; height with no &divide; 2) and Q10 (whole first, blank with a "?"). Ratio 3/3, Volume 3/3, Number &amp; Algebra 6/6, Statistics 2/2, Measurement &amp; Geometry 5/7. Full record: TEST_RECORD_M8.md. Observation only.',
+    analysisLabel: 'Next: Unit 80 &mdash; Area: whole first (holiday unit 1, built 7 Dec 2026, plan v1.0)',
+    analysisInsight: 'U80 is a lesson (about 35 minutes, press Save at the end) then a 16-question paper on a different day (about 40 minutes). Targets: every triangle &divide; 2 and whole first. Key question Q10.',
+    qSummary: '<strong>Basic 3/3 | Intermediate 5/6 | Applied 5/6 | Kangaroo 5/5</strong> &mdash; 18/20 (90%) | Block 7/9 | Decay 6/6',
+    qBreakdown: [
+      { q:'Q1', topic:'right-angled triangle 19 and 6 (Ch.4)', lvl:'w', pass:true, note:'&#10003; 57.' },
+      { q:'Q2', topic:'ratio 450 : 270 (Ch.5)', lvl:'w', pass:true, note:'&#10003; 5 : 3.' },
+      { q:'Q3', topic:'2 l 45 ml in cm³ (Ch.6)', lvl:'w', pass:true, note:'&#10003; 2045.' },
+      { q:'Q4', topic:'turned triangle, BC 12 upright, AD 8 (Ch.4)', lvl:'m', pass:false, note:'&#10007; 96; correct 48 cm². Column: 12 × 8 = 96 (a stroke above the 12). No ÷ 2. Red adult note written beside it: "He cant remember formula".' },
+      { q:'Q5', topic:'84 marbles 5 : 7, how many more (Ch.5)', lvl:'m', pass:true, note:'&#10003; 14.' },
+      { q:'Q6', topic:'cuboid picture, 7 × 3 × 2 (Ch.6)', lvl:'m', pass:true, note:'&#10003; 42.' },
+      { q:'Q7', topic:'average of 13, 9, 17, 11, 20 (decay)', lvl:'m', pass:true, note:'&#10003; 14.' },
+      { q:'Q8', topic:'09:47 to 13:15 (decay)', lvl:'m', pass:true, note:'&#10003; 3 h 28 min.' },
+      { q:'Q9', topic:'order 0.62, 5/8, 3/5, 0.59 (decay)', lvl:'m', pass:true, note:'&#10003; 0.59, 3/5, 0.62, 5/8.' },
+      { q:'Q10', topic:'rectangle 18 × 12, shaded SUR 70, find SUT (Ch.4)', lvl:'h', pass:false, note:'&#10007; blank, a "?" drawn at the answer line; correct 38 cm². Working area holds a heavy blue scribble over earlier writing; nothing readable.' },
+      { q:'Q11', topic:'ratio 7 : 4, Ali gives 15, altogether (Ch.5)', lvl:'h', pass:true, note:'&#10003; 110.' },
+      { q:'Q12', topic:'tank 35 × 20 × 30, depth 18, l and ml (Ch.6)', lvl:'h', pass:true, note:'&#10003; 8 l 400 ml.' },
+      { q:'Q13', topic:'tables pattern 5, 8, 11, 62 people (decay)', lvl:'h', pass:true, note:'&#10003; 20.' },
+      { q:'Q14', topic:'T-shirts, fraction Medium (decay)', lvl:'h', pass:true, note:'&#10003; 3/10.' },
+      { q:'Q15', topic:'$240, 3/8 then 1/3 of the rest (decay)', lvl:'h', pass:true, note:'&#10003; $100.' },
+      { q:'Q16', topic:'Kangaroo: face opposite 3', lvl:'k', pass:true, note:'&#10003; E.' },
+      { q:'Q17', topic:'Kangaroo: triangle in 8 × 5 rectangle', lvl:'k', pass:true, note:'&#10003; C.' },
+      { q:'Q18', topic:'Kangaroo: boys : girls 4 : 5', lvl:'k', pass:true, note:'&#10003; D.' },
+      { q:'Q19', topic:'Kangaroo: 3×3×3 minus 7', lvl:'k', pass:true, note:'&#10003; B.' },
+      { q:'Q20', topic:'Kangaroo: five numbers sum 85', lvl:'k', pass:true, note:'&#10003; E.' }
+    ]
+  },
+  _U79archived: {
     n:79, outOf:12, score:11, markedScore:10, pct:92, delta:2, prevScore:9, prevOutOf:12, prevLabel:'U78 (verified)',
     coached: false, independentResult: null, distanceFromClass: 'Shaping Maths 5A Chapter 6 Volume, the live chapter. Provenance not stated (neither header box ticked). Lesson JSON: 12.6 active minutes, finished, 6/6 screens, 9 of 12 You do first try; paper scan file time 18 minutes after the last lesson save',
     patternLabel: 'Unit 79 &mdash; Volume 2, sat 29 Nov 2026 &mdash; Part 1 11/12 verified (marked 10/12) &middot; Part 2 3/4 &middot; provenance not stated',
@@ -1022,24 +1053,38 @@ var PREM_DATA = {
     { n:76, score:39, outOf:50, delta:0, color:'linear-gradient(135deg,#3F51B5,#283593)', star:false },
     { n:77, score:6, outOf:12, delta:null, color:'linear-gradient(135deg,#3F51B5,#283593)', star:false },
     { n:78, score:9, outOf:12, delta:3, color:'linear-gradient(135deg,#0277BD,#01579B)', star:false },
-    { n:79, score:11, outOf:12, delta:2, color:'linear-gradient(135deg,#0277BD,#01579B)', star:false }
+    { n:79, score:11, outOf:12, delta:2, color:'linear-gradient(135deg,#0277BD,#01579B)', star:false },
+    { n:'M8', label:'M8', score:18, outOf:20, delta:6, color:'linear-gradient(135deg,#283593,#1A237E)', star:false }
   ],
 
   // ── Unit log (newest first — renders Dashboard session log) ───────
   unitLog: [
+    {
+      n: 80,
+      badge: 'linear-gradient(135deg,#0277BD,#01579B)',
+      title: 'Unit 80 &mdash; Area: every triangle &divide; 2 &middot; whole first &middot; add or take away &middot; paths (holiday unit 1)',
+      tags: [
+        { t:'Built 7 Dec 2026 (plan v1.0)', c:'tblue' },
+        { t:'Not yet done', s:'background:#FFF3E0;color:#F57F17;font-weight:700' },
+        { t:'Lesson: Fix-It Watch / Together / Twin, then I do / We do / You do', c:'tgreen' },
+        { t:'Paper: 16 questions, 5 question pages + key, key Q10', c:'tgreen' },
+        { t:'Gates: plan gate --html --docx PASS + lesson driven at 3 widths, 0 errors', c:'tgreen' }
+      ],
+      note: 'Built from BUILD_PLAN_MATH_U80_Area_WholeFirst.md v1.0. Fix-It on M8 Q4 (turned triangle, no divide by 2), School Test 5 Q24 and Q25(b); whole first (M8 Q10), add or take away, paths, Kangaroo Corner (notch perimeter, point inside a square). Lesson first, paper on a different day. The next unit waits for the real result.',
+      status: 'live'
+    },
     {
       n: 'M8',
       badge: 'linear-gradient(135deg,#283593,#1A237E)',
       title: 'Milestone 8 &mdash; Units 70&ndash;79: Area of Triangles &middot; Ratio &middot; Volume + ISA decay probe + Kangaroo',
       tags: [
         { t:'Built 2 Dec 2026 (plan v1.0)', c:'tblue' },
-        { t:'Not yet done', s:'background:#FFF3E0;color:#F57F17;font-weight:700' },
-        { t:'Test only, 20 questions, 60 minutes, sit alone', c:'tgreen' },
-        { t:'Cycle 8 block 9 &middot; Decay probe 6 &middot; Kangaroo 5', c:'tgreen' },
+        { t:'18/20 verified &middot; sat alone 5 Dec', s:'background:#E8EAF6;color:#283593;font-weight:700' },
+        { t:'Block 7/9 &middot; Decay probe 6/6 &middot; Kangaroo 5/5', c:'tgreen' },
         { t:'Gate: verify_m8_plan.py --docx PASS', c:'tgreen' }
       ],
-      note: 'Built from BUILD_PLAN_MATH_M8_Cycle8.md v1.0. Sit Sat 5 or Sun 6 Dec; the Kangaroo Benjamin 2026 diagnostic goes on the other day. Q15 (fraction of the remainder) is the item the plan says decides what the first holiday unit opens with. The next unit waits for TEST_RECORD_M8.md and the Benjamin 2026 result.',
-      status: 'live'
+      note: 'Built from BUILD_PLAN_MATH_M8_Cycle8.md v1.0. Record: TEST_RECORD_M8.md. Both misses are triangles: Q4 (96, key 48) and Q10 (blank). Next: Unit 80.',
+      status: 'done'
     },
     {
       n: 79,

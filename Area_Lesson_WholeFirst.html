@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Area: every triangle ÷ 2, whole first, add or take away</title><style>:root{--nav:#3F51B5;--navd:#283593;--bg:#E8EAF6;--card:#fff;--ink:#212121;--ok:#2E7D32;--okbg:#E8F5E9;--warn:#8D6E00;--warnbg:#FFF8E1;--r0:#3F51B5;--r1:#EF6C00;--gap:#F9A825;--line:#C5CAE9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;font-size:17px}
+.topnav{background:var(--nav);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.tnav-x{color:#fff;text-decoration:none;font-size:20px;line-height:1;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.18)}
+.tnav-title{font-size:15px;font-weight:700;flex:1;min-width:0;text-align:center}
+.tnav-pill{background:rgba(255,255,255,.22);padding:3px 10px;border-radius:12px;font-size:14px}
+.tnav-btns{display:flex;gap:6px}
+.tnav-btns button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff;padding:6px 12px;border-radius:8px;font-size:14px;cursor:pointer}
+.tnav-btns button:disabled{opacity:.4;cursor:not-allowed}
+.screen{display:none;flex:1;padding:14px;max-width:780px;margin:0 auto;width:100%}
+.screen.active{display:block}
+h1{font-size:1.45rem;color:var(--navd);margin:4px 0 6px}
+h2{font-size:1.15rem;color:var(--navd);margin:0 0 8px}
+p{line-height:1.55;margin:6px 0}
+.lead{font-size:1.05rem;color:#37474F}
+.card{background:var(--card);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card.locked{display:none}
+.stage{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--navd);border-radius:20px;padding:2px 12px;margin-bottom:8px;text-transform:uppercase}
+.stage.we{background:#00796B}.stage.you{background:#C62828}
+.hab-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.hab{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 8px;font-size:.88rem}
+.hab.on{border-color:var(--navd);background:#E8EAF6;box-shadow:0 0 0 2px var(--navd) inset}
+.hab summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;text-align:center}
+.hab summary::-webkit-details-marker{display:none}
+.hab svg{width:64px;height:44px}
+.hab .hw{margin-top:6px;font-size:.84rem;line-height:1.4;font-weight:400;text-align:left}
+@media(max-width:560px){.hab-strip{grid-template-columns:1fr}.hab summary{flex-direction:row;justify-content:flex-start;gap:10px}}
+.qbox{background:#FFFDE7;border:2px solid #FBC02D;border-radius:12px;padding:12px 14px;font-size:1.08rem;line-height:1.6;margin:8px 0}
+.qbox .w{cursor:pointer;border-radius:4px;padding:0 1px}
+.qbox .w.hit{background:#FFEB3B;font-weight:800}.qbox .w.miss{background:#FFCDD2}
+.pic{background:#F5F7FF;border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;min-height:60px}
+.brow{margin:6px 0}
+.blab{font-size:.85rem;font-weight:700;color:#455A64;margin-bottom:2px}
+.bxs{display:flex;gap:3px;flex-wrap:nowrap}
+.bx{flex:0 1 34px;min-width:20px;height:30px;border-radius:5px;border:2px solid #90A4AE;background:#fff;color:#fff;font-style:normal;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:all .25s}
+.bx.lit.r0{background:var(--r0);border-color:var(--navd)}
+.bx.lit.r1{background:var(--r1);border-color:#BF360C}
+.bx.gp{background:var(--gap);border-color:#F57F17;color:#3E2723}
+.bx.dim{opacity:.55}
+.pnote{margin-top:6px;font-weight:700;color:var(--navd);min-height:1.3em}
+.rt{border-collapse:collapse;margin:4px auto;text-align:center}
+.rt td{padding:4px 12px;font-weight:800;font-size:1.2rem;border-radius:6px}
+.rt .rl{font-size:.8rem;font-weight:700;color:#607D8B;text-align:right}
+.rt .ar td{font-size:.95rem;color:#C62828;padding:0 12px}
+.rt td.hl{background:#C8E6C9}
+.rt .rc{color:#2E7D32;font-size:.95rem}
+.grp{margin:6px 0;padding:6px 8px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.grp.ok{border-color:#2E7D32;background:var(--okbg)}
+.grp .dots{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+.gset{display:inline-flex;gap:2px;padding:2px 4px;border:2px solid #3F51B5;border-radius:6px}
+.dot{width:10px;height:10px;border-radius:50%;background:#3F51B5;display:inline-block}
+.dot.left{background:#C62828}
+.gset.left{border-color:#C62828}
+.glab{font-weight:700;font-size:.95rem}
+.wls{margin:6px 0}
+.wl{display:none;border-left:5px solid #3F51B5;background:#fff;padding:6px 10px;margin:5px 0;border-radius:0 8px 8px 0}
+.wl.on{display:block}
+.wl .m{display:block;font-size:1.15rem;font-weight:800;font-family:Consolas,'Courier New',monospace;color:#1A237E}
+.wl .why{display:block;font-size:.9rem;color:#455A64}
+.wl[data-card=K]{border-color:#F9A825}.wl[data-card=A3],.wl[data-card^=R]{border-color:#00796B}.wl[data-card=D]{border-color:#C62828}
+.narr{background:#E3F2FD;border-radius:10px;padding:10px 12px;font-size:1.05rem;font-weight:600;color:#0D47A1;margin:8px 0;min-height:3.2em}
+.btn{background:var(--nav);color:#fff;border:0;border-radius:10px;padding:10px 20px;font-size:1rem;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
+.btn.alt{background:#fff;color:var(--navd);border:2px solid var(--navd)}
+.btn:disabled{background:#B0BEC5;cursor:not-allowed}
+.btn.big{padding:12px 28px;font-size:1.08rem}
+.btn.tog{background:#00796B}
+.fb{margin:8px 0;padding:8px 12px;border-radius:10px;font-weight:600;display:none}
+.fb.err{display:block;background:var(--warnbg);border:2px solid #F9A825;color:#5D4037}
+.fb.good{display:block;background:var(--okbg);border:2px solid #66BB6A;color:#1B5E20}
+.fb.info{display:block;background:#E3F2FD;border:2px solid #64B5F6;color:#0D47A1}
+.step{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}
+.step.cur{border-color:var(--navd);box-shadow:0 0 0 2px #C5CAE9}
+.step.done{border-color:#66BB6A;background:#F1F8E9}
+.step.pend{display:none}
+.shw{font-family:Consolas,'Courier New',monospace;font-weight:800;font-size:1.1rem;color:#1A237E}
+.brow2{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0;font-family:Consolas,'Courier New',monospace;font-size:1.15rem;font-weight:800;color:#1A237E}
+input.in{width:84px;font-size:1.15rem;padding:7px 8px;border:2px solid #7986CB;border-radius:8px;font-family:Consolas,'Courier New',monospace;font-weight:700;text-align:center}
+input.in.sm{width:62px}
+input.in:disabled{background:#ECEFF1;border-color:#B0BEC5}
+.sfx{font-weight:700;color:#455A64}
+.slipflag{background:#FFF3E0;border:2px dashed #EF6C00;border-radius:10px;padding:6px 10px;font-weight:700;color:#BF360C;margin:6px 0;font-size:.97rem}
+.hint{background:#FFFDE7;border:2px solid #FBC02D;border-radius:10px;padding:6px 10px;margin:6px 0;font-size:.97rem;display:none}
+.hint.on{display:block}
+.checklist{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.checklist span{background:#ECEFF1;border-radius:20px;padding:3px 12px;font-size:.88rem;font-weight:700;color:#455A64}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+@media(max-width:480px){.pick{grid-template-columns:1fr}}
+.pick button{background:#fff;border:2px solid #7986CB;border-radius:10px;padding:10px;font-size:1rem;font-weight:700;cursor:pointer;color:#1A237E}
+.pick button.right{background:#C8E6C9;border-color:#2E7D32}
+.pick button.wrong{background:#FFE0B2;border-color:#EF6C00}
+.pick button:disabled{cursor:default}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+@media(max-width:480px){.cmp{grid-template-columns:1fr}}
+.cmp .col{border-radius:10px;padding:8px;border:2px solid #66BB6A;background:#F1F8E9}
+.cmp .col.bad{border-color:#EF9A9A;background:#FFEBEE}
+.cmp .ct{font-weight:800;margin-bottom:4px}
+.xl{display:none;border-left:5px solid #C62828;background:#fff;padding:6px 10px;margin:5px 0;border-radius:0 8px 8px 0}
+.xl.on{display:block}
+.xl .m{display:block;font-size:1.15rem;font-weight:800;font-family:Consolas,'Courier New',monospace;color:#B71C1C}
+.xl .why{display:block;font-size:.9rem;color:#455A64}
+.fin{text-align:center;font-size:1.25rem;font-weight:700;line-height:1.7;padding:22px 12px}
+.done-sum{color:#1B5E20;font-weight:700}
+.savezone{max-width:780px;margin:6px auto 16px;padding:12px;text-align:center;width:100%}
+.savezone .sstat{font-size:.92rem;margin-bottom:8px;color:#8D6E00}
+.savezone.saved .sstat{color:#1B5E20}
+#savebtn{background:#2E7D32;color:#fff;border:0;border-radius:12px;padding:14px 40px;font-size:1.1rem;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#savebtn:disabled{background:#B0BEC5;box-shadow:none;cursor:not-allowed}
+.savezone.pulse #savebtn{animation:sv .9s ease 3}
+@keyframes sv{50%{transform:scale(1.08)}}
+#unsavedov{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:18px}
+#unsavedov.on{display:flex}
+#unsavedov .box{background:#fff;border:4px solid #F9A825;border-radius:16px;padding:20px;max-width:420px;text-align:center;color:#3E2723}
+#unsavedov .box p{font-weight:700;margin-bottom:12px}
+#unsavedov button{border:0;border-radius:10px;padding:10px 18px;font-size:1rem;font-weight:700;margin:4px;cursor:pointer}
+#unsavedov .stay{background:#2E7D32;color:#fff}#unsavedov .leave{background:#ECEFF1;color:#37474F}
+.lockmsg{font-size:.9rem;color:#78909C;text-align:center;margin:6px 0}
+.cardbox{background:#FFF8E1;border:2px solid #FFCA28;border-radius:12px;padding:6px 10px;margin:8px 0;font-size:.88rem}
+.cardbox summary{cursor:pointer;font-weight:800;color:#8D6E00}
+.cardbox ul{list-style:none;margin:6px 0 2px}
+.cardbox li{margin:3px 0;line-height:1.4}
+.cardbox li b{color:#BF360C}
+.svgwrap{background:#F5F7FF;border:1px solid var(--line);border-radius:12px;padding:6px;margin:8px 0;text-align:center;touch-action:pan-y;user-select:none}
+.svgwrap svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.ctl button{background:#fff;border:2px solid #7986CB;border-radius:10px;padding:7px 12px;font-size:.95rem;font-weight:700;color:#1A237E;cursor:pointer}
+.ctl button.on{background:#FFE082;border-color:#F57F17}
+.cnt{text-align:center;font-weight:800;color:#BF360C;min-height:1.4em}
+.hintline{text-align:center;font-size:.85rem;color:#607D8B}
+.vpic{display:flex;justify-content:center;margin:6px 0}
+.vcap{text-align:center;font-weight:700;color:var(--navd);margin:4px 0}
+.vcol{display:flex;gap:6px;align-items:flex-end;justify-content:center;margin:6px 0}
+.vcol .c{display:flex;flex-direction:column;align-items:center;gap:3px}
+.vcol .stk{display:flex;flex-direction:column-reverse;gap:1px;min-height:8px}
+.vcol .stk i{display:block;width:26px;height:26px;background:#BBDEFB;border:2px solid #1A237E}
+.vcol button{width:34px;height:30px;border:2px solid #7986CB;background:#fff;border-radius:8px;font-weight:800;font-size:1.05rem;color:#1A237E;cursor:pointer}
+.tgrid{display:grid;gap:3px;justify-content:center;margin:6px auto}
+.tgrid button{width:40px;height:40px;border:2px solid #1A237E;background:#fff;border-radius:4px;cursor:pointer}
+.tgrid button.on{background:#BBDEFB}
+.netrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+@media(max-width:480px){.netrow{gap:6px}}
+.netc{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px;text-align:center}
+.netc.sel{border-color:#2E7D32;background:#F1F8E9}
+.netc .nm{font-weight:800;color:#455A64;font-size:.9rem}
+.netc svg{max-width:100%;height:80px}
+.netc button{margin:3px 2px;background:#fff;border:2px solid #7986CB;border-radius:8px;padding:5px 10px;font-weight:700;color:#1A237E;cursor:pointer;font-size:.9rem}
+.netc button.pickb{background:#E8EAF6}
+.netc button.right{background:#C8E6C9;border-color:#2E7D32}
+.netc button.wrong{background:#FFE0B2;border-color:#EF6C00}
+.foldstage{perspective:700px;height:230px;display:flex;align-items:center;justify-content:center;background:#ECEFF1;border-radius:12px;margin:8px 0;overflow:hidden}
+.foldroot{position:relative;width:40px;height:40px;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(-25deg)}
+.fsq{position:absolute;width:40px;height:40px;transform-style:preserve-3d;background:rgba(144,202,249,.85);border:2px solid #1A237E;display:flex;align-items:center;justify-content:center;font-weight:800;color:#0D1B6B;box-sizing:border-box}
+.fsq.clash{background:rgba(239,83,80,.8);color:#fff}
+.fsq.sh{background:rgba(255,213,79,.9)}
+.rules{background:#E8F5E9;border:2px solid #66BB6A;border-radius:12px;padding:8px 12px;font-weight:700;color:#1B5E20;margin:8px 0}
+.netgrid{display:inline-grid;gap:0}
+.nsq{border:2px solid #1A237E;background:#E3F2FD;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-weight:800;color:#1A237E}
+.nsq.sh{background:#FFE082}
+.nsq.tap{cursor:pointer}
+.nsq.tap:hover{background:#C8E6C9}
+.nsq.chosen{background:#C8E6C9;box-shadow:0 0 0 3px #2E7D32 inset}
+.nsq.wrongc{background:#FFE0B2}
+.tgl{margin-left:8px}
+.fixhead{background:#FFF3E0;border:2px dashed #EF6C00;border-radius:12px;padding:8px 12px;margin:8px 0}
+.slipq{font-weight:700;margin:6px 0}
+.sect-note{font-size:.95rem;color:#455A64}
+.k-badge{display:inline-block;background:#FF8F00;color:#fff;border-radius:20px;padding:2px 12px;font-weight:800;font-size:.8rem;margin-bottom:6px}
+
+.why{font-size:.95rem;color:#455A64;font-weight:600;margin:2px 0 4px}
+select.in{width:92px;font-size:1.1rem;padding:7px 6px;border:2px solid #7986CB;border-radius:8px;font-weight:700;background:#fff;color:#1A237E}
+select.in:disabled{background:#ECEFF1;border-color:#B0BEC5}
+.boxpic{display:flex;flex-direction:column;gap:10px;align-items:flex-start;overflow-x:auto;max-width:100%}
+.bxrow .blab{margin-bottom:3px}
+.slabrow{display:flex;gap:8px;align-items:flex-start;flex-wrap:nowrap}
+.slabc .fl{font-size:.72rem;font-weight:800;color:#BF360C;text-align:center;margin-top:2px}
+.bxrow .tot{font-weight:800;color:#1B5E20;margin-top:3px}
+.stacker .cnt,.litre .cnt{font-size:.9rem}
+.cnt.hit{color:#1B5E20}
+.stripgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:8px 0;touch-action:none;user-select:none}
+.stripgrid .sc{background:#fff;border:2px solid #90A4AE;border-radius:6px;text-align:center;font-weight:800;color:#455A64;padding:6px 0;font-size:.95rem;cursor:pointer}
+.stripgrid .sc.win{background:#FFE082;border-color:#F57F17;color:#3E2723}
+.stripgrid .sc.win.hit{background:#A5D6A7;border-color:#2E7D32;color:#1B5E20}
+.stripsum{text-align:center;font-weight:800;font-size:1.1rem;color:#1A237E;min-height:1.5em;font-family:Consolas,'Courier New',monospace}
+.stripsum.hit{color:#1B5E20}
+.sl{display:block;font-weight:700;color:#455A64;margin:6px 0;font-size:.95rem}
+.sl input[type=range]{width:100%;max-width:300px;vertical-align:middle;accent-color:#3F51B5}
+.cutw{margin:4px 0}
+.svgwrap.drag{touch-action:none}
+.pic .svgwrap{background:transparent;border:0;padding:2px}
+.bridge{background:#E8F5E9;border:2px solid #66BB6A;border-radius:12px;padding:8px 12px;font-weight:700;color:#1B5E20;margin:8px 0}
+.play{background:#FFFDE7;border:2px dashed #FBC02D;border-radius:14px;padding:12px;margin:12px 0}
+
+</style></head>
+<body>
+<nav class="topnav"><a class="tnav-x" id="xclose" href="https://athipprem.github.io/mathlessons/index.html" onclick="return xClick(event)" aria-label="Close and go back to the hub" title="Close">&#10005;</a>
+<span class="tnav-title">Area · U80</span><span class="tnav-pill" id="pill">1 / 6</span>
+<div class="tnav-btns"><button type="button" id="pv">&#8592; Back</button><button type="button" id="nxt">Next &#8594;</button></div></nav>
+<section class="screen" id="s0"><h1>Fix-It 🔧</h1><p class="lead">Three questions went wrong before. For each one: 👀 watch me → 🤝 do it with me → 💪 do a twin alone.</p><p class="sect-note">Why learn area? Paint, floors and gardens all need it. Area tells you how much space.</p><details class="cardbox" open><summary>My card</summary><ul><li><b>EVERY TRIANGLE:</b> base × ITS height. Then ÷ 2. Always ÷ 2.</li><li><b>WHOLE FIRST:</b> find the big shape. Then take away the part.</li><li><b>ADD OR TAKE AWAY:</b> split into rectangles. Or fill the gap, then take it away.</li><li><b>PATH:</b> big rectangle − small rectangle. The path adds to BOTH ends.</li><li><b>WANT:</b> read the LAST sentence first. Two question marks? Two answers.</li><li><b>1 BOX FIRST:</b> find 1 box first. Then multiply.</li></ul></details><div class="card locked" id="sec_FXQ4w"><span class="stage">Watch me</span><h2>Fix 1 · A turned triangle</h2><div class="qbox">Find the area of triangle ABC.</div><div class="walk" id="walk_FXQ4w"><div class="pic" id="pic_FXQ4w"></div><div class="narr" id="narr_FXQ4w" aria-live="polite">Press Next step. I will go slowly.</div><button type="button" class="btn big" id="ns_FXQ4w">Next step ▸</button><div class="wls"><div class="wl" data-card="T"><span class="m">Area = 12 × 8</span><span class="why">base BC = 12 and ITS height AD = 8 — you had this pair right!</span></div><div class="wl" data-card="T"><span class="m">= 96</span><span class="why">12 × 8 = 96</span></div><div class="wl" data-card="T"><span class="m">Area = 96 ÷ 2</span><span class="why">EVERY TRIANGLE: ÷ 2</span></div><div class="wl" data-card="T"><span class="m">= 48</span><span class="why">96 ÷ 2 = 48</span></div></div></div></div><div class="card locked" id="sec_FXQ4r"></div><div class="card locked" id="sec_FXQ4t"></div><div class="card locked" id="sec_FXT24w"><span class="stage">Watch me</span><h2>Fix 2 · 3/8 is THREE boxes</h2><div class="qbox">There were 240 pencils in a box. 3/8 of them plus 54 pencils were yellow and the rest were red. What was the ratio of the number of red pencils to the number of yellow pencils? Express the ratio in its simplest form.</div><div class="walk" id="walk_FXT24w"><div class="pic" id="pic_FXT24w"></div><div class="narr" id="narr_FXT24w" aria-live="polite">Press Next step. I will go slowly.</div><button type="button" class="btn big" id="ns_FXT24w">Next step ▸</button><div class="wls"><div class="wl" data-card="R"><span class="m">One eighth = 240 ÷ 8</span><span class="why">1/8 of 240</span></div><div class="wl" data-card="R"><span class="m">= 30</span><span class="why">240 ÷ 8 = 30</span></div><div class="wl" data-card="R"><span class="m">Three eighths = 30 × 3</span><span class="why">3/8 = 3 × one eighth (not 2!)</span></div><div class="wl" data-card="R"><span class="m">= 90</span><span class="why">30 × 3 = 90</span></div><div class="wl" data-card="R"><span class="m">Yellow = 90 + 54</span><span class="why">“plus 54 pencils”</span></div><div class="wl" data-card="R"><span class="m">= 144</span><span class="why">90 + 54 = 144</span></div><div class="wl" data-card="R"><span class="m">Red = 240 − 144</span><span class="why">the rest are red</span></div><div class="wl" data-card="R"><span class="m">= 96</span><span class="why">240 − 144 = 96</span></div><div class="wl" data-card="R"><span class="m">Red : Yellow = 96 : 144</span><span class="why">red first, as the question asks</span></div><div class="wl" data-card="R"><span class="m">= 2 : 3</span><span class="why">÷ both by 48</span></div></div></div></div><div class="card locked" id="sec_FXT24r"></div><div class="card locked" id="sec_FXT24t"></div><div class="card locked" id="sec_FXT25w"><span class="stage">Watch me</span><h2>Fix 3 · WHO has it, and WHEN?</h2><div class="qbox">The ratio of Belinda's stamps to Sufen's was 5 : 8. The ratio of Sufen's stamps to Stephen's was 4 : 7. When Belinda and Sufen gave 8 stamps each to Stephen, he had 72 stamps altogether. How many stamps had Belinda left?</div><div class="walk" id="walk_FXT25w"><div class="pic" id="pic_FXT25w"></div><div class="narr" id="narr_FXT25w" aria-live="polite">Press Next step. I will go slowly.</div><button type="button" class="btn big" id="ns_FXT25w">Next step ▸</button><div class="wls"><div class="wl" data-card="U"><span class="m">Stephen before = 72 − 16</span><span class="why">the 72 is STEPHEN, AFTER he got 8 + 8</span></div><div class="wl" data-card="U"><span class="m">= 56</span><span class="why">72 − 16 = 56</span></div><div class="wl" data-card="U"><span class="m">1 box = 56 ÷ 14</span><span class="why">B : Su : St = 5 : 8 : 14, so Stephen is 14 boxes</span></div><div class="wl" data-card="U"><span class="m">= 4</span><span class="why">56 ÷ 14 = 4</span></div><div class="wl" data-card="U"><span class="m">Belinda = 5 × 4</span><span class="why">5 boxes</span></div><div class="wl" data-card="U"><span class="m">= 20</span><span class="why">5 × 4 = 20</span></div><div class="wl" data-card="U"><span class="m">Belinda left = 20 − 8</span><span class="why">WANT: how many she has LEFT</span></div><div class="wl" data-card="U"><span class="m">= 12</span><span class="why">20 − 8 = 12</span></div></div></div></div><div class="card locked" id="sec_FXT25r"></div><div class="card locked" id="sec_FXT25t"></div><p class="lockmsg" id="lockmsg_0">Finish every step above to open Next.</p></section>
+<section class="screen" id="s1"><h1>Whole first 🧩</h1><p class="lead">Find the big triangle first. Then lift the part away.</p><div class="bridge">The top corner touches the top side. So the height is the rectangle’s height.</div><details class="cardbox" open><summary>My card</summary><ul><li><b>EVERY TRIANGLE:</b> base × ITS height. Then ÷ 2. Always ÷ 2.</li><li><b>WHOLE FIRST:</b> find the big shape. Then take away the part.</li><li><b>ADD OR TAKE AWAY:</b> split into rectangles. Or fill the gap, then take it away.</li><li><b>PATH:</b> big rectangle − small rectangle. The path adds to BOTH ends.</li><li><b>WANT:</b> read the LAST sentence first. Two question marks? Two answers.</li><li><b>1 BOX FIRST:</b> find 1 box first. Then multiply.</li></ul></details><div class="card locked" id="sec_W1"><span class="stage">I do · watch</span><h2>Lift the part off the whole</h2><div class="qbox">PQRS is a rectangle 18 cm long and 12 cm wide. T is a point on side PQ, and U is a point on line TR. The area of the shaded triangle SUR is 70 cm². Find the area of triangle SUT.</div><div class="walk" id="walk_W1"><div class="pic" id="pic_W1"></div><div class="narr" id="narr_W1" aria-live="polite">Press Next step. I will go slowly.</div><button type="button" class="btn big" id="ns_W1">Next step ▸</button><div class="wls"><div class="wl" data-card="W"><span class="m">Triangle STR = 18 × 12</span><span class="why">WHOLE FIRST: the top corner is on the top side, so its height is the rectangle’s height</span></div><div class="wl" data-card="W"><span class="m">= 216</span><span class="why">18 × 12 = 216</span></div><div class="wl" data-card="W"><span class="m">Triangle STR = 216 ÷ 2</span><span class="why">EVERY TRIANGLE: ÷ 2</span></div><div class="wl" data-card="W"><span class="m">= 108</span><span class="why">216 ÷ 2 = 108</span></div><div class="wl" data-card="W"><span class="m">SUT = 108 − 70</span><span class="why">take away the shaded part</span></div><div class="wl" data-card="W"><span class="m">= 38</span><span class="why">108 − 70 = 38</span></div></div></div></div><div class="card locked" id="sec_W2"></div><div class="card locked" id="sec_W3"></div><p class="lockmsg" id="lockmsg_1">Finish every step above to open Next.</p></section>
+<section class="screen" id="s2"><h1>Add or take away 📐</h1><p class="lead">An odd shape is easy when you make it a rectangle. Pick the easier way.</p><details class="cardbox" open><summary>My card</summary><ul><li><b>EVERY TRIANGLE:</b> base × ITS height. Then ÷ 2. Always ÷ 2.</li><li><b>WHOLE FIRST:</b> find the big shape. Then take away the part.</li><li><b>ADD OR TAKE AWAY:</b> split into rectangles. Or fill the gap, then take it away.</li><li><b>PATH:</b> big rectangle − small rectangle. The path adds to BOTH ends.</li><li><b>WANT:</b> read the LAST sentence first. Two question marks? Two answers.</li><li><b>1 BOX FIRST:</b> find 1 box first. Then multiply.</li></ul></details><div class="card locked" id="sec_A1"><span class="stage">I do · watch</span><h2>Fill the gap or split it</h2><div class="qbox">Find the area of this shape.</div><div class="walk" id="walk_A1"><div class="pic" id="pic_A1"></div><div class="narr" id="narr_A1" aria-live="polite">Press Next step. I will go slowly.</div><button type="button" class="btn big" id="ns_A1">Next step ▸</button><div class="wls"><div class="wl" data-card="A"><span class="m">Big = 12 × 9</span><span class="why">length × breadth</span></div><div class="wl" data-card="A"><span class="m">= 108</span><span class="why">12 × 9 = 108</span></div><div class="wl" data-card="A"><span class="m">Gap = 5 × 4</span><span class="why">length × breadth</span></div><div class="wl" data-card="A"><span class="m">= 20</span><span class="why">5 × 4 = 20</span></div><div class="wl" data-card="A"><span class="m">Area = 108 − 20</span><span class="why">TAKE AWAY: fill it to a rectangle, then take the gap away</span></div><div class="wl" data-card="A"><span class="m">= 88</span><span class="why">108 − 20 = 88</span></div></div></div></div><div class="card locked" id="sec_A2"></div><div class="card locked" id="sec_A3"></div><p class="lockmsg" id="lockmsg_2">Finish every step above to open Next.</p></section>
+<section class="screen" id="s3"><h1>KANGAROO CORNER 🦘</h1><p class="lead">Two tricks with area and perimeter. Play first. Then try the questions.</p><div class="play"><h2>Play first</h2><p class="sect-note">Cut a bigger corner. Watch the perimeter and the area.</p><div id="play_notch"></div><p class="sect-note">Now move P. Watch the two shaded triangles.</p><div id="play_point"></div></div><div class="rules">A corner notch moves two sides in. The perimeter stays the same. P anywhere: opposite triangles make half.</div><details class="cardbox" open><summary>My card</summary><ul><li><b>EVERY TRIANGLE:</b> base × ITS height. Then ÷ 2. Always ÷ 2.</li><li><b>WHOLE FIRST:</b> find the big shape. Then take away the part.</li><li><b>ADD OR TAKE AWAY:</b> split into rectangles. Or fill the gap, then take it away.</li><li><b>PATH:</b> big rectangle − small rectangle. The path adds to BOTH ends.</li><li><b>WANT:</b> read the LAST sentence first. Two question marks? Two answers.</li><li><b>1 BOX FIRST:</b> find 1 box first. Then multiply.</li></ul></details><div class="card locked" id="sec_K1"><span class="stage">I do · watch</span><h2>The notch trick</h2><div class="qbox">A rectangle is 19 cm by 9 cm. A 2 cm by 3 cm piece is cut from one corner. What is the perimeter of the shape that is left?</div><div class="walk" id="walk_K1"><div class="pic" id="pic_K1"></div><div class="narr" id="narr_K1" aria-live="polite">Press Next step. I will go slowly.</div><button type="button" class="btn big" id="ns_K1">Next step ▸</button><div class="wls"><div class="wl" data-card="N"><span class="m">Sides = 19 + 9</span><span class="why">the notch only moves two sides inwards: same total length</span></div><div class="wl" data-card="N"><span class="m">= 28</span><span class="why">19 + 9 = 28</span></div><div class="wl" data-card="N"><span class="m">Perimeter = 28 × 2</span><span class="why">like the full rectangle</span></div><div class="wl" data-card="N"><span class="m">= 56</span><span class="why">28 × 2 = 56</span></div></div></div></div><div class="card locked" id="sec_K2"></div><div class="card locked" id="sec_K3"></div><p class="lockmsg" id="lockmsg_3">Finish every step above to open Next.</p></section>
+<section class="screen" id="s4"><h1>You do ×7 💪</h1><p class="lead">Seven questions. Do them alone. One answer box each.</p><details class="cardbox" open><summary>My card</summary><ul><li><b>EVERY TRIANGLE:</b> base × ITS height. Then ÷ 2. Always ÷ 2.</li><li><b>WHOLE FIRST:</b> find the big shape. Then take away the part.</li><li><b>ADD OR TAKE AWAY:</b> split into rectangles. Or fill the gap, then take it away.</li><li><b>PATH:</b> big rectangle − small rectangle. The path adds to BOTH ends.</li><li><b>WANT:</b> read the LAST sentence first. Two question marks? Two answers.</li><li><b>1 BOX FIRST:</b> find 1 box first. Then multiply.</li></ul></details><div class="card locked" id="sec_Y1"></div><div class="card locked" id="sec_Y2"></div><div class="card locked" id="sec_Y3"></div><div class="card locked" id="sec_Y4"></div><div class="card locked" id="sec_Y5"></div><div class="card locked" id="sec_Y6"></div><div class="card locked" id="sec_Y7"></div><p class="lockmsg" id="lockmsg_4">Finish every step above to open Next.</p></section>
+<section class="screen" id="s5"><h1>Ready check ✅</h1><p class="lead">One last question. Then you are done.</p><details class="cardbox"><summary>My card</summary><ul><li><b>EVERY TRIANGLE:</b> base × ITS height. Then ÷ 2. Always ÷ 2.</li><li><b>WHOLE FIRST:</b> find the big shape. Then take away the part.</li><li><b>ADD OR TAKE AWAY:</b> split into rectangles. Or fill the gap, then take it away.</li><li><b>PATH:</b> big rectangle − small rectangle. The path adds to BOTH ends.</li><li><b>WANT:</b> read the LAST sentence first. Two question marks? Two answers.</li><li><b>1 BOX FIRST:</b> find 1 box first. Then multiply.</li></ul></details><div class="card locked" id="sec_RC1"></div><div class="card fin" id="finmsg" style="display:none">⭐ Done. Press Save now. Then STOP. Test tomorrow — on your own.</div></section>
+<div class="savezone" id="savezone"><div class="sstat" id="sstat" aria-live="polite"></div><button type="button" id="savebtn" disabled>Save</button></div>
+<div id="unsavedov" role="alertdialog" aria-live="assertive"><div class="box"><p>You haven&rsquo;t saved yet. If you leave now, Chusaki will not see your answers.</p><button type="button" class="stay" onclick="stayAndSave()">Stay and save</button><button type="button" class="leave" onclick="leaveAnyway()">Leave without saving</button></div></div>
+<script>var DATA={"CARD": ["EVERY TRIANGLE: base × ITS height. Then ÷ 2. Always ÷ 2.", "WHOLE FIRST: find the big shape. Then take away the part.", "ADD OR TAKE AWAY: split into rectangles. Or fill the gap, then take it away.", "PATH: big rectangle − small rectangle. The path adds to BOTH ends.", "WANT: read the LAST sentence first. Two question marks? Two answers.", "1 BOX FIRST: find 1 box first. Then multiply."], "ITEMS": {"FXQ4r": {"id": "FXQ4r", "q": "Find the area of triangle ABC.", "ans": "48 cm²", "fig": {"type": "triangle-figure", "pts": {"B": [0, 0], "C": [0, 12], "A": [8, 6], "D": [0, 6]}, "segs": ["BC", "CA", "AB"], "dashed": ["AD"], "right_angle": "D", "labels": {"BC": "12 cm", "AD": "8 cm", "AB": "10 cm", "AC": "10 cm"}, "note": "base BC drawn UPRIGHT on the left; the triangle points right"}, "steps": [{"pre": "Area = 12 × ", "ans": [8], "sep": null, "suf": "", "why": "base BC = 12 and ITS height AD = 8 — you had this pair right!", "card": "T", "raw": "Area = 12 × 8"}, {"pre": "= ", "ans": [96], "sep": null, "suf": "", "why": "12 × 8 = 96", "card": "T", "raw": "= 96"}, {"pre": "Area = 96 ÷ ", "ans": [2], "sep": null, "suf": "", "why": "EVERY TRIANGLE: ÷ 2", "card": "T", "raw": "Area = 96 ÷ 2"}, {"pre": "= ", "ans": [48], "sep": null, "suf": "", "why": "96 ÷ 2 = 48", "card": "T", "raw": "= 48"}], "sfx": "cm²", "kind": "fixr", "pic": {"t": "turn"}}, "FXQ4t": {"id": "FXQ4t", "q": "Your twin: find the area of triangle ABC.", "ans": "56 cm²", "fig": {"type": "triangle-figure", "pts": {"B": [0, 0], "C": [0, 16], "A": [7, 10], "D": [0, 10]}, "segs": ["BC", "CA", "AB"], "dashed": ["AD"], "right_angle": "D", "labels": {"BC": "16 cm", "AD": "7 cm"}, "note": "base BC drawn UPRIGHT on the left; the triangle points right"}, "steps": [{"pre": "Area = 16 × ", "ans": [7], "sep": null, "suf": "", "why": "base × ITS height", "card": "T", "raw": "Area = 16 × 7"}, {"pre": "= ", "ans": [112], "sep": null, "suf": "", "why": "16 × 7 = 112", "card": "T", "raw": "= 112"}, {"pre": "Area = 112 ÷ ", "ans": [2], "sep": null, "suf": "", "why": "EVERY TRIANGLE: ÷ 2", "card": "T", "raw": "Area = 112 ÷ 2"}, {"pre": "= ", "ans": [56], "sep": null, "suf": "", "why": "112 ÷ 2 = 56", "card": "T", "raw": "= 56"}], "sfx": "cm²", "kind": "fixt", "pic": {"t": "turn"}}, "FXT24r": {"id": "FXT24r", "q": "There were 240 pencils in a box. 3/8 of them plus 54 pencils were yellow and the rest were red. What was the ratio of the number of red pencils to the number of yellow pencils? Express the ratio in its simplest form.", "ans": "2 : 3", "fig": null, "steps": [{"pre": "One eighth = 240 ÷ ", "ans": [8], "sep": null, "suf": "", "why": "1/8 of 240", "card": "R", "raw": "One eighth = 240 ÷ 8"}, {"pre": "= ", "ans": [30], "sep": null, "suf": "", "why": "240 ÷ 8 = 30", "card": "R", "raw": "= 30"}, {"pre": "Three eighths = 30 × ", "ans": [3], "sep": null, "suf": "", "why": "3/8 = 3 × one eighth (not 2!)", "card": "R", "raw": "Three eighths = 30 × 3"}, {"pre": "= ", "ans": [90], "sep": null, "suf": "", "why": "30 × 3 = 90", "card": "R", "raw": "= 90"}, {"pre": "Yellow = 90 + ", "ans": [54], "sep": null, "suf": "", "why": "“plus 54 pencils”", "card": "R", "raw": "Yellow = 90 + 54"}, {"pre": "= ", "ans": [144], "sep": null, "suf": "", "why": "90 + 54 = 144", "card": "R", "raw": "= 144"}, {"pre": "Red = 240 − ", "ans": [144], "sep": null, "suf": "", "why": "the rest are red", "card": "R", "raw": "Red = 240 − 144"}, {"pre": "= ", "ans": [96], "sep": null, "suf": "", "why": "240 − 144 = 96", "card": "R", "raw": "= 96"}, {"pre": "Red : Yellow = ", "ans": [96, 144], "sep": " : ", "suf": "", "why": "red first, as the question asks", "card": "R", "raw": "Red : Yellow = 96 : 144"}, {"pre": "= ", "ans": [2, 3], "sep": " : ", "suf": "", "why": "÷ both by 48", "card": "R", "raw": "= 2 : 3"}], "sfx": "", "kind": "fixr", "pic": {"t": "bar", "total": 240, "parts": 8, "take": 3, "extra": 54, "a": "Yellow", "b": "Red", "thing": "pencils"}}, "FXT24t": {"id": "FXT24t", "q": "Your twin: there were 360 stickers in a tin. 2/9 of them plus 20 stickers were gold and the rest were silver. What is the ratio of silver stickers to gold stickers, in its simplest form?", "ans": "13 : 5", "fig": null, "steps": [{"pre": "One ninth = 360 ÷ ", "ans": [9], "sep": null, "suf": "", "why": "1/9 of 360", "card": "R", "raw": "One ninth = 360 ÷ 9"}, {"pre": "= ", "ans": [40], "sep": null, "suf": "", "why": "360 ÷ 9 = 40", "card": "R", "raw": "= 40"}, {"pre": "Two ninths = 40 × ", "ans": [2], "sep": null, "suf": "", "why": "2/9 = 2 × one ninth", "card": "R", "raw": "Two ninths = 40 × 2"}, {"pre": "= ", "ans": [80], "sep": null, "suf": "", "why": "40 × 2 = 80", "card": "R", "raw": "= 80"}, {"pre": "Gold = 80 + ", "ans": [20], "sep": null, "suf": "", "why": "“plus 20 stickers”", "card": "R", "raw": "Gold = 80 + 20"}, {"pre": "= ", "ans": [100], "sep": null, "suf": "", "why": "80 + 20 = 100", "card": "R", "raw": "= 100"}, {"pre": "Silver = 360 − ", "ans": [100], "sep": null, "suf": "", "why": "the rest are silver", "card": "R", "raw": "Silver = 360 − 100"}, {"pre": "= ", "ans": [260], "sep": null, "suf": "", "why": "360 − 100 = 260", "card": "R", "raw": "= 260"}, {"pre": "Silver : Gold = ", "ans": [260, 100], "sep": " : ", "suf": "", "why": "silver first", "card": "R", "raw": "Silver : Gold = 260 : 100"}, {"pre": "= ", "ans": [13, 5], "sep": " : ", "suf": "", "why": "÷ both by 20", "card": "R", "raw": "= 13 : 5"}], "sfx": "", "kind": "fixt", "pic": {"t": "bar", "total": 360, "parts": 9, "take": 2, "extra": 20, "a": "Gold", "b": "Silver", "thing": "stickers"}}, "FXT25r": {"id": "FXT25r", "q": "The ratio of Belinda's stamps to Sufen's was 5 : 8. The ratio of Sufen's stamps to Stephen's was 4 : 7. When Belinda and Sufen gave 8 stamps each to Stephen, he had 72 stamps altogether. How many stamps had Belinda left?", "ans": "12", "fig": null, "steps": [{"pre": "Stephen before = 72 − ", "ans": [16], "sep": null, "suf": "", "why": "the 72 is STEPHEN, AFTER he got 8 + 8", "card": "U", "raw": "Stephen before = 72 − 16"}, {"pre": "= ", "ans": [56], "sep": null, "suf": "", "why": "72 − 16 = 56", "card": "U", "raw": "= 56"}, {"pre": "1 box = 56 ÷ ", "ans": [14], "sep": null, "suf": "", "why": "B : Su : St = 5 : 8 : 14, so Stephen is 14 boxes", "card": "U", "raw": "1 box = 56 ÷ 14"}, {"pre": "= ", "ans": [4], "sep": null, "suf": "", "why": "56 ÷ 14 = 4", "card": "U", "raw": "= 4"}, {"pre": "Belinda = 5 × ", "ans": [4], "sep": null, "suf": "", "why": "5 boxes", "card": "U", "raw": "Belinda = 5 × 4"}, {"pre": "= ", "ans": [20], "sep": null, "suf": "", "why": "5 × 4 = 20", "card": "U", "raw": "= 20"}, {"pre": "Belinda left = 20 − ", "ans": [8], "sep": null, "suf": "", "why": "WANT: how many she has LEFT", "card": "U", "raw": "Belinda left = 20 − 8"}, {"pre": "= ", "ans": [12], "sep": null, "suf": "", "why": "20 − 8 = 12", "card": "U", "raw": "= 12"}], "sfx": "", "kind": "fixr", "pic": {"t": "ratio3", "rows": [["Belinda", 5], ["Sufen", 8], ["Stephen", 14]], "give": 8, "target": 2, "after": 72, "ask": 0}}, "FXT25t": {"id": "FXT25t", "q": "Your twin: the ratio of Anan's cards to Bee's is 2 : 3. The ratio of Bee's cards to Chai's is 6 : 5. Anan and Bee each give 5 cards to Chai. Now Chai has 55 cards. How many cards does Anan have now?", "ans": "31", "fig": null, "steps": [{"pre": "C before = 55 − ", "ans": [10], "sep": null, "suf": "", "why": "the 55 is Chai, AFTER he got 5 + 5", "card": "U", "raw": "C before = 55 − 10"}, {"pre": "= ", "ans": [45], "sep": null, "suf": "", "why": "55 − 10 = 45", "card": "U", "raw": "= 45"}, {"pre": "1 box = 45 ÷ ", "ans": [5], "sep": null, "suf": "", "why": "A : B : C = 4 : 6 : 5, so C is 5 boxes", "card": "U", "raw": "1 box = 45 ÷ 5"}, {"pre": "= ", "ans": [9], "sep": null, "suf": "", "why": "45 ÷ 5 = 9", "card": "U", "raw": "= 9"}, {"pre": "A = 4 × ", "ans": [9], "sep": null, "suf": "", "why": "4 boxes", "card": "U", "raw": "A = 4 × 9"}, {"pre": "= ", "ans": [36], "sep": null, "suf": "", "why": "4 × 9 = 36", "card": "U", "raw": "= 36"}, {"pre": "A left = 36 − ", "ans": [5], "sep": null, "suf": "", "why": "WANT: how many A has LEFT", "card": "U", "raw": "A left = 36 − 5"}, {"pre": "= ", "ans": [31], "sep": null, "suf": "", "why": "36 − 5 = 31", "card": "U", "raw": "= 31"}], "sfx": "", "kind": "fixt", "pic": {"t": "ratio3", "rows": [["Anan", 4], ["Bee", 6], ["Chai", 5]], "give": 5, "target": 2, "after": 55, "ask": 0}}, "W1": {"id": "W1", "q": "PQRS is a rectangle 18 cm long and 12 cm wide. T is a point on side PQ, and U is a point on line TR. The area of the shaded triangle SUR is 70 cm². Find the area of triangle SUT.", "ans": "38 cm²", "fig": {"type": "triangle-figure", "rect": {"P": [0, 12], "Q": [18, 12], "R": [18, 0], "S": [0, 0]}, "pts": {"T": [13, 12], "U": [14.76, 7.78]}, "segs": ["ST", "TR", "SU"], "shaded": "SUR", "labels": {"SR": "18 cm", "PS": "12 cm", "SUR": "70 cm²"}, "note": "his own M8 Q10 (documented Fix-It reuse)"}, "steps": [{"pre": "Triangle STR = 18 × ", "ans": [12], "sep": null, "suf": "", "why": "WHOLE FIRST: the top corner is on the top side, so its height is the rectangle’s height", "card": "W", "raw": "Triangle STR = 18 × 12"}, {"pre": "= ", "ans": [216], "sep": null, "suf": "", "why": "18 × 12 = 216", "card": "W", "raw": "= 216"}, {"pre": "Triangle STR = 216 ÷ ", "ans": [2], "sep": null, "suf": "", "why": "EVERY TRIANGLE: ÷ 2", "card": "W", "raw": "Triangle STR = 216 ÷ 2"}, {"pre": "= ", "ans": [108], "sep": null, "suf": "", "why": "216 ÷ 2 = 108", "card": "W", "raw": "= 108"}, {"pre": "SUT = 108 − ", "ans": [70], "sep": null, "suf": "", "why": "take away the shaded part", "card": "W", "raw": "SUT = 108 − 70"}, {"pre": "= ", "ans": [38], "sep": null, "suf": "", "why": "108 − 70 = 38", "card": "W", "raw": "= 38"}], "sfx": "cm²", "kind": "num", "pic": {"t": "whole", "whole": "STR", "base": ["S", "R"], "top": "T", "rest": "SUT", "part": "SUR"}}, "W2": {"id": "W2", "q": "ABCD is a rectangle 16 cm long and 14 cm wide. E is on side AB, and F is on line EC. The shaded triangle DFC is 47 cm². Find the area of triangle DFE.", "ans": "65 cm²", "fig": {"type": "triangle-figure", "rect": {"A": [0, 14], "B": [16, 14], "C": [16, 0], "D": [0, 0]}, "pts": {"E": [11, 14], "F": [13.9, 5.88]}, "segs": ["DE", "EC", "DF"], "shaded": "DFC", "labels": {"DC": "16 cm", "AD": "14 cm", "DFC": "47 cm²"}}, "steps": [{"pre": "Triangle DEC = 16 × ", "ans": [14], "sep": null, "suf": "", "why": "WHOLE FIRST: the top corner is on the top side, so its height is the rectangle’s height", "card": "W", "raw": "Triangle DEC = 16 × 14"}, {"pre": "= ", "ans": [224], "sep": null, "suf": "", "why": "16 × 14 = 224", "card": "W", "raw": "= 224"}, {"pre": "Triangle DEC = 224 ÷ ", "ans": [2], "sep": null, "suf": "", "why": "EVERY TRIANGLE: ÷ 2", "card": "W", "raw": "Triangle DEC = 224 ÷ 2"}, {"pre": "= ", "ans": [112], "sep": null, "suf": "", "why": "224 ÷ 2 = 112", "card": "W", "raw": "= 112"}, {"pre": "DFE = 112 − ", "ans": [47], "sep": null, "suf": "", "why": "take away the shaded part", "card": "W", "raw": "DFE = 112 − 47"}, {"pre": "= ", "ans": [65], "sep": null, "suf": "", "why": "112 − 47 = 65", "card": "W", "raw": "= 65"}], "sfx": "cm²", "kind": "num", "pic": {"t": "whole", "whole": "DEC", "base": ["D", "C"], "top": "E", "rest": "DFE", "part": "DFC"}}, "W3": {"id": "W3", "q": "JKLM is a square of side 14 cm. N is on side JK, and O is on line NL. The shaded triangle MOL is 55 cm². Find the area of triangle MON.", "ans": "43 cm²", "fig": {"type": "triangle-figure", "rect": {"J": [0, 14], "K": [14, 14], "L": [14, 0], "M": [0, 0]}, "pts": {"N": [5, 14], "O": [8.95, 7.86]}, "segs": ["MN", "NL", "MO"], "shaded": "MOL", "labels": {"ML": "14 cm", "JM": "14 cm", "MOL": "55 cm²"}}, "steps": [{"pre": "Triangle MNL = 14 × ", "ans": [14], "sep": null, "suf": "", "why": "WHOLE FIRST: the top corner is on the top side, so its height is the rectangle’s height", "card": "W", "raw": "Triangle MNL = 14 × 14"}, {"pre": "= ", "ans": [196], "sep": null, "suf": "", "why": "14 × 14 = 196", "card": "W", "raw": "= 196"}, {"pre": "Triangle MNL = 196 ÷ ", "ans": [2], "sep": null, "suf": "", "why": "EVERY TRIANGLE: ÷ 2", "card": "W", "raw": "Triangle MNL = 196 ÷ 2"}, {"pre": "= ", "ans": [98], "sep": null, "suf": "", "why": "196 ÷ 2 = 98", "card": "W", "raw": "= 98"}, {"pre": "MON = 98 − ", "ans": [55], "sep": null, "suf": "", "why": "take away the shaded part", "card": "W", "raw": "MON = 98 − 55"}, {"pre": "= ", "ans": [43], "sep": null, "suf": "", "why": "98 − 55 = 43", "card": "W", "raw": "= 43"}], "sfx": "cm²", "kind": "num", "pic": {"t": "whole", "whole": "MNL", "base": ["M", "L"], "top": "N", "rest": "MON", "part": "MOL"}}, "A1": {"id": "A1", "q": "Find the area of this shape.", "ans": "88 cm²", "fig": {"type": "polygon", "pts": [[0, 0], [12, 0], [12, 5], [7, 5], [7, 9], [0, 9]], "side_labels": {"0-1": "12 cm", "1-2": "5 cm", "2-3": "5 cm", "3-4": "4 cm", "4-5": "7 cm", "5-0": "9 cm"}}, "steps": [{"pre": "Big = 12 × ", "ans": [9], "sep": null, "suf": "", "why": "length × breadth", "card": "A", "raw": "Big = 12 × 9"}, {"pre": "= ", "ans": [108], "sep": null, "suf": "", "why": "12 × 9 = 108", "card": "A", "raw": "= 108"}, {"pre": "Gap = 5 × ", "ans": [4], "sep": null, "suf": "", "why": "length × breadth", "card": "A", "raw": "Gap = 5 × 4"}, {"pre": "= ", "ans": [20], "sep": null, "suf": "", "why": "5 × 4 = 20", "card": "A", "raw": "= 20"}, {"pre": "Area = 108 − ", "ans": [20], "sep": null, "suf": "", "why": "TAKE AWAY: fill it to a rectangle, then take the gap away", "card": "A", "raw": "Area = 108 − 20"}, {"pre": "= ", "ans": [88], "sep": null, "suf": "", "why": "108 − 20 = 88", "card": "A", "raw": "= 88"}], "sfx": "cm²", "kind": "num", "pic": {"t": "notch", "L": 12, "B": 9, "a": 5, "b": 4, "sides": true}}, "A2": {"id": "A2", "q": "A rectangle 13 cm by 9 cm has a 3 cm by 3 cm square cut from one corner. What is the area left?", "ans": "108 cm²", "fig": null, "steps": [{"pre": "Big = 13 × ", "ans": [9], "sep": null, "suf": "", "why": "length × breadth", "card": "A", "raw": "Big = 13 × 9"}, {"pre": "= ", "ans": [117], "sep": null, "suf": "", "why": "13 × 9 = 117", "card": "A", "raw": "= 117"}, {"pre": "Gap = 3 × ", "ans": [3], "sep": null, "suf": "", "why": "length × breadth", "card": "A", "raw": "Gap = 3 × 3"}, {"pre": "= ", "ans": [9], "sep": null, "suf": "", "why": "3 × 3 = 9", "card": "A", "raw": "= 9"}, {"pre": "Area = 117 − ", "ans": [9], "sep": null, "suf": "", "why": "TAKE AWAY", "card": "A", "raw": "Area = 117 − 9"}, {"pre": "= ", "ans": [108], "sep": null, "suf": "", "why": "117 − 9 = 108", "card": "A", "raw": "= 108"}], "sfx": "cm²", "kind": "num", "pic": {"t": "notch", "L": 13, "B": 9, "a": 3, "b": 3}}, "A3": {"id": "A3", "q": "A pond is 7 m long and 5 m wide. A path 1 m wide goes all the way round the outside of it. What is the area of the path?", "ans": "28 m²", "fig": null, "steps": [{"pre": "Big length = 7 + ", "ans": [2], "sep": null, "suf": "", "why": "the path adds 1 on BOTH ends", "card": "A", "raw": "Big length = 7 + 2"}, {"pre": "= ", "ans": [9], "sep": null, "suf": "", "why": "7 + 2 = 9", "card": "A", "raw": "= 9"}, {"pre": "Big breadth = 5 + ", "ans": [2], "sep": null, "suf": "", "why": "both sides again", "card": "A", "raw": "Big breadth = 5 + 2"}, {"pre": "= ", "ans": [7], "sep": null, "suf": "", "why": "5 + 2 = 7", "card": "A", "raw": "= 7"}, {"pre": "Big = 9 × ", "ans": [7], "sep": null, "suf": "", "why": "length × breadth", "card": "A", "raw": "Big = 9 × 7"}, {"pre": "= ", "ans": [63], "sep": null, "suf": "", "why": "9 × 7 = 63", "card": "A", "raw": "= 63"}, {"pre": "Small = 7 × ", "ans": [5], "sep": null, "suf": "", "why": "length × breadth", "card": "A", "raw": "Small = 7 × 5"}, {"pre": "= ", "ans": [35], "sep": null, "suf": "", "why": "7 × 5 = 35", "card": "A", "raw": "= 35"}, {"pre": "Path = 63 − ", "ans": [35], "sep": null, "suf": "", "why": "PATH: big − small", "card": "A", "raw": "Path = 63 − 35"}, {"pre": "= ", "ans": [28], "sep": null, "suf": "", "why": "63 − 35 = 28", "card": "A", "raw": "= 28"}], "sfx": "m²", "kind": "num", "pic": {"t": "path", "L": 7, "B": 5, "w": 1, "u": "m"}}, "K1": {"id": "K1", "q": "A rectangle is 19 cm by 9 cm. A 2 cm by 3 cm piece is cut from one corner. What is the perimeter of the shape that is left?", "ans": "56 cm", "fig": null, "steps": [{"pre": "Sides = 19 + ", "ans": [9], "sep": null, "suf": "", "why": "the notch only moves two sides inwards: same total length", "card": "N", "raw": "Sides = 19 + 9"}, {"pre": "= ", "ans": [28], "sep": null, "suf": "", "why": "19 + 9 = 28", "card": "N", "raw": "= 28"}, {"pre": "Perimeter = 28 × ", "ans": [2], "sep": null, "suf": "", "why": "like the full rectangle", "card": "N", "raw": "Perimeter = 28 × 2"}, {"pre": "= ", "ans": [56], "sep": null, "suf": "", "why": "28 × 2 = 56", "card": "N", "raw": "= 56"}], "sfx": "cm", "kind": "num", "pic": {"t": "notch", "L": 19, "B": 9, "a": 2, "b": 3}, "perim": true}, "K2": {"id": "K2", "q": "P is any point inside a square of side 8 cm. P is joined to all four corners. Two opposite triangles are shaded. What is the shaded area?", "ans": "32 cm²", "fig": null, "steps": [{"pre": "Square = 8 × ", "ans": [8], "sep": null, "suf": "", "why": "length × breadth", "card": "A", "raw": "Square = 8 × 8"}, {"pre": "= ", "ans": [64], "sep": null, "suf": "", "why": "8 × 8 = 64", "card": "A", "raw": "= 64"}, {"pre": "Shaded = 64 ÷ ", "ans": [2], "sep": null, "suf": "", "why": "opposite triangles: always half, wherever P is", "card": "N", "raw": "Shaded = 64 ÷ 2"}, {"pre": "= ", "ans": [32], "sep": null, "suf": "", "why": "64 ÷ 2 = 32", "card": "N", "raw": "= 32"}], "sfx": "cm²", "kind": "num", "pic": {"t": "pointsq", "side": 8}}, "K3": {"id": "K3", "q": "A rectangle is 17 cm by 7 cm. A 3 cm by 2 cm piece is cut from one corner. What is the perimeter of the shape that is left?", "ans": "48 cm", "fig": null, "steps": [{"pre": "Sides = 17 + ", "ans": [7], "sep": null, "suf": "", "why": "the notch only moves two sides inwards: same total length", "card": "N", "raw": "Sides = 17 + 7"}, {"pre": "= ", "ans": [24], "sep": null, "suf": "", "why": "17 + 7 = 24", "card": "N", "raw": "= 24"}, {"pre": "Perimeter = 24 × ", "ans": [2], "sep": null, "suf": "", "why": "like the full rectangle", "card": "N", "raw": "Perimeter = 24 × 2"}, {"pre": "= ", "ans": [48], "sep": null, "suf": "", "why": "24 × 2 = 48", "card": "N", "raw": "= 48"}], "sfx": "cm", "kind": "num", "pic": {"t": "notch", "L": 17, "B": 7, "a": 3, "b": 2}, "perim": true}, "Y1": {"id": "Y1", "q": "A triangle has a base of 14 cm and a height of 11 cm. What is its area?", "ans": "77 cm²", "fig": null, "steps": [{"pre": "Area = 14 × ", "ans": [11], "sep": null, "suf": "", "why": "base × ITS height", "card": "T", "raw": "Area = 14 × 11"}, {"pre": "= ", "ans": [154], "sep": null, "suf": "", "why": "14 × 11 = 154", "card": "T", "raw": "= 154"}, {"pre": "Area = 154 ÷ ", "ans": [2], "sep": null, "suf": "", "why": "EVERY TRIANGLE: ÷ 2", "card": "T", "raw": "Area = 154 ÷ 2"}, {"pre": "= ", "ans": [77], "sep": null, "suf": "", "why": "154 ÷ 2 = 77", "card": "T", "raw": "= 77"}], "sfx": "cm²", "kind": "num", "traps": [154], "trapFlag": "noHalf", "trapMsg": "That's the rectangle. Every triangle: ÷ 2."}, "Y2": {"id": "Y2", "q": "Find the area of triangle ABC.", "ans": "45 cm²", "fig": {"type": "triangle-figure", "pts": {"B": [0, 0], "C": [0, 10], "A": [9, 3], "D": [0, 3]}, "segs": ["BC", "CA", "AB"], "dashed": ["AD"], "right_angle": "D", "labels": {"BC": "10 cm", "AD": "9 cm"}, "note": "base BC drawn UPRIGHT on the left; the triangle points right"}, "steps": [{"pre": "Area = 10 × ", "ans": [9], "sep": null, "suf": "", "why": "base × ITS height", "card": "T", "raw": "Area = 10 × 9"}, {"pre": "= ", "ans": [90], "sep": null, "suf": "", "why": "10 × 9 = 90", "card": "T", "raw": "= 90"}, {"pre": "Area = 90 ÷ ", "ans": [2], "sep": null, "suf": "", "why": "EVERY TRIANGLE: ÷ 2", "card": "T", "raw": "Area = 90 ÷ 2"}, {"pre": "= ", "ans": [45], "sep": null, "suf": "", "why": "90 ÷ 2 = 45", "card": "T", "raw": "= 45"}], "sfx": "cm²", "kind": "num", "pic": {"t": "plain", "static": true}, "traps": [90], "trapFlag": "noHalf", "trapMsg": "That's the rectangle. Every triangle: ÷ 2."}, "Y3": {"id": "Y3", "q": "EFGH is a rectangle 17 cm long and 12 cm wide. I is on side EF, and J is on line IG. The shaded triangle HJG is 49 cm². Find the area of triangle HJI.", "ans": "53 cm²", "fig": {"type": "triangle-figure", "rect": {"E": [0, 12], "F": [17, 12], "G": [17, 0], "H": [0, 0]}, "pts": {"I": [6, 12], "J": [11.72, 5.76]}, "segs": ["HI", "IG", "HJ"], "shaded": "HJG", "labels": {"HG": "17 cm", "EH": "12 cm", "HJG": "49 cm²"}}, "steps": [{"pre": "Triangle HIG = 17 × ", "ans": [12], "sep": null, "suf": "", "why": "WHOLE FIRST: the top corner is on the top side, so its height is the rectangle’s height", "card": "W", "raw": "Triangle HIG = 17 × 12"}, {"pre": "= ", "ans": [204], "sep": null, "suf": "", "why": "17 × 12 = 204", "card": "W", "raw": "= 204"}, {"pre": "Triangle HIG = 204 ÷ ", "ans": [2], "sep": null, "suf": "", "why": "EVERY TRIANGLE: ÷ 2", "card": "W", "raw": "Triangle HIG = 204 ÷ 2"}, {"pre": "= ", "ans": [102], "sep": null, "suf": "", "why": "204 ÷ 2 = 102", "card": "W", "raw": "= 102"}, {"pre": "HJI = 102 − ", "ans": [49], "sep": null, "suf": "", "why": "take away the shaded part", "card": "W", "raw": "HJI = 102 − 49"}, {"pre": "= ", "ans": [53], "sep": null, "suf": "", "why": "102 − 49 = 53", "card": "W", "raw": "= 53"}], "sfx": "cm²", "kind": "num", "pic": {"t": "whole", "whole": "HIG", "base": ["H", "G"], "top": "I", "rest": "HJI", "part": "HJG", "static": true}}, "Y4": {"id": "Y4", "q": "A rectangular garden 17 m by 12 m has a 6 m by 5 m shed in one corner. What area of the garden is NOT under the shed?", "ans": "174 m²", "fig": null, "steps": [{"pre": "Big = 17 × ", "ans": [12], "sep": null, "suf": "", "why": "length × breadth", "card": "A", "raw": "Big = 17 × 12"}, {"pre": "= ", "ans": [204], "sep": null, "suf": "", "why": "17 × 12 = 204", "card": "A", "raw": "= 204"}, {"pre": "Gap = 6 × ", "ans": [5], "sep": null, "suf": "", "why": "length × breadth", "card": "A", "raw": "Gap = 6 × 5"}, {"pre": "= ", "ans": [30], "sep": null, "suf": "", "why": "6 × 5 = 30", "card": "A", "raw": "= 30"}, {"pre": "Area = 204 − ", "ans": [30], "sep": null, "suf": "", "why": "TAKE AWAY", "card": "A", "raw": "Area = 204 − 30"}, {"pre": "= ", "ans": [174], "sep": null, "suf": "", "why": "204 − 30 = 174", "card": "A", "raw": "= 174"}], "sfx": "m²", "kind": "num"}, "Y5": {"id": "Y5", "q": "A lawn is 15 m long and 11 m wide. A path 3 m wide goes all round the outside. What is the area of the path?", "ans": "192 m²", "fig": null, "steps": [{"pre": "Big length = 15 + ", "ans": [6], "sep": null, "suf": "", "why": "the path adds 3 on BOTH ends", "card": "A", "raw": "Big length = 15 + 6"}, {"pre": "= ", "ans": [21], "sep": null, "suf": "", "why": "15 + 6 = 21", "card": "A", "raw": "= 21"}, {"pre": "Big breadth = 11 + ", "ans": [6], "sep": null, "suf": "", "why": "both sides again", "card": "A", "raw": "Big breadth = 11 + 6"}, {"pre": "= ", "ans": [17], "sep": null, "suf": "", "why": "11 + 6 = 17", "card": "A", "raw": "= 17"}, {"pre": "Big = 21 × ", "ans": [17], "sep": null, "suf": "", "why": "length × breadth", "card": "A", "raw": "Big = 21 × 17"}, {"pre": "= ", "ans": [357], "sep": null, "suf": "", "why": "21 × 17 = 357", "card": "A", "raw": "= 357"}, {"pre": "Small = 15 × ", "ans": [11], "sep": null, "suf": "", "why": "length × breadth", "card": "A", "raw": "Small = 15 × 11"}, {"pre": "= ", "ans": [165], "sep": null, "suf": "", "why": "15 × 11 = 165", "card": "A", "raw": "= 165"}, {"pre": "Path = 357 − ", "ans": [165], "sep": null, "suf": "", "why": "PATH: big − small", "card": "A", "raw": "Path = 357 − 165"}, {"pre": "= ", "ans": [192], "sep": null, "suf": "", "why": "357 − 165 = 192", "card": "A", "raw": "= 192"}], "sfx": "m²", "kind": "num", "traps": [141, 168], "trapFlag": "pathEnd", "trapMsg": "The path adds 3 m on BOTH ends."}, "Y6": {"id": "Y6", "q": "A square has a perimeter of 32 cm. What is its area?", "ans": "64 cm²", "fig": null, "steps": [{"pre": "Side = 32 ÷ ", "ans": [4], "sep": null, "suf": "", "why": "a square has 4 equal sides", "card": "A", "raw": "Side = 32 ÷ 4"}, {"pre": "= ", "ans": [8], "sep": null, "suf": "", "why": "32 ÷ 4 = 8", "card": "A", "raw": "= 8"}, {"pre": "Area = 8 × ", "ans": [8], "sep": null, "suf": "", "why": "length × breadth", "card": "A", "raw": "Area = 8 × 8"}, {"pre": "= ", "ans": [64], "sep": null, "suf": "", "why": "8 × 8 = 64", "card": "A", "raw": "= 64"}], "sfx": "cm²", "kind": "num"}, "Y7": {"id": "Y7", "q": "A rectangle 19 cm by 10 cm has a 3 cm by 3 cm piece cut from one corner. What is the perimeter of what is left?", "ans": "58 cm", "fig": null, "steps": [{"pre": "Sides = 19 + ", "ans": [10], "sep": null, "suf": "", "why": "the notch only moves two sides inwards: same total length", "card": "N", "raw": "Sides = 19 + 10"}, {"pre": "= ", "ans": [29], "sep": null, "suf": "", "why": "19 + 10 = 29", "card": "N", "raw": "= 29"}, {"pre": "Perimeter = 29 × ", "ans": [2], "sep": null, "suf": "", "why": "like the full rectangle", "card": "N", "raw": "Perimeter = 29 × 2"}, {"pre": "= ", "ans": [58], "sep": null, "suf": "", "why": "29 × 2 = 58", "card": "N", "raw": "= 58"}], "sfx": "cm", "kind": "num"}, "RC1": {"id": "RC1", "q": "Ready check: a rectangle 11 cm by 9 cm has a 4 cm by 5 cm piece cut from one corner. What area is left?", "ans": "79 cm²", "fig": null, "steps": [{"pre": "Big = 11 × ", "ans": [9], "sep": null, "suf": "", "why": "length × breadth", "card": "A", "raw": "Big = 11 × 9"}, {"pre": "= ", "ans": [99], "sep": null, "suf": "", "why": "11 × 9 = 99", "card": "A", "raw": "= 99"}, {"pre": "Gap = 4 × ", "ans": [5], "sep": null, "suf": "", "why": "length × breadth", "card": "A", "raw": "Gap = 4 × 5"}, {"pre": "= ", "ans": [20], "sep": null, "suf": "", "why": "4 × 5 = 20", "card": "A", "raw": "= 20"}, {"pre": "Area = 99 − ", "ans": [20], "sep": null, "suf": "", "why": "TAKE AWAY", "card": "A", "raw": "Area = 99 − 20"}, {"pre": "= ", "ans": [79], "sep": null, "suf": "", "why": "99 − 20 = 79", "card": "A", "raw": "= 79"}], "sfx": "cm²", "kind": "num"}}, "HAB": {"FXQ4r": "EVERY TRIANGLE", "FXQ4t": "EVERY TRIANGLE", "FXT24r": "1 BOX FIRST", "FXT24t": "1 BOX FIRST", "FXT25r": "WANT", "FXT25t": "WANT", "W1": "WHOLE FIRST", "W2": "WHOLE FIRST", "W3": "WHOLE FIRST", "Y3": "WHOLE FIRST", "A1": "ADD OR TAKE AWAY", "A2": "ADD OR TAKE AWAY", "A3": "PATH", "Y1": "EVERY TRIANGLE", "Y2": "EVERY TRIANGLE", "Y4": "ADD OR TAKE AWAY", "Y5": "PATH", "Y6": "KANGAROO CORNER", "Y7": "KANGAROO CORNER", "RC1": "ADD OR TAKE AWAY", "K1": "KANGAROO CORNER", "K2": "KANGAROO CORNER", "K3": "KANGAROO CORNER"}};</script>
+<script>const D=DATA,KEY='chusaki_u080_v10';
+let S=null,fh=null,openedAt=new Date().toISOString(),storageBad=false;
+const MSG={wrong:'Not yet. Try again, one step at a time.',slip:'This is the step that tripped you.',wrongAmount:'That is a real number, but not the one they WANT. Read the last sentence again.'};
+const $=id=>document.getElementById(id);
+function h(t,c,i){const e=document.createElement(t);if(c)e.className=c;if(i!==undefined)e.innerHTML=i;return e;}
+function sload(){try{const s=window.localStorage.getItem(KEY);return s?JSON.parse(s):null;}catch(e){storageBad=true;return null;}}
+function sstore(){try{window.localStorage.setItem(KEY,JSON.stringify(S));}catch(e){storageBad=true;}}
+function parseNum(s){s=String(s).trim().replace(',','.').replace(/^\$/,'');const m=s.match(/^(-?\d+(?:\.\d+)?)\s*[a-zA-Z³²]*$/);return m?parseFloat(m[1]):null;}
+function eqn(a,b){return a!==null&&Math.abs(a-b)<1e-9;}
+function ido(id){return S.ido[id]||(S.ido[id]={steps:0,done:false});}
+function iDone(id){return !!(S.ido[id]&&S.ido[id].done);}
+function tDone(id){return !!(S.items[id]&&S.items[id].done);}
+function nDone(){let n=0,k;for(k in S.items)if(S.items[k].done)n++;for(k in S.ido)if(S.ido[k].done)n++;return n;}
+const HAB=D.HAB;
+const WEIDS={FXQ4r:1,FXT24r:1,FXT25r:1,W2:1,W3:1,A2:1,A3:1,K2:1,K3:1};
+const spec=id=>D.ITEMS[id];
+function newRec(iid,stage){return {id:iid,habit:HAB[iid],stage:stage,firstTryRight:null,tries:0,wrongAnswers:[],flags:{roundedEarly:0,wrongAmount:0,noBackCheck:0,reversedView:0,noHalf:0,pathEnd:0},
+ wantTries:null,wantFirstRight:null,hintsUsed:0,showMeUsed:0,doItTogether:false,stepTries:[],answerGiven:null,seconds:0,done:false,t0:Date.now()};}
+function stageBadge(m){return '<span class="stage '+(m==='we'?'we':'you')+'">'+(m==='we'?'We do · together':'You do · alone')+'</span>';}
+function finishTask(rec,ans){rec.done=true;rec.answerGiven=ans;rec.seconds=Math.round((Date.now()-rec.t0)/1000);sstore();refresh();}
+function addWrong(rec,a,flag,step){rec.tries++;const o={a:String(a),flag:flag||'wrong'};if(step!==undefined)o.step=step;rec.wrongAnswers.push(o);if(flag&&rec.flags[flag]!==undefined)rec.flags[flag]++;sstore();}
+function fallbackBtn(rec,iid,cont,fbRow,mounter){const b=h('button','btn tog','Do it together');b.addEventListener('click',()=>{rec.doItTogether=true;if(rec.firstTryRight===null)rec.firstTryRight=false;sstore();mounter();});fbRow.innerHTML='';fbRow.appendChild(b);}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function qHTML(sp){return esc(sp.q);}
+/* ---------- I do walks ---------- */
+function walkEngine(iid,steps,setup){const wrap=$('walk_'+iid),rows=wrap.querySelectorAll('.wl'),btn=$('ns_'+iid),nr=$('narr_'+iid),st=ido(iid),n=steps.length;let busy=false;
+ function paint(k,anim){rows.forEach((r,i)=>{let on=false;for(let a=0;a<k;a++)if(steps[a].line>=i)on=true;r.classList.toggle('on',on);});
+  if(k>0){nr.textContent=steps[k-1].narr;}else nr.textContent='Press Next step. I will go slowly.';
+  if(k>=n){btn.style.display='none';if(!st.done){st.done=true;sstore();refresh();}}else btn.style.display='inline-block';}
+ for(let a=0;a<(st.steps||0);a++)if(steps[a].apply)steps[a].apply(true);
+ paint(st.steps||0);
+ btn.addEventListener('click',()=>{if(busy)return;busy=true;btn.disabled=true;const k=Math.min(n,(st.steps||0)+1);st.steps=k;sstore();const s=steps[k-1];
+  rows.forEach(r=>r.classList.remove('hl'));nr.textContent='';
+  if(s.apply)s.apply(false);
+  setTimeout(()=>{paint(k,true);},s.delay||450);setTimeout(()=>{busy=false;btn.disabled=false;},s.hold||900);});
+ if(setup)setup();}
+function tx(x,y,t,o){o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.s||13)+'" font-weight="'+(o.w||700)+'" fill="'+(o.c||'#1A237E')+'" text-anchor="'+(o.a||'middle')+'" font-family="Segoe UI,Arial,sans-serif">'+t+'</text>';}
+/* ---------- U80 pictures ---------- */
+function triSVG(fig,st){st=st||{};const sc=st.sc||9,pad=36,pts=Object.assign({},fig.rect||{},fig.pts||{});const nm=Object.keys(pts);
+ const xs=nm.map(k=>pts[k][0]),ys=nm.map(k=>pts[k][1]),minx=Math.min.apply(null,xs),maxy=Math.max.apply(null,ys),W=Math.max.apply(null,xs)-minx,Hh=maxy-Math.min.apply(null,ys);
+ const P=n=>[pad+(pts[n][0]-minx)*sc,pad+(maxy-pts[n][1])*sc];
+ const cx=pad+W*sc/2,cy=pad+Hh*sc/2;let o='';
+ const poly=(s,f,sw,stk,dash)=>'<polygon points="'+s.split('').map(n=>P(n).map(v=>v.toFixed(1)).join(',')).join(' ')+'" fill="'+f+'" stroke="'+(stk||'none')+'" stroke-width="'+(sw||0)+'" stroke-linejoin="round"'+(dash?' stroke-dasharray="5 4"':'')+'/>';
+ const lin=(a,b,c,w,d)=>{const p=P(a),q=P(b);return '<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="'+c+'" stroke-width="'+w+'"'+(d?' stroke-dasharray="5 4"':'')+' stroke-linecap="round"/>';};
+ const hide=st.hide||[];
+ let lift=0,extra=0;
+ if(st.liftable&&fig.shaded){const sy=fig.shaded.split('').map(n=>pts[n][1]);lift=Math.round((Math.max.apply(null,sy)-Math.min.apply(null,sy))*sc+26);extra=lift+8;}
+ if(fig.rect){const r=Object.keys(fig.rect);o+=poly(r.join(''),'#fff',st.hideRect?0:1.6,st.hideRect?'none':'#78909C');}
+ (st.vdash||[]).forEach(n=>{const p=P(n),y0=pad+(maxy-Math.min.apply(null,ys))*sc;o+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+p[0].toFixed(1)+'" y2="'+y0.toFixed(1)+'" stroke="#EF6C00" stroke-width="2.6" stroke-dasharray="5 4"/>'+tx((p[0]-7).toFixed(1),((p[1]+y0)/2+4).toFixed(1),st.vlabel||'',{s:13,c:'#EF6C00',a:'end'});});
+ (st.fill||[]).forEach(f=>{o+=poly(f[0],f[1],0);});
+ if(fig.shaded&&!st.noShade){
+  if(st.liftable){const cen=fig.shaded.split('').map(n=>P(n));const gx=cen.reduce((s,p)=>s+p[0],0)/cen.length,gy=cen.reduce((s,p)=>s+p[1],0)/cen.length+4;
+   if(st.lift)o+=poly(fig.shaded,'none',1.6,'#90A4AE',true);
+   o+='<g class="lifter" data-lift="'+lift+'" style="transform:translate(0px,'+(st.lift===1?lift:0)+'px);transition:transform .9s ease">'+poly(fig.shaded,st.shadeCol||'#C8E6C9',st.lift?2:0,st.lift?'#546E7A':null)+(fig.labels&&fig.labels[fig.shaded]?tx(gx.toFixed(1),gy.toFixed(1),fig.labels[fig.shaded],{s:13,c:'#1B5E20'}):'')+'</g>';}
+  else o+=poly(fig.shaded,st.shadeCol||'#C8E6C9',0);}
+ (fig.segs||[]).forEach(s=>{o+=lin(s[0],s[1],'#1A237E',2);});
+ (fig.dashed||[]).forEach(s=>{o+=lin(s[0],s[1],'#455A64',1.6,true);});
+ if(st.outline)o+=poly(st.outline,'none',4.2,'#2E7D32');
+ if(st.base)o+=lin(st.base[0],st.base[1],'#EF6C00',5);
+ if(fig.right_angle){const d=fig.right_angle,p=P(d);o+='<path d="M'+(p[0]-9).toFixed(1)+' '+p[1].toFixed(1)+' l0 -9 l9 0" fill="none" stroke="#455A64" stroke-width="1.6"/>';}
+ nm.forEach(k=>{if(hide.indexOf(k)>=0)return;const p=P(k),dx=p[0]-cx,dy=p[1]-cy,L=Math.hypot(dx,dy)||1;o+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.6" fill="#1A237E"/>'+tx((p[0]+dx/L*12).toFixed(1),(p[1]+dy/L*12+5).toFixed(1),k,{s:14,c:'#1A237E'});});
+ Object.keys(fig.labels||{}).forEach(k=>{const t=fig.labels[k];let mx,my,a='middle';
+  if(k.length===2){const p=P(k[0]),q=P(k[1]);const isD=(fig.dashed||[]).some(d=>d===k||d===k[1]+k[0]);
+   if(isD){mx=p[0]+(q[0]-p[0])*.4;my=p[1]+(q[1]-p[1])*.4-8;}
+   else{mx=(p[0]+q[0])/2;my=(p[1]+q[1])/2;let dx=mx-cx,dy=my-cy;
+   if(Math.abs(dx)>Math.abs(dy)){mx+=(dx>0?1:-1)*22;a=dx>0?'start':'end';my+=4;if(dx>0)mx-=8;else mx-=6;}else{my+=(dy>0?1:-1)*20;}}}
+  else{if(st.liftable&&k===fig.shaded)return;const ps=k.split('').map(n=>P(n));mx=ps.reduce((s,p)=>s+p[0],0)/ps.length;my=ps.reduce((s,p)=>s+p[1],0)/ps.length+4;}
+  o+=tx(mx.toFixed(1),my.toFixed(1),t,{s:13,c:k.length===3?'#1B5E20':'#BF360C',a:a});});
+ const w=Math.round(W*sc+pad*2+30),hh=Math.round(Hh*sc+pad*2+extra);
+ return '<svg viewBox="-50 0 '+(w+35)+' '+hh+'" width="'+(w+35)+'" role="img" aria-label="a figure with triangles">'+o+'</svg>';}
+/* generic helpers */
+function rr(x,y,w,hh,f,s,sw,dash,extra){return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+(f||'none')+'" stroke="'+(s||'none')+'" stroke-width="'+(sw||0)+'"'+(dash?' stroke-dasharray="5 4"':'')+(extra||'')+'/>';}
+function ln(x1,y1,x2,y2,c,w,dash){return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+c+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="5 4"':'')+' stroke-linecap="round"/>';}
+function pg(pts,f,s,sw,dash){return '<polygon points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="'+(f||'none')+'" stroke="'+(s||'none')+'" stroke-width="'+(sw||0)+'" stroke-linejoin="round"'+(dash?' stroke-dasharray="5 4"':'')+'/>';}
+function svgOf(w,hh,body,lab){return '<svg viewBox="0 0 '+w+' '+hh+'" width="'+w+'" role="img" aria-label="'+(lab||'a picture')+'">'+body+'</svg>';}
+/* L-shape / notch picture: a rectangle L x B with an a x b piece cut from the top right corner */
+function notchSVG(L,B,a,b,st){st=st||{};const sc=Math.min(230/L,150/B,15),padL=44,padT=30,W=Math.round(L*sc+padL+70),Hh=Math.round(B*sc+padT+34);
+ const X=x=>padL+x*sc,Y=y=>padT+(B-y)*sc;let o='';
+ const hasN=a>0&&b>0;
+ const shape=hasN?[[X(0),Y(0)],[X(L),Y(0)],[X(L),Y(B-b)],[X(L-a),Y(B-b)],[X(L-a),Y(B)],[X(0),Y(B)]]:[[X(0),Y(0)],[X(L),Y(0)],[X(L),Y(B)],[X(0),Y(B)]];
+ const mode=st.mode||'plain';
+ if(mode==='split'&&hasN){o+=rr(X(0),Y(B-b),L*sc,(B-b)*sc,'#C8E6C9','#1A237E',2.5)+rr(X(0),Y(B),(L-a)*sc,b*sc,'#FFE0B2','#1A237E',2.5);
+  o+=tx(X(L/2),Y((B-b)/2)+5,String(L*(B-b)),{s:16,c:'#1B5E20'})+tx(X((L-a)/2),Y(B-b/2)+5,String((L-a)*b),{s:16,c:'#BF360C'});}
+ else if(mode==='cut'&&hasN){o+=pg(shape,'#DCE8FF','#1A237E',2.5);}
+ else o+=pg(shape,'#DCE8FF','#1A237E',2.5);
+ if(hasN&&(mode==='fill'||mode==='gap'||st.ghost)){o+=rr(X(L-a),Y(B),a*sc,b*sc,mode==='gap'?'rgba(255,193,7,.75)':'rgba(255,224,130,.45)',mode==='gap'?'#EF6C00':'#8D6E00',mode==='gap'?3:1.6,true);
+  if(mode==='gap')o+=tx(X(L-a/2),Y(B-b/2)+5,'gap',{s:13,c:'#BF360C'});}
+ if(mode==='fill'||mode==='gap')o+=pg([[X(0),Y(0)],[X(L),Y(0)],[X(L),Y(B)],[X(0),Y(B)]],'none','#2E7D32',3);
+ if(typeof st.cutY==='number'){const y=st.cutY;o+=ln(X(0)-6,Y(y),X(L)+6,Y(y),'#C62828',2.6,true);}
+ const col='#BF360C';
+ o+=tx(X(L/2),Y(0)+20,L+' cm',{s:13,c:col})+tx(X(0)-6,Y(B/2)+4,B+' cm',{s:13,c:col,a:'end'});
+ if(hasN&&st.sides){o+=tx(X((L-a)/2),Y(B)-7,(L-a)+' cm',{s:13,c:col})+tx(X(L)+7,Y((B-b)/2)+4,(B-b)+' cm',{s:13,c:col,a:'start'})+tx(X(L-a/2),Y(B-b)-5,a+' cm',{s:13,c:col})+tx(X(L-a)-6,Y(B-b/2)+4,b+' cm',{s:13,c:col,a:'end'});}
+ else if(hasN&&!st.nolab){o+=tx(X(L-a/2),Y(B)-7,a+' cm',{s:13,c:col})+tx(X(L)+7,Y(B-b/2)+4,b+' cm',{s:13,c:col,a:'start'});}
+ if(st.hl==='top'&&hasN){o+=ln(X(0),Y(B),X(L-a),Y(B),'#EF6C00',5)+ln(X(L-a),Y(B),X(L-a),Y(B-b),'#EF6C00',5)+ln(X(L-a),Y(B-b),X(L),Y(B-b),'#EF6C00',5);}
+ if(st.hl==='right'&&hasN){o+=ln(X(L),Y(0),X(L),Y(B-b),'#EF6C00',5)+ln(X(L),Y(B-b),X(L-a),Y(B-b),'#EF6C00',5)+ln(X(L-a),Y(B-b),X(L-a),Y(B),'#EF6C00',5);}
+ if(st.hl==='all'){o+=pg(shape,'none','#EF6C00',5);}
+ return svgOf(W,Hh,o,'a rectangle with a corner cut out');}
+/* path picture: pond L x B inside a path of width w */
+function pathSVG(L,B,w,u,st){st=st||{};const sc=Math.min(200/(L+2*w),130/(B+2*w),20),padL=46,padT=36,W=Math.round((L+2*w)*sc+padL+50),Hh=Math.round((B+2*w)*sc+padT+30);
+ const X=x=>padL+x*sc,Y=y=>padT+(B+2*w-y)*sc;let o='';
+ o+=rr(X(0),Y(B+2*w),(L+2*w)*sc,(B+2*w)*sc,st.ring?'#A5D6A7':'#FFE082','#8D6E00',1.6);
+ o+=rr(X(w),Y(B+w),L*sc,B*sc,'#fff','#1A237E',2.4);
+ if(st.bigOut)o+=rr(X(0),Y(B+2*w),(L+2*w)*sc,(B+2*w)*sc,'none','#2E7D32',4);
+ if(st.smallOut)o+=rr(X(w),Y(B+w),L*sc,B*sc,'none','#EF6C00',4);
+ const col='#BF360C';
+ o+=tx(X(w+L/2),Y(w+B/2)+5,'pond',{s:13,c:'#455A64'});
+ o+=tx(X(w+L/2),Y(w)+16,L+' '+u,{s:13,c:col})+tx(X(w)-6,Y(w+B/2)+4,B+' '+u,{s:13,c:col,a:'end'});
+ o+=tx(X(L+w+w/2),Y(B+2*w)-6,w+' '+u,{s:12,c:'#6D4C00'});
+ if(st.dimL){const y=Y(B+2*w)-16;o+=ln(X(0),y,X(L+2*w),y,'#EF6C00',2.4)+tx(X((L+2*w)/2),y-5,w+' + '+L+' + '+w,{s:13,c:'#EF6C00'});}
+ if(st.dimB){const x=X(L+2*w)+12;o+=ln(x,Y(B+2*w),x,Y(0),'#EF6C00',2.4)+tx(x+6,Y((B+2*w)/2)-8,w,{s:13,c:'#EF6C00',a:'start'})+tx(x+6,Y((B+2*w)/2)+6,'+ '+B,{s:13,c:'#EF6C00',a:'start'})+tx(x+6,Y((B+2*w)/2)+20,'+ '+w,{s:13,c:'#EF6C00',a:'start'});}
+ return svgOf(W+14,Hh,o,'a pond with a path all the way round');}
+/* square with point P joined to the four corners; two opposite triangles shaded */
+function pointSVG(side,px,py,st){st=st||{};const sc=st.sc||24,pad=26,S=side*sc,W=Math.round(S+pad*2),Hh=Math.round(S+pad*2);
+ const X=x=>pad+x*sc,Y=y=>pad+(side-y)*sc;let o='';
+ o+=rr(X(0),Y(side),S,S,st.fillSq?'#E3F2FD':'#fff','#1A237E',2.5);
+ const C=[[0,0],[side,0],[side,side],[0,side]];
+ if(st.shade){o+=pg([[X(0),Y(0)],[X(side),Y(0)],[X(px),Y(py)]],'#C8E6C9','#1A237E',1.5)+pg([[X(0),Y(side)],[X(side),Y(side)],[X(px),Y(py)]],'#C8E6C9','#1A237E',1.5);}
+ C.forEach(c=>{o+=ln(X(c[0]),Y(c[1]),X(px),Y(py),'#1A237E',1.6);});
+ o+='<circle cx="'+X(px).toFixed(1)+'" cy="'+Y(py).toFixed(1)+'" r="'+(st.drag?9:6)+'" fill="#C62828" stroke="#fff" stroke-width="2"'+(st.drag?' style="cursor:grab" id="pdot"':'')+'/>'+tx(X(px)+12,Y(py)-9,'P',{s:15,c:'#C62828',a:'start'});
+ o+=tx(X(side/2),Y(0)+17,side+' cm',{s:13,c:'#BF360C'});
+ return '<svg viewBox="0 0 '+W+' '+Hh+'" width="'+W+'" role="img" aria-label="a square with a point inside" style="touch-action:none">'+o+'</svg>';}
+/* bar picture: a bar cut into equal boxes (FXT24) */
+function barSVG(p,i,two){const W=320,padL=8,BW=W-2*padL,Hh=170,x0=padL,y0=44,bh=40,T=p.total,v=T/p.parts,Y=v*p.take+p.extra,R=T-Y;let o='';
+ const X=q=>x0+q/T*BW;
+ o+=tx(x0+BW/2,18,T+' '+p.thing,{s:14,c:'#455A64'});
+ o+=rr(x0,y0,BW,bh,'#fff','#1A237E',2.2);
+ if(i>=7)o+=rr(X(Y),y0,X(T)-X(Y),bh,'#FFCDD2','none',0);
+ if(i>=3)o+=rr(x0,y0,X(v*p.take)-x0,bh,'#FFF59D','none',0);
+ if(i>=4)o+=rr(X(v*p.take),y0,X(Y)-X(v*p.take),bh,'#FFF9C4','none',0);
+ for(let k=1;k<p.parts;k++)o+=ln(X(k*v),y0,X(k*v),y0+bh,'#1A237E',1.6);
+ o+=rr(x0,y0,BW,bh,'none','#1A237E',2.4);
+ if(i>=1)o+=tx(X(v/2),y0+bh/2+5,String(v),{s:15,c:'#1A237E'});
+ if(i>=3){const e=X(v*p.take);o+=ln(x0,y0+bh+10,e,y0+bh+10,'#F9A825',4)+tx((x0+e)/2,y0+bh+30,p.take+' boxes = '+(v*p.take),{s:13,c:'#8D6E00'});}
+ if(two){const e=X(v*2);o+=rr(x0,y0-4,e-x0,bh+8,'none','#C62828',3.4)+tx(x0,y0+bh+48,'only 2 boxes = '+(v*2),{s:13,c:'#C62828',a:'start'});}
+ if(i>=4){o+=ln(X(v*p.take),y0+bh+10,X(Y),y0+bh+10,'#FBC02D',4)+tx((X(v*p.take)+X(Y))/2,y0+bh+((X(v*p.take)+X(Y))/2-(x0+X(v*p.take))/2<70&&!two?48:30),'+ '+p.extra,{s:13,c:'#8D6E00'});}
+ if(i>=5)o+=tx(X(Y/2),y0-8,p.a+' = '+Y,{s:14,c:'#8D6E00'});
+ if(i>=7)o+=tx((X(Y)+X(T))/2,y0-8,p.b+' = '+R,{s:14,c:'#C62828'});
+ if(i>=8){const g=(a,b)=>b?g(b,a%b):a,d=g(R,Y);o+=tx(x0+BW/2,Hh-10,p.b+' : '+p.a+' = '+R+' : '+Y+(i>=9?' = '+(R/d)+' : '+(Y/d):''),{s:15,c:'#1A237E'});}
+ return svgOf(W,Hh,o,'a bar cut into equal boxes');}
+/* three bars in a ratio; the target gets stamps added (FXT25) */
+function ratioSVG(p,st){st=st||{};const rows=p.rows,mx=Math.max.apply(null,rows.map(r=>r[1])),W=360,x0=64,bw=Math.min(18,(W-x0-112)/mx),rowH=36,Hh=rows.length*rowH+20+(st.box?22:0);let o='';
+ rows.forEach((r,k)=>{const y=10+k*rowH,e=x0+r[1]*bw;o+=tx(x0-6,y+17,r[0],{s:12,c:'#455A64',a:'end'});
+  for(let b=0;b<r[1];b++)o+=rr(x0+b*bw,y,bw,24,(st.hiAsk&&k===p.ask)?'#FFE082':'#E3F2FD','#1A237E',1.6);
+  if(k===p.target){let tx0=e+6;
+   if(st.stamps){for(let q=0;q<2;q++)o+=rr(e+4+q*28,y,26,24,'#FFB74D','#E65100',1.8)+tx(e+17+q*28,y+16,'+'+p.give,{s:11,c:'#5D4037'});tx0=e+64;}
+   if(st.after)o+=tx(tx0,y+16,p.after+' after',{s:12,c:'#BF360C',a:'start'});
+   else if(st.before)o+=tx(tx0,y+16,st.before+' before',{s:12,c:'#BF360C',a:'start'});
+  }
+  if(k===p.ask){if(st.askval!==undefined)o+=tx(e+6,y+16,String(st.askval),{s:13,c:'#1B5E20',a:'start'});
+   if(st.left)o+=rr(e-26,y,26,24,'#FFCDD2','#C62828',1.8,true)+tx(e-13,y+16,'-'+p.give,{s:11,c:'#C62828'});}
+  if(st.giveFrom&&k!==p.target&&k!==p.rows.length-1+0&&(k===0||k===1))o+=tx(e+6,y+16,'gives '+p.give,{s:12,c:'#E65100',a:'start'});});
+ if(st.box)o+=tx(x0,Hh-6,'1 box = '+st.box,{s:14,c:'#1B5E20',a:'start'});
+ return svgOf(W,Hh,o,'bars showing a ratio');}
+/* ---------- picture makers: each returns {show(i,x)} ---------- */
+function picBox(cont){const b=h('div','svgwrap');cont.appendChild(b);return b;}
+function mkTurn(cont,sp){const f=sp.fig,b=picBox(cont),A=f.pts.A,C=f.pts.C,hgt=C[1]-f.pts.B[1];
+ const big=Object.assign({},f,{rect:{B:[0,0],E:[A[0],0],F:[A[0],hgt],C:[0,hgt]},pts:{A:A,D:f.pts.D}});
+ const draw=i=>{const st={hide:['E','F'],sc:12,fill:[],hideRect:i<1};if(i>=0)st.base=['B','C'];if(i>=1)st.fill.push(['BEFC','#FFE0B2']);if(i>=2)st.fill.push(['BCA','#A5D6A7']);b.innerHTML=triSVG(big,st);};
+ draw(-1);return {show:draw};}
+function mkWhole(cont,sp,o){const f=sp.fig,pc=sp.pic,b=picBox(cont),rh=f.rect[Object.keys(f.rect)[0]][1]-f.rect[Object.keys(f.rect)[3]][1];
+ const draw=(i,x)=>{const st={sc:11,fill:[]};st.shadeCol='#E0E0E0';
+  if(o&&o.liftable){st.liftable=true;st.lift=(x&&x.lift)||0;}
+  if(i>=0&&!(x&&x.plain)){st.outline=pc.whole;st.base=pc.base;st.vdash=[pc.top];st.vlabel='';}
+  if(i>=2)st.fill.push([pc.whole,'#FFF59D']);
+  if(i>=4)st.fill.push([pc.rest,'#A5D6A7']);
+  if(o&&o.liftable&&x&&x.lift){st.fill=[[pc.rest,'#A5D6A7']];st.outline=pc.rest;st.base=null;st.vdash=[];}
+  b.innerHTML=triSVG(f,st);
+  if(o&&o.liftable&&x&&x.lift===2){const g=b.querySelector('.lifter');if(g){requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.transform='translate(0px,'+g.dataset.lift+'px)';}));}}};
+ draw(-1,{plain:true});return {show:draw,box:b};}
+function mkPlainTri(cont,sp){const b=picBox(cont);b.innerHTML=triSVG(sp.fig,{sc:12});return {show:()=>{}};}
+function mkBar(cont,sp){const b=picBox(cont),p=sp.pic;const draw=(i,x)=>{b.innerHTML=barSVG(p,Math.max(i,0),x&&x.two);};draw(-1);return {show:draw};}
+function mkRatio(cont,sp){const b=picBox(cont),p=sp.pic,v=p.after-2*p.give,bx1=v/p.rows[p.target][1],ask=p.rows[p.ask][1]*bx1;
+ const derive=i=>{const st={};if(i<0)return st;if(i===0){st.after=true;st.stamps=true;st.giveFrom=true;return st;}st.before=v;if(i>=3)st.box=bx1;if(i>=4)st.hiAsk=true;if(i>=5)st.askval=ask;if(i>=6)st.left=true;if(i>=7)st.askval=ask-p.give;return st;};
+ const draw=(i,st)=>{b.innerHTML=ratioSVG(p,st||derive(i));};draw(-1);return {show:draw};}
+function mkNotch(cont,sp){const p=sp.pic,b=picBox(cont);
+ const draw=(i,x)=>{x=x||{};const a=x.nn?0:p.a,bb=x.nn?0:p.b;b.innerHTML=notchSVG(p.L,p.B,a,bb,Object.assign({sides:p.sides},x));};
+ const derive=i=>{if(i<0)return {ghost:true};if(sp.perim)return {hl:'all'};if(i<=1)return {mode:'fill'};if(i<=3)return {mode:'gap'};return {mode:'plain'};};
+ draw(-1,{ghost:true});return {show:(i,x)=>draw(i,x||derive(i)),box:b,draw:draw};}
+function mkPath(cont,sp){const p=sp.pic,b=picBox(cont);const draw=i=>{const st={};if(i>=0)st.dimL=true;if(i>=2)st.dimB=true;if(i>=4)st.bigOut=true;if(i>=6)st.smallOut=true;if(i>=8)st.ring=true;b.innerHTML=pathSVG(p.L,p.B,p.w,p.u,st);};draw(-1);return {show:draw};}
+function mkPoint(cont,sp){const p=sp.pic,b=picBox(cont);const draw=i=>{b.innerHTML=pointSVG(p.side,p.side*0.38,p.side*0.62,{sc:20,fillSq:i>=1,shade:i>=2});};draw(-1);return {show:draw};}
+function mkPic(cont,sp){const t=sp.pic&&sp.pic.t;if(!t)return null;
+ if(t==='turn')return mkTurn(cont,sp);if(t==='whole')return mkWhole(cont,sp);if(t==='bar')return mkBar(cont,sp);if(t==='ratio3')return mkRatio(cont,sp);
+ if(t==='notch')return mkNotch(cont,sp);if(t==='path')return mkPath(cont,sp);if(t==='pointsq')return mkPoint(cont,sp);if(t==='plain')return mkPlainTri(cont,sp);return null;}
+
+function inputsFor(st){if(st.choice)return '<select class="in sel" data-k="0" aria-label="Yes or No"><option value="">?</option><option>Yes</option><option>No</option></select>';
+ let o='';for(let k=0;k<st.ans.length;k++)o+=(k?'<span>'+(st.sep||' ').replace(/ /g,'&nbsp;')+'</span>':'')+'<input class="in sm" inputmode="decimal" autocomplete="off" data-k="'+k+'">';return o;}
+function ansText(sp,typed){const steps=sp.steps,N=steps.length,last=steps[N-1],t=typed[N-1];let s='';t.forEach((x,k)=>{s+=(k?(last.sep||' '):'')+x;});s+=last.suf;if(!last.suf&&sp.sfx)s+=' '+sp.sfx;
+  return s.trim();}
+function trapOf(sp,v,i,N){const nums=v.map(parseNum);if(sp.trapAny&&nums.some(x=>sp.trapAny.indexOf(x)>=0))return true;
+ if(sp.traps&&i===N-1&&nums.length===1&&sp.traps.indexOf(nums[0])>=0)return true;return false;}
+function weSteps(iid,cont,rec,sp,pic,afterFirst){const steps=sp.steps,N=steps.length,wrap=h('div');cont.appendChild(wrap);const typed=[];
+ function render(i){const st=steps[i],box=h('div','step cur');
+  box.innerHTML='<p class="blab">Step '+(i+1)+' of '+N+'</p><div class="why">'+esc(st.why)+'</div><div class="brow2"><span>'+st.pre.replace(/ /g,'&nbsp;')+'</span>'+inputsFor(st)+'<span>'+esc(st.suf)+'</span></div><div class="fb"></div><div><button type="button" class="btn chk">Check</button><button type="button" class="btn alt shw1">Show me</button></div>';
+  wrap.appendChild(box);const fb=box.querySelector('.fb'),bs=box.querySelector('.shw1'),chk=box.querySelector('.chk');
+  bs.addEventListener('click',()=>{const ins=box.querySelectorAll('.in');st.ans.forEach((a,k)=>{ins[k].value=String(a);});rec.showMeUsed++;(rec.showAt=rec.showAt||[]).push(i);bs.disabled=true;
+   fb.className='fb info';fb.textContent='Now press Check.';if(pic&&pic.show)pic.show(i);sstore();});
+  function go(){const ins=box.querySelectorAll('.in'),v=[];let bad=false;ins.forEach(x=>{v.push(x.value.trim());if(x.value.trim()==='')bad=true;});
+   if(bad){fb.className='fb err';fb.textContent='Fill every box first.';return;}
+   let ok=true;st.ans.forEach((a,k)=>{if(typeof a==='string'){if(v[k].toLowerCase()!==a.toLowerCase())ok=false;}else if(!eqn(parseNum(v[k]),a))ok=false;});
+   if(ok){ins.forEach(x=>x.disabled=true);chk.style.display='none';bs.style.display='none';box.className='step done';fb.className='fb good';fb.textContent='✓ Right.';typed[i]=v.slice();
+    if(pic&&pic.show)pic.show(i);
+    if(i===N-1){const a=ansText(sp,typed);finishTask(rec,a);wrap.appendChild(h('p','done-sum','✓ Done. Answer: '+a));}else render(i+1);}
+   else{rec.stepTries[i]=(rec.stepTries[i]||0)+1;const trap=trapOf(sp,v,i,N);addWrong(rec,v.join(' '),trap?'wrongAmount':null,i);fb.className='fb err';fb.textContent=trap?(sp.trapMsg||MSG.wrongAmount):MSG.wrong;if(!bs.disabled)fb.textContent+=' Try Show me.';}}
+  chk.addEventListener('click',go);box.querySelectorAll('.in').forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')go();}));const f=box.querySelector('.in');if(f&&i>0)f.focus();
+  if(i===0&&afterFirst)afterFirst();}
+ render(0);}
+function youAns(iid,cont,rec,sp){const lastSt=sp.steps[sp.steps.length-1],lastAns=lastSt.ans,suf=(sp.sfx!==undefined?sp.sfx:lastSt.suf.trim()),sep=(lastSt.sep||' ').trim();
+ const area=h('div');let ins='';for(let k=0;k<lastAns.length;k++)ins+=(k?'<span class="sfx">'+esc(sep)+'</span>':'')+'<input class="in'+(lastAns.length>1?' sm':'')+'" inputmode="decimal" autocomplete="off" data-k="'+k+'">';
+ area.innerHTML='<p class="blab">'+(lastAns.length>1?'Your answer, as a ratio':'Your answer')+'</p><div class="brow2">'+ins+'<span class="sfx">'+esc(suf)+'</span></div><button type="button" class="btn chk">Check</button>';
+ cont.appendChild(area);const fb=h('div','fb'),row=h('div');cont.appendChild(fb);cont.appendChild(row);const inps=area.querySelectorAll('input');
+ function go(){const vs=[];let bad=false;inps.forEach(x=>{vs.push(x.value.trim());if(x.value.trim()==='')bad=true;});if(bad){fb.className='fb err';fb.textContent='Write your answer first.';return;}
+  const xs=vs.map(parseNum);let ok=true;lastAns.forEach((a,k)=>{if(!eqn(xs[k],a))ok=false;});
+  if(ok){if(rec.firstTryRight===null)rec.firstTryRight=(rec.tries===0);inps.forEach(x=>x.disabled=true);area.querySelector('.chk').style.display='none';row.innerHTML='';fb.className='fb good';fb.textContent='✓ Right!';
+   const a=(lastAns.join(' '+sep+' ')+' '+suf).trim();finishTask(rec,a);cont.appendChild(h('p','done-sum','✓ Done. Answer: '+a));}
+  else{const trap=lastAns.length===1&&sp.traps&&sp.traps.indexOf(xs[0])>=0;addWrong(rec,vs.join(' '+sep+' '),trap?(sp.trapFlag||'wrongAmount'):null);fb.className='fb err';
+   if(iid==='RC1'){fb.textContent='Go to the fill-the-gap picture on screen 3.';}
+   else{fb.textContent=trap?(sp.trapMsg||MSG.wrongAmount):MSG.wrong;fallbackBtn(rec,iid,cont,row,()=>mountTask(iid,'we',cont));}}}
+ area.querySelector('.chk').addEventListener('click',go);inps.forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')go();}));}
+function mountFix(iid,cont,rec,sp){const head=h('div','fixhead');head.innerHTML='<b>Now we do it together.</b><br>Same question. Fill one box at a time.<br>Stuck? Press Show me.';cont.appendChild(head);
+ const pic=mkPic(cont,sp);const rest=h('div');cont.appendChild(rest);weSteps(iid,rest,rec,sp,pic);}
+function mountTask(iid,mode,cont){const sp=spec(iid);let rec=S.items[iid];cont.innerHTML='';
+ if(rec&&rec.done){cont.innerHTML=stageBadge(rec.doItTogether?'we':mode)+'<div class="qbox">'+qHTML(sp)+'</div><p class="done-sum">✓ Done. Answer: '+esc(rec.answerGiven)+'</p>';return;}
+ if(!rec)rec=S.items[iid]=newRec(iid,mode==='we'?'weDo':'youDo');
+ if(rec.doItTogether)mode='we';
+ cont.innerHTML=stageBadge(mode)+'<div class="qbox">'+qHTML(sp)+'</div>';const k=sp.kind;
+ if(k==='fixr'){mountFix(iid,cont,rec,sp);return;}
+ if(k==='fixt'){if(mode==='we'){mountFix(iid,cont,rec,sp);return;}if(sp.pic&&sp.pic.t==='turn')mkPlainTri(cont,sp);youAns(iid,cont,rec,sp);return;}
+ if(mode==='we'){const pic=mkPic(cont,sp);weSteps(iid,cont,rec,sp,pic);return;}
+ if(sp.fig)mkPic(cont,sp);youAns(iid,cont,rec,sp);}
+/* ---------- U80 playgrounds ---------- */
+function notchPlay(box){let a=3,b=2;const L=11,B=8;const wrap=h('div','svgwrap'),rd=h('div','cnt'),ctl=h('div','ctl');
+ const ba=h('input'),bb=h('input');[ba,bb].forEach(x=>{x.type='range';x.min='0';x.step='1';});ba.max='6';bb.max='5';ba.value=a;bb.value=b;ba.setAttribute('aria-label','notch width');bb.setAttribute('aria-label','notch height');
+ const la=h('label','sl','Notch wide: ');la.appendChild(ba);const lb=h('label','sl','Notch tall: ');lb.appendChild(bb);
+ function draw(){a=+ba.value;b=+bb.value;wrap.innerHTML=notchSVG(L,B,a,b,{});rd.innerHTML='Perimeter: <b>'+(2*(L+B))+' cm</b> (it never changes) · Area left: <b>'+(L*B-a*b)+' cm²</b>';}
+ ba.addEventListener('input',draw);bb.addEventListener('input',draw);ctl.appendChild(la);ctl.appendChild(lb);box.appendChild(wrap);box.appendChild(ctl);box.appendChild(rd);draw();}
+function pointPlay(box){let px=2,py=4;const side=6,sc=30,pad=26,wrap=h('div','svgwrap drag'),rd=h('div','cnt'),ctl=h('div','ctl');
+ const fm=v=>String(Math.round(v*100)/100);
+ function draw(){wrap.innerHTML=pointSVG(side,px,py,{sc:sc,shade:true,drag:true,fillSq:true});const t=side*(side-py)/2,bt=side*py/2;rd.innerHTML='Top '+fm(t)+' + bottom '+fm(bt)+' = <b>'+fm(t+bt)+' cm²</b>. Always half of '+(side*side)+'.';}
+ function at(e){const svg=wrap.querySelector('svg');if(!svg)return;const r=svg.getBoundingClientRect(),k=r.width/svg.viewBox.baseVal.width,x=(e.clientX-r.left)/k,y=(e.clientY-r.top)/k;
+  px=Math.max(.5,Math.min(side-.5,Math.round(((x-pad)/sc)*2)/2));py=Math.max(.5,Math.min(side-.5,Math.round(((side-(y-pad)/sc))*2)/2));draw();}
+ let down=false;wrap.addEventListener('pointerdown',e=>{down=true;try{wrap.setPointerCapture(e.pointerId);}catch(x){}at(e);});wrap.addEventListener('pointermove',e=>{if(down)at(e);});
+ const up=()=>{down=false;};wrap.addEventListener('pointerup',up);wrap.addEventListener('pointercancel',up);
+ [['◀',-.5,0],['▶',.5,0],['▲',0,.5],['▼',0,-.5]].forEach(q=>{const bt=h('button','',q[0]);bt.setAttribute('aria-label','move P '+q[0]);bt.addEventListener('click',()=>{px=Math.max(.5,Math.min(side-.5,px+q[1]));py=Math.max(.5,Math.min(side-.5,py+q[2]));draw();});ctl.appendChild(bt);});
+ box.appendChild(h('p','hintline','Drag the red dot P, or press the arrows.'));box.appendChild(wrap);box.appendChild(ctl);box.appendChild(rd);draw();}
+/* ---------- U80 I do walks ---------- */
+function walkFXQ4(){const sp=spec('FXQ4r'),p=mkTurn($('pic_FXQ4w'),sp);
+ const N=['Base BC is standing up. That is fine. It is still the base.','AD meets BC at a square corner. So AD is ITS height.','You picked 12 and 8. That pair was RIGHT!','12 × 8 = 96. That is a whole rectangle.','A triangle is half the rectangle. Watch it cut.','96 ÷ 2 = 48. Answer: 48 cm².','Every triangle: ÷ 2. Always.'];
+ const L=[-1,-1,0,1,1,3,3],St=[0,0,0,1,2,2,2];
+ walkEngine('FXQ4w',N.map((t,i)=>({line:L[i],narr:t,delay:250,hold:1100,apply:()=>p.show(St[i])})));}
+function walkFXT24(){const sp=spec('FXT24r'),p=mkBar($('pic_FXT24w'),sp);
+ const N=['240 pencils. Cut the bar into 8 equal boxes.','1 box = 240 ÷ 8 = 30.','3/8 is THREE boxes. 3 × 30 = 90.','Last time you used 60. That is only 2 boxes.','Yellow = 90 + 54 = 144.','Red = the rest. 240 − 144 = 96.','Red first. 96 : 144. Both ÷ 48.','Answer: 2 : 3.'];
+ const L=[-1,1,3,3,5,7,8,9],St=[0,1,3,3,5,7,8,9];
+ walkEngine('FXT24w',N.map((t,i)=>({line:L[i],narr:t,delay:250,hold:1100,apply:()=>p.show(St[i],i===3?{two:true}:undefined)})));}
+function walkFXT25(){const sp=spec('FXT25r'),p=mkRatio($('pic_FXT25w'),sp);
+ const N=['Join the ratios. Sufen is 8 and 4: make both 8. B : Su : St = 5 : 8 : 14.','Read again: “he had 72”. He is Stephen.','72 is Stephen AFTER he got 8 + 8.','Before: 72 − 16 = 56.','Stephen was 14 boxes. 1 box = 56 ÷ 14 = 4.','Belinda = 5 × 4 = 20. She gave 8 away.','Belinda left = 20 − 8 = 12.','Last time the 72 went to Sufen. Always ask: WHO has it, and WHEN?'];
+ const L=[-1,-1,-1,1,3,5,7,7];
+ const SS=[{},{after:true},{after:true,stamps:true,giveFrom:true},{before:56},{before:56,box:4},{before:56,box:4,hiAsk:true,askval:20},{before:56,box:4,hiAsk:true,askval:12,left:true},{before:56,box:4,hiAsk:true,askval:12,left:true}];
+ walkEngine('FXT25w',N.map((t,i)=>({line:L[i],narr:t,delay:250,hold:1100,apply:()=>p.show(0,SS[i])})));}
+function walkW1(){const sp=spec('W1'),pic=$('pic_W1'),p=mkWhole(pic,sp,{liftable:true});
+ const ctl=h('div','ctl'),bw=h('button','','Whole'),bl=h('button','','Lift'),br=h('button','','Reset');ctl.appendChild(bw);ctl.appendChild(bl);ctl.appendChild(br);pic.appendChild(ctl);
+ bw.addEventListener('click',()=>p.show(2));bl.addEventListener('click',()=>p.show(4,{lift:2}));br.addEventListener('click',()=>p.show(-1,{plain:true}));
+ const N=['Look at the shaded triangle. It is 70. We want the other one.','WHOLE FIRST. Find the big triangle: S, T and R.','Its top corner T touches the top side. So its height is the rectangle’s height: 12.','18 × 12 = 216. That is the whole rectangle.','Every triangle: ÷ 2. 216 ÷ 2 = 108.','Now lift the shaded part out. It is 70.','What is left is the answer: 108 − 70 = 38 cm².','You never needed U’s height. Whole first!'];
+ const L=[-1,-1,0,1,3,3,5,5];
+ const A=[(r)=>p.show(-1,{plain:true}),(r)=>p.show(0),(r)=>p.show(0),(r)=>p.show(2),(r)=>p.show(2),(r)=>p.show(4,{lift:r?1:2}),(r)=>p.show(4,{lift:1}),(r)=>p.show(4,{lift:1})];
+ walkEngine('W1',N.map((t,i)=>({line:L[i],narr:t,delay:250,hold:1100,apply:A[i]})));}
+function walkA1(){const sp=spec('A1'),pic=$('pic_A1'),p=mkNotch(pic,sp);
+ const ctl=h('div','ctl'),bf=h('button','','Fill it'),bg=h('button','','Take away'),bs=h('button','','Split it');ctl.appendChild(bf);ctl.appendChild(bg);ctl.appendChild(bs);pic.appendChild(ctl);
+ const cutw=h('div','cutw'),sl=h('input'),msg=h('div','cnt');sl.type='range';sl.min='0';sl.max='9';sl.step='1';sl.value='5';sl.setAttribute('aria-label','move the cut line');
+ const lab=h('label','sl','Move the cut line: ');lab.appendChild(sl);cutw.appendChild(lab);cutw.appendChild(msg);pic.appendChild(cutw);
+ const P=x=>p.show(0,x);
+ bf.addEventListener('click',()=>{P({mode:'fill'});msg.textContent='';});bg.addEventListener('click',()=>{P({mode:'gap'});msg.textContent='';});bs.addEventListener('click',()=>{P({mode:'split'});sl.value='5';msg.textContent='Two rectangles: 60 + 28 = 88.';});
+ sl.addEventListener('input',()=>{const y=+sl.value;if(y===5){P({mode:'split'});msg.textContent='Two rectangles: 60 + 28 = 88.';}else{P({mode:'cut',cutY:y});msg.textContent='That cut leaves a bent piece. Try another place.';}});
+ const N=['This L-shape has a bite out of one corner.','Fill the bite. Now it is a big rectangle: 12 × 9.','12 × 9 = 108.','The bite is a small rectangle: 5 × 4 = 20.','TAKE AWAY: 108 − 20 = 88 cm².','Or split it into two rectangles: 60 + 28 = 88. Both work. Pick the easier one.'];
+ const L=[-1,0,1,3,5,5],St=[{ghost:true,sides:true},{mode:'fill'},{mode:'fill'},{mode:'gap'},{mode:'plain'},{mode:'split'}];
+ walkEngine('A1',N.map((t,i)=>({line:L[i],narr:t,delay:250,hold:1100,apply:()=>P(St[i])})));}
+function walkK1(){const sp=spec('K1'),p=mkNotch($('pic_K1'),sp);
+ const N=['Walk round the whole rectangle: 19 + 9 + 19 + 9.','Now cut a 2 by 3 piece from the corner.','The top lost 2. The new step gives 2 back.','The right side lost 3. The new step gives 3 back.','So the perimeter did not change.','Sides = 19 + 9 = 28. Perimeter = 28 × 2 = 56 cm.'];
+ const L=[-1,-1,-1,-1,1,3],St=[{nn:true,nolab:true},{},{hl:'top'},{hl:'right'},{hl:'all'},{hl:'all'}];
+ walkEngine('K1',N.map((t,i)=>({line:L[i],narr:t,delay:250,hold:1100,apply:()=>p.show(0,St[i])})));}
+
+const SECS=[['FXQ4w','FXQ4r','FXQ4t','FXT24w','FXT24r','FXT24t','FXT25w','FXT25r','FXT25t'],['W1','W2','W3'],['A1','A2','A3'],['K1','K2','K3'],['Y1','Y2','Y3','Y4','Y5','Y6','Y7'],['RC1']];
+const IDO={FXQ4w:1,FXT24w:1,FXT25w:1,W1:1,A1:1,K1:1},MOUNTED={};
+const WALKS={FXQ4w:walkFXQ4,FXT24w:walkFXT24,FXT25w:walkFXT25,W1:walkW1,A1:walkA1,K1:walkK1};
+function secDone(id){return IDO[id]?iDone(id):tDone(id);}
+function mountSec(id){const c=$('sec_'+id);if(WALKS[id])WALKS[id]();else mountTask(id,WEIDS[id]?'we':'you',c);}
+
+function screenDone(s){return SECS[s].every(secDone);}
+function refresh(){for(let s=0;s<SECS.length;s++){let prev=true;SECS[s].forEach(id=>{const e=$('sec_'+id);if(!e)return;const locked=!prev;e.classList.toggle('locked',locked);
+  if(!locked&&S.seen.indexOf(s)>=0&&!MOUNTED[id]){MOUNTED[id]=true;mountSec(id);}prev=prev&&secDone(id);});}
+ const cur=S.screen,nx=$('nxt');nx.disabled=(cur>=SECS.length-1)||!screenDone(cur);$('pv').disabled=(cur<=0);
+ const msg=$('lockmsg_'+cur);if(msg)msg.style.display=(cur<SECS.length-1&&!screenDone(cur))?'block':'none';
+ const f=$('finmsg');if(f)f.style.display=(tDone('RC1'))?'block':'none';paintSave();}
+function show(i){S.screen=i;if(S.seen.indexOf(i)<0)S.seen.push(i);const sc=document.querySelectorAll('.screen');sc.forEach((e,k)=>e.classList.toggle('active',k===i));$('pill').textContent=(i+1)+' / '+sc.length;sstore();refresh();window.scrollTo(0,0);}
+function nav(d){const n=S.screen+d;if(n<0||n>=SECS.length)return;if(d>0&&!screenDone(S.screen))return;show(n);}
+/* ---------- saving ---------- */
+function fileName(){const d=new Date(),p=n=>(n<10?'0':'')+n;return 'MATH_U080_Lesson_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_a'+(S.attemptNo||1)+'.json';}
+function dirty(){return nDone()>(S.savedN||0);}
+function payload(){const now=new Date(),items=[],tot={roundedEarly:0,wrongAmount:0,noBackCheck:0,doItTogether:0,reversedView:0,noHalf:0,pathEnd:0};let first=0,hint=0;
+ Object.keys(S.items).sort().forEach(id=>{const r=S.items[id];if(!r.done)return;const o={};for(const k in r)o[k]=r[k];delete o.t0;items.push(o);
+  for(const k in r.flags)tot[k]+=r.flags[k];if(r.doItTogether)tot.doItTogether++;if(r.firstTryRight)first++;hint+=r.hintsUsed;});
+ const idoOut={};for(const k in S.ido)if(S.ido[k].done)idoOut[k]=S.ido[k];
+ const P={student:'Prem',subject:'Math'};P['un'+'it']='U080';
+ return Object.assign(P,{type:'lesson',version:'v1.0',attempt:S.attemptNo||1,openedAt:openedAt,lastSavedAt:now.toISOString(),minutesSpent:Math.round((S.activeSec||0)/6)/10,
+  screensSeen:S.seen.length,finished:(nDone()>=ALLN),itemsSaved:items.length,firstTryRight:first,hintsUsed:hint,flagTotals:tot,viewSwitchUsed:S.vs||0,netFoldTaps:S.nf||0,items:items,iDo:idoOut});}
+let ALLN=26;
+function paintSave(){const z=$('savezone'),st=$('sstat'),bt=$('savebtn'),n=nDone();if(!z)return;bt.disabled=(n<1);z.classList.toggle('saved',n>0&&!dirty());
+ if(n<1)st.textContent='Finish your first step, then press Save so Chusaki can see it.';
+ else if(!dirty())st.textContent='Saved. Chusaki can see it now ('+(S.savedN||0)+' parts, file '+fileName()+').';
+ else st.textContent='Not saved yet. '+n+' part'+(n>1?'s':'')+' kept on this device. Press Save.';}
+function markSaved(){S.savedN=nDone();sstore();paintSave();}
+function writeTo(hd){return hd.createWritable().then(w=>w.write(JSON.stringify(payload(),null,2)).then(()=>w.close()));}
+async function saveClick(){const name=fileName();
+ if(window.showSaveFilePicker){try{fh=await window.showSaveFilePicker({suggestedName:name,types:[{description:'JSON results',accept:{'application/json':['.json']}}]});await writeTo(fh);markSaved();return;}
+  catch(e){fh=null;if(e&&e.name==='AbortError'){$('sstat').textContent='You closed the save box, so nothing was saved yet. Press Save again.';return;}}}
+ try{const json=JSON.stringify(payload(),null,2),blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),4000);markSaved();}
+ catch(e2){$('sstat').textContent='Saving did not work. Tell Chusaki.';}}
+let bypass=false;
+window.addEventListener('beforeunload',e=>{if(!bypass&&S&&dirty()){e.preventDefault();e.returnValue='';return '';}});
+function xClick(ev){if(S&&dirty()){ev.preventDefault();$('unsavedov').classList.add('on');return false;}return true;}
+function stayAndSave(){$('unsavedov').classList.remove('on');const z=$('savezone');z.classList.add('pulse');z.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>z.classList.remove('pulse'),3000);}
+function leaveAnyway(){bypass=true;window.location.href=$('xclose').href;}
+function init(){let P=sload();
+ if(!P){let n=1;try{n=(parseInt(window.localStorage.getItem('chusaki_u080_attempts'),10)||0)+1;window.localStorage.setItem('chusaki_u080_attempts',String(n));}catch(e){}
+  P={screen:0,seen:[0],items:{},ido:{},savedN:0,base:0,attemptNo:n,vs:0,nf:0,openedAt:openedAt};}
+ S=P;if(S.openedAt)openedAt=S.openedAt;if(!S.activeSec)S.activeSec=0;setInterval(()=>{if(!document.hidden){S.activeSec+=5;}},5000);S.items=S.items||{};S.ido=S.ido||{};S.seen=S.seen||[0];
+ $('nxt').addEventListener('click',()=>nav(1));$('pv').addEventListener('click',()=>nav(-1));$('savebtn').addEventListener('click',saveClick);notchPlay($('play_notch'));pointPlay($('play_point'));show(S.screen||0);}
+init();
+
+</script>
+</body>
+</html>
