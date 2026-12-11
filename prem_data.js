@@ -15,7 +15,7 @@
 var PREM_DATA = {
 
   // ── Meta ─────────────────────────────────────────────────────────
-  updated:        '7 Dec 2026',
+  updated:        '11 Dec 2026',
   coachStartDate: '2026-05-14',
   isaDate:        '2027-02-26',
 
@@ -25,8 +25,8 @@ var PREM_DATA = {
   ],
 
   // ── Current state ────────────────────────────────────────────────
-  currentUnit: { n:80, topic:'Unit 80: Area - every triangle divide 2, whole first, add or take away, paths (holiday unit 1, ISA Measurement and Geometry)', status:'Paper Pending', buildNote:'Built 7 Dec 2026 per BUILD_PLAN_MATH_U80_Area_WholeFirst.md v1.0. Lesson Area_Lesson_WholeFirst.html (about 35 minutes; press Save at the end), then the paper Unit_080_Test_Area_WholeFirst.docx on a different day (about 40 minutes): 16 questions, Part 1 Q1-12 (pass 10/12), Part 2 Q13-16 (Recall x2, Kangaroo x2, target 3/4), key question Q10. Fix-It on M8 Q4 and School Test 5 Q24 and Q25(b). Gate verify_u80_plan.py --html --docx PASS.' },
-  lastUnit: {
+  currentUnit: { n:81, topic:'Unit 81: Graphs and tables - read the scale, change, total first, average (holiday unit 2, ISA Statistics)', status:'Paper Pending', buildNote:'Built 11 Dec 2026 per BUILD_PLAN_MATH_U81_Data_ReadTheScale.md v1.0. Lesson Data_Lesson_ReadTheScale.html (about 35 minutes; press Save at the end), then the paper Unit_081_Test_Data_ReadTheScale.docx on a different day (about 40 minutes): 16 questions, Part 1 Q1-12 (pass 10/12), Part 2 Q13-16 (Recall x2, Kangaroo x2, target 3/4), key question Q10. Fix-It on U80 Q1, Q9 and Q13. Gate verify_u81_plan.py --html --docx PASS.' },
+  _M8archived: {
     n:'M8', outOf:20, score:18, markedScore:18, pct:90, delta:6, prevScore:12, prevOutOf:20, prevLabel:'M7 (verified)',
     coached: false, independentResult: true, distanceFromClass: 'Cumulative review of Units 70-79 (Shaping Maths 5A Ch.4 Triangles, Ch.5 Ratio, Ch.6 Volume; Ch.6 is the live chapter) plus older ISA skills. Sat alone (header box ticked); time not recorded; total, tier and block lines left blank on the paper',
     patternLabel: 'Milestone 8 &mdash; Units 70&ndash;79 &mdash; 18/20 verified (18 ticks) &mdash; sat alone 5 Dec 2026',
@@ -55,6 +55,19 @@ var PREM_DATA = {
       { q:'Q18', topic:'Kangaroo: boys : girls 4 : 5', lvl:'k', pass:true, note:'&#10003; D.' },
       { q:'Q19', topic:'Kangaroo: 3×3×3 minus 7', lvl:'k', pass:true, note:'&#10003; B.' },
       { q:'Q20', topic:'Kangaroo: five numbers sum 85', lvl:'k', pass:true, note:'&#10003; E.' }
+    ]
+  },
+  lastUnit: {
+    n:80, outOf:12, score:10, markedScore:10, pct:83, delta:-1, prevScore:11, prevOutOf:12, prevLabel:'U79 (verified)',
+    coached: false, independentResult: true, distanceFromClass: 'Shaping Maths 5A Chapter 4 Area of Triangles plus Ch.5 and Ch.6 recall; the live school chapter was Ch.6 Volume, so off the live chapter. Sat alone (header box ticked). Paper started about 2 minutes after the last lesson save, the same evening (the plan said a different day). Lesson JSON: 17 minutes, finished, 6/6 screens',
+    patternLabel: 'Unit 80 &mdash; Area, sat Thu 10 Dec 2026 &mdash; Part 1 10/12 verified (marked 10/12) &middot; Part 2 3/4 &middot; sat alone',
+    patternInsight: '<strong>Part 1 10/12 &middot; Part 2 3/4.</strong> Pass 10/12 reached; Part 2 target 3/4 reached. Key question Q10 (whole first) right. Misses: Q1 (210, key 105: no &divide; 2), Q9 (139, key 144: path, two arithmetic slips), Q13 (42, key 30: recall ratio). Basic 2/3 &middot; Intermediate 5/5 &middot; Applied 3/4 &middot; Recall 1/2 &middot; Kangaroo 2/2. Full record: TEST_RECORD_U80.md. Observation only.',
+    analysisLabel: 'Next: Unit 81 &mdash; Graphs and tables: read the scale, change, total first, average (holiday unit 2, built 11 Dec 2026, plan v1.0)',
+    analysisInsight: 'U81 is a 6-screen lesson (about 35 minutes, press Save at the end) then a 16-question paper on a different day (about 40 minutes). Key question Q10. Fix-It on U80 Q1, Q9 and Q13. Kangaroo Corner: the shared number.',
+    qSummary: '<strong>Part 1 10/12 | Part 2 3/4</strong> &mdash; U80',
+    qBreakdown: [
+      { q:'Part 1', topic:'Area: every triangle &divide; 2, whole first, add or take away, paths', lvl:'m', pass:true, note:'10/12 verified and marked. Misses Q1, Q9.' },
+      { q:'Part 2', topic:'Recall + Kangaroo', lvl:'h', pass:true, note:'3/4. Miss Q13.' }
     ]
   },
   _U79archived: {
@@ -1054,24 +1067,39 @@ var PREM_DATA = {
     { n:77, score:6, outOf:12, delta:null, color:'linear-gradient(135deg,#3F51B5,#283593)', star:false },
     { n:78, score:9, outOf:12, delta:3, color:'linear-gradient(135deg,#0277BD,#01579B)', star:false },
     { n:79, score:11, outOf:12, delta:2, color:'linear-gradient(135deg,#0277BD,#01579B)', star:false },
-    { n:'M8', label:'M8', score:18, outOf:20, delta:6, color:'linear-gradient(135deg,#283593,#1A237E)', star:false }
+    { n:'M8', label:'M8', score:18, outOf:20, delta:6, color:'linear-gradient(135deg,#283593,#1A237E)', star:false },
+    { n:80, score:10, outOf:12, delta:-1, color:'linear-gradient(135deg,#0277BD,#01579B)', star:false, recallScore:3, recallOutOf:4 }
   ],
 
   // ── Unit log (newest first — renders Dashboard session log) ───────
   unitLog: [
+    {
+      n: 81,
+      badge: 'linear-gradient(135deg,#0277BD,#01579B)',
+      title: 'Unit 81 &mdash; Graphs and tables: read the scale &middot; change &middot; total first &middot; average (holiday unit 2)',
+      tags: [
+        { t:'Built 11 Dec 2026 (plan v1.0)', c:'tblue' },
+        { t:'Not yet done', s:'background:#FFF3E0;color:#F57F17;font-weight:700' },
+        { t:'Lesson: Fix-It Watch / Together / Twin, then I do / We do / You do', c:'tgreen' },
+        { t:'Paper: 16 questions, 6 question pages + key, key Q10', c:'tgreen' },
+        { t:'Gates: plan gate --html --docx PASS + lesson driven at 3 widths, 0 errors', c:'tgreen' }
+      ],
+      note: 'Built from BUILD_PLAN_MATH_U81_Data_ReadTheScale.md v1.0. Fix-It on U80 Q1 (no &divide; 2), Q9 (path arithmetic) and Q13 (ratio before and after); read the scale, change, tables with totals, total first, average and average backwards, Kangaroo Corner the shared number. Lesson first, paper on a different day. The next unit waits for the real result.',
+      status: 'live'
+    },
     {
       n: 80,
       badge: 'linear-gradient(135deg,#0277BD,#01579B)',
       title: 'Unit 80 &mdash; Area: every triangle &divide; 2 &middot; whole first &middot; add or take away &middot; paths (holiday unit 1)',
       tags: [
         { t:'Built 7 Dec 2026 (plan v1.0)', c:'tblue' },
-        { t:'Not yet done', s:'background:#FFF3E0;color:#F57F17;font-weight:700' },
+        { t:'Part 1 10/12 &middot; Part 2 3/4 &middot; sat alone 10 Dec', s:'background:#E3F2FD;color:#01579B;font-weight:700' },
         { t:'Lesson: Fix-It Watch / Together / Twin, then I do / We do / You do', c:'tgreen' },
         { t:'Paper: 16 questions, 5 question pages + key, key Q10', c:'tgreen' },
         { t:'Gates: plan gate --html --docx PASS + lesson driven at 3 widths, 0 errors', c:'tgreen' }
       ],
-      note: 'Built from BUILD_PLAN_MATH_U80_Area_WholeFirst.md v1.0. Fix-It on M8 Q4 (turned triangle, no divide by 2), School Test 5 Q24 and Q25(b); whole first (M8 Q10), add or take away, paths, Kangaroo Corner (notch perimeter, point inside a square). Lesson first, paper on a different day. The next unit waits for the real result.',
-      status: 'live'
+      note: 'Built from BUILD_PLAN_MATH_U80_Area_WholeFirst.md v1.0. Fix-It on M8 Q4 (turned triangle, no divide by 2), School Test 5 Q24 and Q25(b); whole first (M8 Q10), add or take away, paths, Kangaroo Corner (notch perimeter, point inside a square). Lesson first, paper on a different day. Record: TEST_RECORD_U80.md. Misses Q1 (210, key 105, no &divide; 2), Q9 (path, 139, key 144) and Q13 Recall (42, key 30). Q10 whole first right. Paper sat the same evening as the lesson. Next: Unit 81.',
+      status: 'done'
     },
     {
       n: 'M8',
